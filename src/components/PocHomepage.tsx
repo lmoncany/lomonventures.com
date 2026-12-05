@@ -142,6 +142,7 @@ const testimonials = [
 	{
 		quote:
 			"Digital nomads and entrepreneurship in Malta — interview with Daniel Goebel.",
+		name: "Daniel Goebel",
 		role: "Interview · AIBC World",
 		logos: [{ name: "AIBC World", src: "/logos/aibc.png", tone: "dark" }],
 		youtubeId: "rF_vLRAPfss",

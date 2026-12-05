@@ -1,4 +1,8 @@
 # robots.txt for lomonventures.com
+# NOTE: scripts/prerender.mjs regenerates dist/robots.txt with this content.
+# Keep the two in sync.
 
 User-agent: *
 Allow: /
+
+Sitemap: https://lomonventures.com/sitemap.xml

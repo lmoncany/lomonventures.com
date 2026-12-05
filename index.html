@@ -6,7 +6,12 @@
     <link rel="shortcut icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary Meta Tags -->
+    <!--
+      Everything between the seo-head markers is REPLACED per route by
+      scripts/prerender.mjs at build time. The block below is the dev-server
+      and fallback head (homepage, English). Per-route meta lives in src/seo.ts.
+    -->
+    <!--seo-head-start-->
     <title>Ship your software product in 30 days | Lomon Ventures</title>
     <meta
       name="title"
@@ -80,9 +85,18 @@
         "telephone": "+33658928752"
       }
     </script>
+    <!--seo-head-end-->
   </head>
   <body>
-    <div id="root"></div>
+    <script>
+      // Set the theme before first paint so dark-mode visitors do not get a
+      // light flash on prerendered HTML. React reads the same key on mount.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("lomon-theme") === "dark" ? "dark" : "light";
+      } catch (e) {}
+    </script>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
