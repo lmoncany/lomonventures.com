@@ -1,0 +1,4 @@
+# pnpm 11 blocks dependency build scripts unless they are allowed here.
+# esbuild needs its postinstall to produce a usable binary for `vite build`.
+allowBuilds:
+  esbuild: true
