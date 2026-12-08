@@ -54,6 +54,12 @@ function localized(locale, routePath) {
 }
 
 const written = [];
+const manifestEntries = [];
+
+function pick(html, re) {
+  const m = html.match(re);
+  return m ? m[1].trim() : null;
+}
 
 for (const route of siteRoutes) {
   const result = render(route.path);
@@ -63,7 +69,20 @@ for (const route of siteRoutes) {
     );
   }
   const outPath = route.path === "/" ? "index.html" : `${route.path.replace(/^\//, "")}/index.html`;
-  written.push(await emit(outPath, compose(result)));
+  const page = compose(result);
+  written.push(await emit(outPath, page));
+  manifestEntries.push({
+    path: route.path,
+    url: `${SITE_URL}${route.path}`,
+    locale: route.locale,
+    page: route.page ?? null,
+    file: `dist/${outPath}`,
+    title: pick(page, /<title[^>]*>([\s\S]*?)<\/title>/i),
+    description: pick(page, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i),
+    alternates: Object.fromEntries(
+      ["en", "fr", "it"].map((locale) => [locale, `${SITE_URL}${localized(locale, route.path)}`]),
+    ),
+  });
 }
 
 // Real 404: noindex, no canonical, served by Vercel with a 404 status.
@@ -108,5 +127,19 @@ written.push(
   ),
 );
 
-console.log(`prerendered ${siteRoutes.length} routes + 404 + sitemap + robots:`);
+// Canonical route manifest. Written to the repo root (committed, consumed by the
+// sitemap/SEO tooling and by anything that needs the URL list without a build)
+// and copied into dist/ so the deployed output carries the same list.
+const manifest = {
+  generator: "scripts/prerender.mjs",
+  siteUrl: SITE_URL,
+  routeCount: manifestEntries.length,
+  routes: manifestEntries,
+};
+const manifestJson = `${JSON.stringify(manifest, null, 2)}\n`;
+await writeFile(path.join(root, "routes.manifest.json"), manifestJson, "utf8");
+written.push(await emit("routes.manifest.json", manifestJson));
+
+console.log(`prerendered ${siteRoutes.length} routes + 404 + sitemap + robots + manifest:`);
 for (const item of written) console.log(`  dist/${item}`);
+console.log(`  routes.manifest.json (repo root, ${manifestEntries.length} routes)`);
