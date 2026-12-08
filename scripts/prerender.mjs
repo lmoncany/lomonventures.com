@@ -55,8 +55,28 @@ function localized(locale, routePath) {
 
 const written = [];
 
+/**
+ * Search Console ownership token. Read here rather than in the app so the
+ * browser bundle keeps no build-env coupling. HTML-file verification is not an
+ * option on this deployment (vercel.json cleanUrls 308-redirects
+ * /googleXXXX.html to /googleXXXX, which Google scores as a failed check), so
+ * the meta tag is the supported route. Unset means no tag and unchanged markup.
+ */
+const verificationToken = (process.env.GOOGLE_SITE_VERIFICATION ?? "").trim();
+if (verificationToken && !/^[\w-]{20,}$/.test(verificationToken)) {
+  throw new Error(
+    `GOOGLE_SITE_VERIFICATION=${JSON.stringify(verificationToken)} does not look like a Search Console token ` +
+      "(expected 20+ chars of [A-Za-z0-9_-], the content attribute value only, not the whole meta tag)",
+  );
+}
+console.log(
+  verificationToken
+    ? `google-site-verification: injecting token (${verificationToken.length} chars)`
+    : "google-site-verification: GOOGLE_SITE_VERIFICATION unset, no tag emitted",
+);
+
 for (const route of siteRoutes) {
-  const result = render(route.path);
+  const result = render(route.path, { verificationToken });
   if (result.html.length < 500) {
     throw new Error(
       `Route ${route.path} rendered only ${result.html.length} bytes of markup — refusing to ship an empty page`,
@@ -67,7 +87,7 @@ for (const route of siteRoutes) {
 }
 
 // Real 404: noindex, no canonical, served by Vercel with a 404 status.
-written.push(await emit("404.html", compose(render("/", { notFound: true }))));
+written.push(await emit("404.html", compose(render("/", { notFound: true, verificationToken }))));
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = siteRoutes.map((route) => {

@@ -21,7 +21,18 @@ function escapeAttr(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-function buildHead(route: SiteRoute, notFound: boolean) {
+/**
+ * Search Console ownership token, supplied by the Node prerender script.
+ *
+ * The HTML-file verification method cannot work on this deployment: vercel.json
+ * sets `cleanUrls: true`, so Vercel 308-redirects /googleXXXX.html to the
+ * extensionless /googleXXXX, and Google treats a redirect as a failed check.
+ * The meta-tag method has no such conflict, so the token travels in the head of
+ * every prerendered page. Set GOOGLE_SITE_VERIFICATION in the Vercel project
+ * env (Production + Preview) and redeploy; with no token set, nothing is
+ * emitted and the markup is unchanged.
+ */
+function buildHead(route: SiteRoute, notFound: boolean, verificationToken: string) {
   const meta = routeMeta(route);
   const title = notFound ? "Page not found | Lomon Ventures" : meta.title;
   const description = notFound
@@ -51,6 +62,10 @@ function buildHead(route: SiteRoute, notFound: boolean) {
     `<meta name="msapplication-TileColor" content="#f7f5f1" />`,
   ];
 
+  if (verificationToken) {
+    tags.push(`<meta name="google-site-verification" content="${escapeAttr(verificationToken)}" />`);
+  }
+
   if (!notFound) {
     tags.push(`<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`);
     for (const alternate of meta.alternates) {
@@ -66,8 +81,12 @@ function buildHead(route: SiteRoute, notFound: boolean) {
   return tags.join("\n    ");
 }
 
-export function render(pathname: string, options: { notFound?: boolean } = {}): RenderResult {
+export function render(
+  pathname: string,
+  options: { notFound?: boolean; verificationToken?: string } = {},
+): RenderResult {
   const notFound = options.notFound ?? false;
+  const verificationToken = (options.verificationToken ?? "").trim();
   const route = parsePath(pathname);
   const html = renderToString(
     <StrictMode>
@@ -75,5 +94,5 @@ export function render(pathname: string, options: { notFound?: boolean } = {}): 
     </StrictMode>,
   );
 
-  return { html, head: buildHead(route, notFound), lang: route.locale, notFound };
+  return { html, head: buildHead(route, notFound, verificationToken), lang: route.locale, notFound };
 }

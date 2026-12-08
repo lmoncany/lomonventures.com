@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+/**
+ * Assert the built dist/ is actually indexable. Runs as part of `pnpm build`.
+ *
+ * The site previously served one index.html for every path, so a regression here
+ * is invisible in a browser and only shows up weeks later as missing coverage in
+ * Search Console. These assertions fail the build instead.
+ */
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const distDir = path.join(root, "dist");
+const problems = [];
+
+const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const SITE_URL = locs[0]?.replace(/\/$/, "") ?? "";
+
+if (locs.length === 0) problems.push("sitemap.xml contains no <loc> entries");
+if (new Set(locs).size !== locs.length) problems.push("sitemap.xml contains duplicate <loc> entries");
+
+function pick(html, re) {
+  const m = html.match(re);
+  return m ? m[1].trim() : null;
+}
+
+const titles = new Map();
+const expectedToken = (process.env.GOOGLE_SITE_VERIFICATION ?? "").trim();
+
+for (const loc of locs) {
+  const rel = loc.slice(SITE_URL.length) || "/";
+  const file = rel === "/" ? "index.html" : path.join(rel.replace(/^\//, ""), "index.html");
+  let html;
+  try {
+    html = await readFile(path.join(distDir, file), "utf8");
+  } catch {
+    problems.push(`${loc} is in the sitemap but dist/${file} does not exist`);
+    continue;
+  }
+
+  const title = pick(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+  const canonical = pick(html, /<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i);
+  const robots = pick(html, /<meta[^>]+name="robots"[^>]+content="([^"]*)"/i);
+  const lang = pick(html, /<html[^>]*\slang="([^"]*)"/i);
+  const description = pick(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
+  const alternates = [...html.matchAll(/rel="alternate"[^>]+hreflang="([^"]+)"/g)].map((m) => m[1]);
+
+  if (!title) problems.push(`${file} has no <title>`);
+  if (!description) problems.push(`${file} has no meta description`);
+  if (canonical !== loc) problems.push(`${file} canonical ${canonical} != sitemap loc ${loc}`);
+  if (!robots || !robots.includes("index")) problems.push(`${file} robots=${robots} is not indexable`);
+  if (robots && robots.includes("noindex")) problems.push(`${file} is noindex but is in the sitemap`);
+  if (!/<h1[\s>]/i.test(html)) problems.push(`${file} has no H1`);
+  if (!html.includes("application/ld+json")) problems.push(`${file} has no JSON-LD`);
+  if (html.length < 5000) problems.push(`${file} is only ${html.length} bytes — thin or unrendered`);
+  // prerender.mjs keeps the seo-head markers as delimiters and only replaces
+  // what is BETWEEN them, so their presence is expected. An unreplaced
+  // <!--app-html--> means the markup never got injected.
+  if (html.includes("<!--app-html-->")) problems.push(`${file} still contains the unreplaced marker <!--app-html-->`);
+  if (/<!--seo-head-start-->\s*<!--seo-head-end-->/.test(html)) {
+    problems.push(`${file} has an empty seo-head block — per-route meta was not injected`);
+  }
+
+  const seg = rel.split("/")[1] ?? "";
+  const wantLang = seg === "fr" || seg === "it" ? seg : "en";
+  if (lang !== wantLang) problems.push(`${file} html lang="${lang}", expected "${wantLang}"`);
+
+  // hreflang must be reciprocal and self-referential or Google ignores the cluster.
+  for (const want of ["en", "fr", "it", "x-default"]) {
+    if (!alternates.includes(want)) problems.push(`${file} is missing hreflang="${want}"`);
+  }
+  if (!html.includes(`hreflang="${wantLang}" href="${loc}"`)) {
+    problems.push(`${file} has no self-referential hreflang for ${loc}`);
+  }
+
+  if (expectedToken && !html.includes(`content="${expectedToken}"`)) {
+    problems.push(`${file} is missing the google-site-verification meta tag`);
+  }
+
+  if (titles.has(title)) problems.push(`${file} duplicates the title of ${titles.get(title)}: ${title}`);
+  else titles.set(title, file);
+}
+
+// The 404 must be noindex and MUST NOT carry a canonical, or Google folds it
+// into the homepage and reports a soft 404.
+const notFound = await readFile(path.join(distDir, "404.html"), "utf8");
+if (!/name="robots"[^>]+content="noindex/i.test(notFound)) problems.push("404.html is not noindex");
+if (/rel="canonical"/i.test(notFound)) problems.push("404.html has a canonical link; it must have none");
+if (!notFound.includes('data-not-found="true"')) problems.push("404.html is missing data-not-found");
+if (expectedToken && !notFound.includes(`content="${expectedToken}"`)) {
+  problems.push("404.html is missing the google-site-verification meta tag");
+}
+
+const robotsTxt = await readFile(path.join(distDir, "robots.txt"), "utf8");
+if (!robotsTxt.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) problems.push("robots.txt does not declare the sitemap");
+if (/^\s*Disallow:\s*\/\s*$/m.test(robotsTxt)) problems.push("robots.txt blanket-disallows the whole site");
+
+// A stray *.html at the dist root would be 308-redirected by cleanUrls.
+const rootFiles = await readdir(distDir);
+for (const name of rootFiles) {
+  if (/^google[\w-]+\.html$/i.test(name)) {
+    problems.push(
+      `dist/${name}: HTML-file Search Console verification cannot work with vercel.json cleanUrls ` +
+        "(it 308-redirects to the extensionless path). Use GOOGLE_SITE_VERIFICATION instead.",
+    );
+  }
+}
+
+console.log(`verify-dist: ${locs.length} sitemap URLs, ${titles.size} unique titles, ${problems.length} problems`);
+for (const p of problems) console.error(`  ✗ ${p}`);
+if (problems.length) {
+  console.error("verify-dist FAILED — refusing to ship a non-indexable build");
+  process.exit(1);
+}
+console.log("verify-dist OK");
