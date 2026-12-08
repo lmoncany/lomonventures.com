@@ -1,0 +1,301 @@
+{
+  "generator": "scripts/prerender.mjs",
+  "siteUrl": "https://lomonventures.com",
+  "routeCount": 21,
+  "routes": [
+    {
+      "path": "/",
+      "url": "https://lomonventures.com/",
+      "locale": "en",
+      "page": null,
+      "file": "dist/index.html",
+      "title": "Ship your software product in 30 days | Lomon Ventures",
+      "description": "Founder-led software studio for business owners with a workflow, idea, spreadsheet, or half-built prototype that needs to become a working product.",
+      "alternates": {
+        "en": "https://lomonventures.com/",
+        "fr": "https://lomonventures.com/fr",
+        "it": "https://lomonventures.com/it"
+      }
+    },
+    {
+      "path": "/newsletter",
+      "url": "https://lomonventures.com/newsletter",
+      "locale": "en",
+      "page": "newsletter",
+      "file": "dist/newsletter/index.html",
+      "title": "AI Caramba — a practical AI newsletter | Lomon Ventures",
+      "description": "AI Caramba is my practical LinkedIn newsletter about the tools, shifts, and product decisions that are actually worth your attention.",
+      "alternates": {
+        "en": "https://lomonventures.com/newsletter",
+        "fr": "https://lomonventures.com/fr/newsletter",
+        "it": "https://lomonventures.com/it/newsletter"
+      }
+    },
+    {
+      "path": "/resources",
+      "url": "https://lomonventures.com/resources",
+      "locale": "en",
+      "page": "resources",
+      "file": "dist/resources/index.html",
+      "title": "Product resources for business owners | Lomon Ventures",
+      "description": "Frameworks, examples, and direct advice for turning a business workflow, spreadsheet, or half-built AI prototype into something worth shipping.",
+      "alternates": {
+        "en": "https://lomonventures.com/resources",
+        "fr": "https://lomonventures.com/fr/resources",
+        "it": "https://lomonventures.com/it/resources"
+      }
+    },
+    {
+      "path": "/offers",
+      "url": "https://lomonventures.com/offers",
+      "locale": "en",
+      "page": "offers",
+      "file": "dist/offers/index.html",
+      "title": "Ways to work together | Lomon Ventures",
+      "description": "Lomon Ventures helps business owners turn workflows, ideas, and half-built prototypes into useful software without hiring an agency or babysitting a freelanc…",
+      "alternates": {
+        "en": "https://lomonventures.com/offers",
+        "fr": "https://lomonventures.com/fr/offers",
+        "it": "https://lomonventures.com/it/offers"
+      }
+    },
+    {
+      "path": "/about",
+      "url": "https://lomonventures.com/about",
+      "locale": "en",
+      "page": "about",
+      "file": "dist/about/index.html",
+      "title": "About Loïc Moncany, founder-developer | Lomon Ventures",
+      "description": "I spent 15+ years building for the web and six years running a digital agency in Malta. Now I build products and selectively help business owners turn sharp…",
+      "alternates": {
+        "en": "https://lomonventures.com/about",
+        "fr": "https://lomonventures.com/fr/about",
+        "it": "https://lomonventures.com/it/about"
+      }
+    },
+    {
+      "path": "/vibedoctor",
+      "url": "https://lomonventures.com/vibedoctor",
+      "locale": "en",
+      "page": "vibedoctor",
+      "file": "dist/vibedoctor/index.html",
+      "title": "Vibedoctor — fix your AI-built app | Lomon Ventures",
+      "description": "A focused technical rescue for founders who built with AI tools and ended up with something impressive, fragile, and not quite ready to show customers.",
+      "alternates": {
+        "en": "https://lomonventures.com/vibedoctor",
+        "fr": "https://lomonventures.com/fr/vibedoctor",
+        "it": "https://lomonventures.com/it/vibedoctor"
+      }
+    },
+    {
+      "path": "/roastmysaas",
+      "url": "https://lomonventures.com/roastmysaas",
+      "locale": "en",
+      "page": "roastmysaas",
+      "file": "dist/roastmysaas/index.html",
+      "title": "RoastMySaas — blunt SaaS page audit | Lomon Ventures",
+      "description": "I review your positioning, landing page, offer, onboarding path, and trust signals so you know what is confusing buyers before spending more on traffic.",
+      "alternates": {
+        "en": "https://lomonventures.com/roastmysaas",
+        "fr": "https://lomonventures.com/fr/roastmysaas",
+        "it": "https://lomonventures.com/it/roastmysaas"
+      }
+    },
+    {
+      "path": "/fr",
+      "url": "https://lomonventures.com/fr",
+      "locale": "fr",
+      "page": null,
+      "file": "dist/fr/index.html",
+      "title": "Lancez votre produit logiciel en 30 jours | Lomon Ventures",
+      "description": "Studio logiciel dirigé par son fondateur, pour les dirigeants qui ont un workflow, une idée, un tableur ou un prototype à moitié construit à transformer en produit qui fonctionne.",
+      "alternates": {
+        "en": "https://lomonventures.com/",
+        "fr": "https://lomonventures.com/fr",
+        "it": "https://lomonventures.com/it"
+      }
+    },
+    {
+      "path": "/fr/newsletter",
+      "url": "https://lomonventures.com/fr/newsletter",
+      "locale": "fr",
+      "page": "newsletter",
+      "file": "dist/fr/newsletter/index.html",
+      "title": "AI Caramba — la newsletter IA utile | Lomon Ventures",
+      "description": "AI Caramba est ma newsletter LinkedIn pratique sur les outils, évolutions et décisions produit qui méritent réellement votre attention.",
+      "alternates": {
+        "en": "https://lomonventures.com/newsletter",
+        "fr": "https://lomonventures.com/fr/newsletter",
+        "it": "https://lomonventures.com/it/newsletter"
+      }
+    },
+    {
+      "path": "/fr/resources",
+      "url": "https://lomonventures.com/fr/resources",
+      "locale": "fr",
+      "page": "resources",
+      "file": "dist/fr/resources/index.html",
+      "title": "Ressources produit pour dirigeants | Lomon Ventures",
+      "description": "Des méthodes, exemples et conseils directs pour transformer un processus métier, un tableur ou un prototype IA en logiciel utile.",
+      "alternates": {
+        "en": "https://lomonventures.com/resources",
+        "fr": "https://lomonventures.com/fr/resources",
+        "it": "https://lomonventures.com/it/resources"
+      }
+    },
+    {
+      "path": "/fr/offers",
+      "url": "https://lomonventures.com/fr/offers",
+      "locale": "fr",
+      "page": "offers",
+      "file": "dist/fr/offers/index.html",
+      "title": "Travailler ensemble | Lomon Ventures",
+      "description": "Lomon Ventures aide les dirigeants à transformer workflows, idées et prototypes IA incomplets en logiciels utiles, sans agence lourde ni freelance à gérer.",
+      "alternates": {
+        "en": "https://lomonventures.com/offers",
+        "fr": "https://lomonventures.com/fr/offers",
+        "it": "https://lomonventures.com/it/offers"
+      }
+    },
+    {
+      "path": "/fr/about",
+      "url": "https://lomonventures.com/fr/about",
+      "locale": "fr",
+      "page": "about",
+      "file": "dist/fr/about/index.html",
+      "title": "À propos de Loïc Moncany, fondateur-développeur | Lomon Ventures",
+      "description": "Après 15+ ans dans le web et six ans à diriger une agence digitale à Malte, je construis mes produits et aide certains dirigeants à transformer leur expertis…",
+      "alternates": {
+        "en": "https://lomonventures.com/about",
+        "fr": "https://lomonventures.com/fr/about",
+        "it": "https://lomonventures.com/it/about"
+      }
+    },
+    {
+      "path": "/fr/vibedoctor",
+      "url": "https://lomonventures.com/fr/vibedoctor",
+      "locale": "fr",
+      "page": "vibedoctor",
+      "file": "dist/fr/vibedoctor/index.html",
+      "title": "Vibedoctor — réparer votre app construite avec l'IA | Lomon Ventures",
+      "description": "Une intervention ciblée pour les fondateurs qui ont construit avec des outils IA et se retrouvent avec quelque chose d'impressionnant, fragile, et pas encore…",
+      "alternates": {
+        "en": "https://lomonventures.com/vibedoctor",
+        "fr": "https://lomonventures.com/fr/vibedoctor",
+        "it": "https://lomonventures.com/it/vibedoctor"
+      }
+    },
+    {
+      "path": "/fr/roastmysaas",
+      "url": "https://lomonventures.com/fr/roastmysaas",
+      "locale": "fr",
+      "page": "roastmysaas",
+      "file": "dist/fr/roastmysaas/index.html",
+      "title": "RoastMySaas — audit SaaS sans détour | Lomon Ventures",
+      "description": "Je passe en revue votre positionnement, landing page, offre, onboarding et signaux de confiance pour comprendre ce qui bloque les acheteurs avant de dépenser…",
+      "alternates": {
+        "en": "https://lomonventures.com/roastmysaas",
+        "fr": "https://lomonventures.com/fr/roastmysaas",
+        "it": "https://lomonventures.com/it/roastmysaas"
+      }
+    },
+    {
+      "path": "/it",
+      "url": "https://lomonventures.com/it",
+      "locale": "it",
+      "page": null,
+      "file": "dist/it/index.html",
+      "title": "Lancia il tuo prodotto software in 30 giorni | Lomon Ventures",
+      "description": "Studio software guidato dal fondatore, per imprenditori con un workflow, un'idea, un foglio di calcolo o un prototipo incompleto da trasformare in un prodotto funzionante.",
+      "alternates": {
+        "en": "https://lomonventures.com/",
+        "fr": "https://lomonventures.com/fr",
+        "it": "https://lomonventures.com/it"
+      }
+    },
+    {
+      "path": "/it/newsletter",
+      "url": "https://lomonventures.com/it/newsletter",
+      "locale": "it",
+      "page": "newsletter",
+      "file": "dist/it/newsletter/index.html",
+      "title": "AI Caramba — la newsletter AI utile | Lomon Ventures",
+      "description": "AI Caramba è la mia newsletter LinkedIn pratica sugli strumenti, i cambiamenti e le decisioni prodotto che meritano davvero attenzione.",
+      "alternates": {
+        "en": "https://lomonventures.com/newsletter",
+        "fr": "https://lomonventures.com/fr/newsletter",
+        "it": "https://lomonventures.com/it/newsletter"
+      }
+    },
+    {
+      "path": "/it/resources",
+      "url": "https://lomonventures.com/it/resources",
+      "locale": "it",
+      "page": "resources",
+      "file": "dist/it/resources/index.html",
+      "title": "Risorse prodotto per imprenditori | Lomon Ventures",
+      "description": "Framework, esempi e consigli diretti per trasformare un processo aziendale, un foglio di calcolo o un prototipo AI in software utile.",
+      "alternates": {
+        "en": "https://lomonventures.com/resources",
+        "fr": "https://lomonventures.com/fr/resources",
+        "it": "https://lomonventures.com/it/resources"
+      }
+    },
+    {
+      "path": "/it/offers",
+      "url": "https://lomonventures.com/it/offers",
+      "locale": "it",
+      "page": "offers",
+      "file": "dist/it/offers/index.html",
+      "title": "Lavorare insieme | Lomon Ventures",
+      "description": "Lomon Ventures aiuta business owner a trasformare workflow, idee e prototipi AI incompleti in software utile, senza agenzia pesante o freelance da gestire.",
+      "alternates": {
+        "en": "https://lomonventures.com/offers",
+        "fr": "https://lomonventures.com/fr/offers",
+        "it": "https://lomonventures.com/it/offers"
+      }
+    },
+    {
+      "path": "/it/about",
+      "url": "https://lomonventures.com/it/about",
+      "locale": "it",
+      "page": "about",
+      "file": "dist/it/about/index.html",
+      "title": "Chi è Loïc Moncany, founder-developer | Lomon Ventures",
+      "description": "Dopo 15+ anni nel web e sei anni alla guida di un'agenzia digitale a Malta, costruisco prodotti e aiuto business owner a trasformare una forte conoscenza del…",
+      "alternates": {
+        "en": "https://lomonventures.com/about",
+        "fr": "https://lomonventures.com/fr/about",
+        "it": "https://lomonventures.com/it/about"
+      }
+    },
+    {
+      "path": "/it/vibedoctor",
+      "url": "https://lomonventures.com/it/vibedoctor",
+      "locale": "it",
+      "page": "vibedoctor",
+      "file": "dist/it/vibedoctor/index.html",
+      "title": "Vibedoctor — sistemiamo la tua app AI | Lomon Ventures",
+      "description": "Un intervento tecnico mirato per founder che hanno costruito con strumenti AI e ora hanno qualcosa di impressionante, fragile e non ancora pronto per i clien…",
+      "alternates": {
+        "en": "https://lomonventures.com/vibedoctor",
+        "fr": "https://lomonventures.com/fr/vibedoctor",
+        "it": "https://lomonventures.com/it/vibedoctor"
+      }
+    },
+    {
+      "path": "/it/roastmysaas",
+      "url": "https://lomonventures.com/it/roastmysaas",
+      "locale": "it",
+      "page": "roastmysaas",
+      "file": "dist/it/roastmysaas/index.html",
+      "title": "RoastMySaas — audit SaaS diretto | Lomon Ventures",
+      "description": "Rivedo posizionamento, landing page, offerta, onboarding e segnali di fiducia per capire cosa confonde i buyer prima di spendere ancora in traffico.",
+      "alternates": {
+        "en": "https://lomonventures.com/roastmysaas",
+        "fr": "https://lomonventures.com/fr/roastmysaas",
+        "it": "https://lomonventures.com/it/roastmysaas"
+      }
+    }
+  ]
+}

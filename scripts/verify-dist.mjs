@@ -101,6 +101,29 @@ if (expectedToken && !notFound.includes(`content="${expectedToken}"`)) {
   problems.push("404.html is missing the google-site-verification meta tag");
 }
 
+// routes.manifest.json is the canonical URL list other tooling reads. If it
+// drifts from the sitemap, a consumer silently works from a stale route set.
+try {
+  const manifest = JSON.parse(await readFile(path.join(root, "routes.manifest.json"), "utf8"));
+  const manifestUrls = (manifest.routes ?? []).map((r) => r.url);
+  if (manifest.routeCount !== manifestUrls.length) {
+    problems.push(`routes.manifest.json routeCount=${manifest.routeCount} but lists ${manifestUrls.length} routes`);
+  }
+  for (const loc of locs) {
+    if (!manifestUrls.includes(loc)) problems.push(`routes.manifest.json is missing sitemap URL ${loc}`);
+  }
+  for (const url of manifestUrls) {
+    if (!locs.includes(url)) problems.push(`routes.manifest.json lists ${url} which is not in the sitemap`);
+  }
+  for (const r of manifest.routes ?? []) {
+    if (!r.path?.startsWith("/")) problems.push(`routes.manifest.json entry ${r.url} has no absolute path`);
+    if (!r.title) problems.push(`routes.manifest.json entry ${r.url} has no title`);
+    if (!r.description) problems.push(`routes.manifest.json entry ${r.url} has no description`);
+  }
+} catch (err) {
+  problems.push(`routes.manifest.json could not be read: ${err.message}`);
+}
+
 const robotsTxt = await readFile(path.join(distDir, "robots.txt"), "utf8");
 if (!robotsTxt.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) problems.push("robots.txt does not declare the sitemap");
 if (/^\s*Disallow:\s*\/\s*$/m.test(robotsTxt)) problems.push("robots.txt blanket-disallows the whole site");
