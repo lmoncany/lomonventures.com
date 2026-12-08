@@ -51,6 +51,19 @@ function buildHead(route: SiteRoute, notFound: boolean) {
     `<meta name="msapplication-TileColor" content="#f7f5f1" />`,
   ];
 
+  // Search Console HTML-tag verification. Set SITE_VERIFICATION_GOOGLE in the
+  // Vercel project env to the token Google shows under "HTML tag" (the
+  // content="..." value only, not the whole tag) and redeploy. Verification
+  // then holds on every prerendered route, including / and the locale homes.
+  const googleVerification = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env?.SITE_VERIFICATION_GOOGLE?.trim();
+  if (googleVerification) {
+    tags.push(
+      `<meta name="google-site-verification" content="${escapeAttr(googleVerification)}" />`,
+    );
+  }
+
   if (!notFound) {
     tags.push(`<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`);
     for (const alternate of meta.alternates) {
