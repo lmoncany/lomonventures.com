@@ -398,10 +398,10 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
   },
 
   fr: {
-    chip: "Vous vous sentez piégés ?",
+    chip: "Des logiciels qui suivent votre entreprise",
     h1Lead: "Votre entreprise a évolué.",
-    h1Accent: "Vos logiciels n'ont pas suivis. On est la.",
-    sub: "Lomon Ventures reconstruit les outils autour desquels vos équipes travaillent depuis des années conçus pour la façon dont vous opérez aujourd'hui. Ce qui vous pourrait vous prendre 2 minutes aujourd'hui vous prends 30minutes parceque l'outil que vous utilisez est soit : trop vieux ou trop compliqué. ",
+    h1Accent: "Vos logiciels n'ont pas suivi. On s'en occupe.",
+    sub: "Lomon Ventures reconstruit les outils que vos équipes contournent depuis des années, autour de la façon dont vous travaillez aujourd'hui. Ce qui devrait prendre 2 minutes n'en prendra plus 30.",
     subHighlight: "",
     proof: ["6 produits en production", "15+ ans de développement web", "Expertise senior dès le premier jour"],
     actionNote: "Réponse honnête sous 48 heures. Sans engagement.",
@@ -544,8 +544,8 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
 
   it: {
     chip: "Software su misura per workflow business reali",
-    h1Lead: "Costruiamo\nstrumenti adatti\nal tuo business.",
-    h1Accent: "Non il contrario.",
+    h1Lead: "Il tuo business è cambiato.",
+    h1Accent: "Il tuo software no. Lo sistemiamo noi.",
     sub: "La maggior parte dei software obbliga il team a cambiare modo di lavorare. Lomon Ventures parte da come operate già — e costruisce esattamente quello. ",
     subHighlight: "Niente di più. In 30 giorni",
     proof: ["Costruito attorno al tuo workflow", "15+ anni a costruire per il web", "Lavoro diretto, senza intermediari"],
