@@ -1486,3 +1486,112 @@ a.wr-logos__tile:hover {
   border-color: transparent;
   box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
 }
+
+/* Thank-you title on one line where there is room */
+.wr-title--line {
+  max-width: none;
+  font-size: clamp(30px, 4.4vw, 62px);
+}
+
+@media (min-width: 900px) {
+  .wr-title--line {
+    white-space: nowrap;
+  }
+}
+
+/* 2026 awards */
+.wr-awards__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  text-align: left;
+}
+
+.wr-award__inner {
+  --wr-bg: #fbfafc;
+  --wr-line: #e2dee7;
+  --wr-ink: #16151a;
+  --wr-mute: #57535f;
+  --wr-accent: #b84400;
+  position: relative;
+  display: grid;
+  gap: 10px;
+  height: 100%;
+  padding: 30px 28px 28px;
+  border-radius: var(--hp-radius);
+  background: linear-gradient(160deg, #ffffff, #f2f0f4);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  color: var(--wr-ink);
+  overflow: hidden;
+}
+
+.wr-award__medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: conic-gradient(from 210deg, #ffd9a8, #f05a00, #ffb27d, #c2410c, #ffd9a8);
+  box-shadow: 0 12px 28px -12px rgba(240, 90, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  animation: wr-medal 6s ease-in-out infinite;
+}
+
+.wr-award__medal::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 35% 30%, #fff7ef, #ffe3c7 70%);
+}
+
+.wr-award__icon {
+  position: relative;
+  z-index: 1;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.wr-award__ribbon {
+  position: absolute;
+  top: 18px;
+  right: -34px;
+  rotate: 35deg;
+  padding: 4px 40px;
+  background: var(--hp-ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.wr-award__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.wr-award__text {
+  margin: 0;
+  color: var(--wr-mute);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+@keyframes wr-medal {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-award__medal {
+    animation: none;
+  }
+}

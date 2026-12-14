@@ -131,6 +131,67 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  * Stripe Payment Link for "Get my Wrapped" (€49, live, product prod_VoBFrkQQ4C9txI).
  * After payment Stripe sends buyers to /wrapped?paid=1, which shows a thank-you note.
  */
+/**
+ * Our own end-of-year awards, Wrapped style. Each one rests on a confirmed fact
+ * and names no client. External prizes go here too once Loic confirms them.
+ */
+export const awards: { icon: string; title: L; text: L }[] = [
+	{
+		icon: "📦",
+		title: { en: "The Big Move", fr: "Le Grand Déménagement", it: "Il Grande Trasloco" },
+		text: {
+			en: "112,136 records carried to a new system, and not one lost.",
+			fr: "112 136 dossiers transférés vers un nouveau système, sans en perdre un seul.",
+			it: "112.136 pratiche portate su un nuovo sistema, senza perderne nemmeno una.",
+		},
+	},
+	{
+		icon: "📱",
+		title: { en: "Double Store", fr: "Doublé sur les stores", it: "Doppietta negli store" },
+		text: {
+			en: "Live on the App Store and on Google Play.",
+			fr: "En ligne sur l'App Store et sur Google Play.",
+			it: "Online sull'App Store e su Google Play.",
+		},
+	},
+	{
+		icon: "🍸",
+		title: { en: "Best Bartender Without Hands", fr: "Meilleur barman sans les mains", it: "Miglior barman senza mani" },
+		text: {
+			en: "Our software now pours the drinks on two families of cocktail machines.",
+			fr: "Notre logiciel sert désormais les cocktails sur deux gammes de machines.",
+			it: "Il nostro software ora serve i cocktail su due linee di macchine.",
+		},
+	},
+	{
+		icon: "🛡️",
+		title: { en: "Proof of Origin", fr: "Preuve d'origine", it: "Prova d'origine" },
+		text: {
+			en: "A photo platform approved for the C2PA standard of verified images.",
+			fr: "Une plateforme photo homologuée pour la norme C2PA des images vérifiées.",
+			it: "Una piattaforma foto approvata per lo standard C2PA delle immagini verificate.",
+		},
+	},
+	{
+		icon: "🚀",
+		title: { en: "Home-Grown Launch", fr: "Lancement maison", it: "Lancio fatto in casa" },
+		text: {
+			en: "We launched a product of our own: est8, for real estate agents.",
+			fr: "Nous avons lancé notre propre produit : est8, pour les agents immobiliers.",
+			it: "Abbiamo lanciato un prodotto tutto nostro: est8, per gli agenti immobiliari.",
+		},
+	},
+	{
+		icon: "🎙️",
+		title: { en: "On Air", fr: "À l'antenne", it: "In onda" },
+		text: {
+			en: "Two hours live on managing with AI, alongside three other speakers.",
+			fr: "Deux heures en direct sur le management avec l'IA, aux côtés de trois intervenants.",
+			it: "Due ore in diretta sul management con l'IA, insieme ad altri tre relatori.",
+		},
+	},
+];
+
 export const wrappedCheckoutUrl = "https://buy.stripe.com/eVqfZig0575lc2e2P22sM00";
 
 export interface Talk {
@@ -179,6 +240,8 @@ export interface WrappedCopy {
 	chapters: string[];
 	thanksLead: string;
 	thanksTitle: string;
+	awardsLead: string;
+	awardsTitle: string;
 	thanksBody: string;
 	thanksWish: string;
 	numbersLead: string;
@@ -224,9 +287,11 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Back to the site",
 		intro: "Twelve months of building products with the people who trusted us. Here is our year in a few numbers, and a lot of thanks.",
 		scroll: "Scroll to play",
-		chapters: ["Intro", "In numbers", "Thank you", "Moments", "Webinar", "2027"],
+		chapters: ["Intro", "In numbers", "Thank you", "Moments", "Awards", "Webinar", "2027"],
 		thanksLead: "Thank you",
-		thanksTitle: "To every team that built with us this year.",
+		thanksTitle: "To every team we built with in 2026.",
+		awardsLead: "The 2026 awards",
+		awardsTitle: "And the trophy goes to…",
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
 		thanksWish: "Wishing you a wonderful 2027.",
 		numbersLead: "2026 in numbers",
@@ -270,9 +335,11 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Retour au site",
 		intro: "Douze mois à construire des produits avec celles et ceux qui nous ont fait confiance. Voici notre année en quelques chiffres, et beaucoup de mercis.",
 		scroll: "Faites défiler",
-		chapters: ["Intro", "En chiffres", "Merci", "Moments", "Webinaire", "2027"],
+		chapters: ["Intro", "En chiffres", "Merci", "Moments", "Trophées", "Webinaire", "2027"],
 		thanksLead: "Merci",
-		thanksTitle: "À toutes les équipes qui ont construit avec nous cette année.",
+		thanksTitle: "À toutes nos équipes de 2026.",
+		awardsLead: "Les trophées 2026",
+		awardsTitle: "Et le trophée revient à…",
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
 		thanksWish: "Nous vous souhaitons une très belle année 2027.",
 		numbersLead: "2026 en chiffres",
@@ -316,9 +383,11 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Torna al sito",
 		intro: "Dodici mesi passati a costruire prodotti con chi ci ha dato fiducia. Ecco il nostro anno in qualche numero, e tanti grazie.",
 		scroll: "Scorri",
-		chapters: ["Intro", "In numeri", "Grazie", "Momenti", "Webinar", "2027"],
+		chapters: ["Intro", "In numeri", "Grazie", "Momenti", "Premi", "Webinar", "2027"],
 		thanksLead: "Grazie",
-		thanksTitle: "A tutti i team che hanno costruito con noi quest'anno.",
+		thanksTitle: "A tutti i nostri team del 2026.",
+		awardsLead: "I premi 2026",
+		awardsTitle: "E il premio va a…",
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
 		thanksWish: "Vi auguriamo uno splendido 2027.",
 		numbersLead: "Il 2026 in numeri",

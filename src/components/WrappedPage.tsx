@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { siteLocales, type SiteLocale } from "../siteContent";
 import { SITE_URL, routePath, workPath, wrappedPath } from "../routes";
-import { figures, moments, talks, thanked, wrappedCheckoutUrl, wrappedCopy } from "../wrappedContent";
+import { awards, figures, moments, talks, thanked, wrappedCheckoutUrl, wrappedCopy } from "../wrappedContent";
 
-const allChapters = ["wr-intro", "wr-numbers", "wr-thanks", "wr-moments", "wr-stage", "wr-outro"] as const;
+const allChapters = ["wr-intro", "wr-numbers", "wr-thanks", "wr-moments", "wr-awards", "wr-stage", "wr-outro"] as const;
 type ChapterId = (typeof allChapters)[number];
 /** Only confirmed talks are shown; the "On stage" chapter is hidden until there is one. */
 const shownTalks = talks.filter((talk) => talk.confirmed);
@@ -391,7 +391,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<p className="wr-thanks__word" aria-hidden="true">
 							<ShinyText>{w.thanksLead}</ShinyText>
 						</p>
-						<h2 className="wr-title wr-title--center">
+						<h2 className="wr-title wr-title--center wr-title--line">
 							<span className="sr-only">{w.thanksLead}. </span>
 							<BlurText text={w.thanksTitle} />
 						</h2>
@@ -443,6 +443,44 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 
 				{/* 04 One moment per team */}
 				<Moments locale={locale} />
+
+				{/* 05 Awards: our own, each from a confirmed fact */}
+				<section id="wr-awards" className="wr-chapter wr-awards">
+					<div className="wr-aurora wr-aurora--soft" aria-hidden="true">
+						<span />
+						<span />
+						<span />
+					</div>
+					<div className="wr-shell wr-center">
+						<motion.p className="wr-kicker" {...rise()}>
+							{w.awardsLead}
+						</motion.p>
+						<h2 className="wr-title wr-title--center">
+							<BlurText text={w.awardsTitle} />
+						</h2>
+						<ul className="wr-awards__grid">
+							{awards.map((award, index) => (
+								<motion.li
+									key={award.title.en}
+									className="wr-award"
+									initial={{ opacity: 0, y: 60, rotate: index % 2 ? 4 : -4, scale: 0.9 }}
+									whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+									viewport={{ once: true, amount: 0.3 }}
+									transition={{ type: "spring", stiffness: 160, damping: 16, delay: (index % 3) * 0.12 }}
+								>
+									<SpotlightTiltCard className="wr-award__inner">
+										<span className="wr-award__medal" aria-hidden="true">
+											<span className="wr-award__icon">{award.icon}</span>
+										</span>
+										<span className="wr-award__ribbon">2026</span>
+										<h3 className="wr-award__title">{award.title[locale]}</h3>
+										<p className="wr-award__text">{award.text[locale]}</p>
+									</SpotlightTiltCard>
+								</motion.li>
+							))}
+						</ul>
+					</div>
+				</section>
 
 				{/* 06 On stage */}
 				{shownTalks.length > 0 ? (
