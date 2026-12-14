@@ -17,7 +17,7 @@ export const thanked: { name: string; logo?: string; width?: number; slug?: Case
 	{ name: "AFOCAL", logo: "/logos/clients/afocal.webp", width: 269, slug: "afocal" },
 	{ name: "ALL IN APPLI" },
 	{ name: "Dataflow", logo: "/logos/clients/dataflow.webp", width: 626, slug: "dataflow" },
-	{ name: "Emma Intuition", url: "https://www.emma-intuition.com/" },
+	{ name: "Emma Intuition", logo: "/logos/clients/emma-intuition.webp", width: 352, url: "https://www.emma-intuition.com/" },
 	{ name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414, slug: "hans-lucas" },
 	{ name: "Mixologiq", logo: "/logos/clients/mixologiq.webp", width: 511, slug: "mixologiq" },
 	{ name: "Odyssey", logo: "/logos/clients/odyssey.webp", width: 445, slug: "odyssey" },
