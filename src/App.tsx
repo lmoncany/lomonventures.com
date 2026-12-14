@@ -14,6 +14,14 @@ export interface AppProps {
 
 function App({ route: routeProp, notFound = false }: AppProps) {
   const route = routeProp ?? parsePath(typeof window === "undefined" ? "/" : window.location.pathname);
+  if (route.wrapped && !notFound) {
+    // Full-screen story: no site header or footer.
+    return (
+      <div className="poc-site">
+        <WrappedPage locale={route.locale} />
+      </div>
+    );
+  }
   return (
     <div className="poc-site">
       <SiteHeader
@@ -25,8 +33,6 @@ function App({ route: routeProp, notFound = false }: AppProps) {
       />
       {notFound ? (
         <NotFound locale={route.locale} />
-      ) : route.wrapped ? (
-        <WrappedPage locale={route.locale} />
       ) : route.work === "index" ? (
         <WorkIndex locale={route.locale} />
       ) : route.work ? (

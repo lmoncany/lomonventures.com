@@ -14,7 +14,7 @@ export const wrappedFigures = {
 	commits: 2793,
 	repos: 32,
 	afocalRecords: 112136,
-	caseStudies: 7,
+	caseStudies: 8,
 };
 
 /** Loïc's own 2026 commits per case-study project (same numbers as the case pages). */
@@ -24,8 +24,9 @@ export const topProjects: { name: string; slug: CaseSlug; commits: number }[] = 
 	{ name: "ListingVid", slug: "listingvid", commits: 484 },
 	{ name: "AFOCAL", slug: "afocal", commits: 277 },
 	{ name: "est8", slug: "est8", commits: 276 },
-	{ name: "Hans Lucas", slug: "hans-lucas", commits: 202 },
+	{ name: "Hans Lucas", slug: "hans-lucas", commits: 164 },
 	{ name: "A-Meego", slug: "a-meego", commits: 89 },
+	{ name: "Odyssey", slug: "odyssey", commits: 38 },
 ];
 
 export interface Talk {
@@ -56,6 +57,10 @@ export interface WrappedCopy {
 	kicker: string;
 	title: string;
 	titleAccent: string;
+	titleWords: string[];
+	tickerA: string;
+	tickerB: string;
+	close: string;
 	intro: string;
 	scroll: string;
 	chapters: string[];
@@ -88,10 +93,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: our year in review",
 		seoDescription:
-			"Lomon Ventures' 2026, played back: 2,793 commits across 32 repositories, 7 case studies, 112,136 records migrated, a C2PA conformance approval and a SaaS of our own.",
+			"Lomon Ventures' 2026, played back: 2,793 commits across 32 repositories, 8 case studies, 112,136 records migrated, a C2PA conformance approval and a SaaS of our own.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Our year,",
 		titleAccent: "played back.",
+		titleWords: ["played back.", "shipped.", "deployed.", "debugged."],
+		tickerA: "2,793 commits ✦ 32 repositories ✦ 8 case studies ✦ 3 languages ✦ ",
+		tickerB: "Build ✦ Ship ✦ Verify ✦ Repeat ✦ ",
+		close: "Back to the site",
 		intro: "Twelve months of building, counted from the git history and the projects themselves. Every number on this page is verified.",
 		scroll: "Scroll to play",
 		chapters: ["Intro", "Commits", "Top projects", "Biggest import", "Milestones", "On stage", "2027"],
@@ -109,7 +118,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		milestonesTitle: "Firsts, launches and approvals.",
 		milestones: [
 			{ value: "C2PA 2.4", label: "Conformance approval, Assurance Level 1, for JPEG claims", project: "Dataflow", slug: "dataflow" },
-			{ value: "v0.8.15", label: "iOS release of the photographers' portfolio app", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "v0.8.15", label: "Release of the Hans Lucas portfolio app, iOS and Android", project: "Hans Lucas", slug: "hans-lucas" },
 			{ value: "€49", label: "per agent per month: est8, our own SaaS, is live with a 7-day trial", project: "est8", slug: "est8" },
 			{ value: "Dec 15", label: "Dataflow's public opening", project: "Dataflow", slug: "dataflow" },
 		],
@@ -120,7 +129,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		outroAccent: "Bring the next project.",
 		outroBody: "Have a workflow, an idea or a half-built product? You talk to the person who will build it.",
 		outroStats: [
-			["7", "case studies"],
+			["8", "case studies"],
 			["32", "repositories"],
 			["1", "SaaS of our own"],
 			["3", "languages on this site"],
@@ -132,10 +141,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped : notre année en revue",
 		seoDescription:
-			"L'année 2026 de Lomon Ventures, rejouée : 2 793 commits sur 32 dépôts, 7 études de cas, 112 136 enregistrements migrés, une approbation C2PA et notre propre SaaS.",
+			"L'année 2026 de Lomon Ventures, rejouée : 2 793 commits sur 32 dépôts, 8 études de cas, 112 136 enregistrements migrés, une approbation C2PA et notre propre SaaS.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Notre année,",
 		titleAccent: "rejouée.",
+		titleWords: ["rejouée.", "livrée.", "déployée.", "codée."],
+		tickerA: "2 793 commits ✦ 32 dépôts ✦ 8 études de cas ✦ 3 langues ✦ ",
+		tickerB: "Construire ✦ Livrer ✦ Vérifier ✦ Recommencer ✦ ",
+		close: "Retour au site",
 		intro: "Douze mois de construction, comptés à partir de l'historique git et des projets eux-mêmes. Chaque chiffre de cette page est vérifié.",
 		scroll: "Faites défiler",
 		chapters: ["Intro", "Commits", "Top projets", "Plus gros import", "Temps forts", "Sur scène", "2027"],
@@ -153,7 +166,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		milestonesTitle: "Premières, lancements et approbations.",
 		milestones: [
 			{ value: "C2PA 2.4", label: "Approbation de conformité, niveau d'assurance 1, pour les claims JPEG", project: "Dataflow", slug: "dataflow" },
-			{ value: "v0.8.15", label: "Version iOS de l'app de portfolio des photographes", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "v0.8.15", label: "Version de l'app de portfolio Hans Lucas, iOS et Android", project: "Hans Lucas", slug: "hans-lucas" },
 			{ value: "49 €", label: "par agent et par mois : est8, notre propre SaaS, est en ligne avec 7 jours d'essai", project: "est8", slug: "est8" },
 			{ value: "15 déc.", label: "Ouverture publique de Dataflow", project: "Dataflow", slug: "dataflow" },
 		],
@@ -164,7 +177,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		outroAccent: "Apportez le prochain projet.",
 		outroBody: "Un workflow, une idée ou un produit à moitié construit ? Vous parlez à la personne qui va le construire.",
 		outroStats: [
-			["7", "études de cas"],
+			["8", "études de cas"],
 			["32", "dépôts"],
 			["1", "SaaS maison"],
 			["3", "langues sur ce site"],
@@ -176,10 +189,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: il nostro anno in rassegna",
 		seoDescription:
-			"Il 2026 di Lomon Ventures, riavvolto: 2.793 commit su 32 repository, 7 casi studio, 112.136 record migrati, un'approvazione C2PA e un SaaS nostro.",
+			"Il 2026 di Lomon Ventures, riavvolto: 2.793 commit su 32 repository, 8 casi studio, 112.136 record migrati, un'approvazione C2PA e un SaaS nostro.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Il nostro anno,",
 		titleAccent: "riavvolto.",
+		titleWords: ["riavvolto.", "consegnato.", "rilasciato.", "programmato."],
+		tickerA: "2.793 commit ✦ 32 repository ✦ 8 casi studio ✦ 3 lingue ✦ ",
+		tickerB: "Costruire ✦ Consegnare ✦ Verificare ✦ Ripetere ✦ ",
+		close: "Torna al sito",
 		intro: "Dodici mesi di sviluppo, contati dalla cronologia git e dai progetti stessi. Ogni numero in questa pagina è verificato.",
 		scroll: "Scorri per iniziare",
 		chapters: ["Intro", "Commit", "Top progetti", "Import più grande", "Momenti", "Sul palco", "2027"],
@@ -197,7 +214,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		milestonesTitle: "Prime volte, lanci e approvazioni.",
 		milestones: [
 			{ value: "C2PA 2.4", label: "Approvazione di conformità, livello di garanzia 1, per i claim JPEG", project: "Dataflow", slug: "dataflow" },
-			{ value: "v0.8.15", label: "Release iOS dell'app portfolio dei fotografi", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "v0.8.15", label: "Release dell'app portfolio Hans Lucas, iOS e Android", project: "Hans Lucas", slug: "hans-lucas" },
 			{ value: "49 €", label: "per agente al mese: est8, il nostro SaaS, è online con 7 giorni di prova", project: "est8", slug: "est8" },
 			{ value: "15 dic", label: "Apertura pubblica di Dataflow", project: "Dataflow", slug: "dataflow" },
 		],
@@ -208,7 +225,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		outroAccent: "Porta il prossimo progetto.",
 		outroBody: "Un workflow, un'idea o un prodotto a metà? Parli con la persona che lo costruirà.",
 		outroStats: [
-			["7", "casi studio"],
+			["8", "casi studio"],
 			["32", "repository"],
 			["1", "SaaS nostro"],
 			["3", "lingue su questo sito"],

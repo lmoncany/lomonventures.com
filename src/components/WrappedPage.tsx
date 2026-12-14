@@ -1,9 +1,11 @@
 import { MotionConfig, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import BrandMark from "./BrandMark";
+import { BlurText, ClickSpark, DecryptedText, Particles, RotatingText, ScrollScene, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { PrimaryCta } from "./Sections";
-import { homepageCopy, type SiteLocale } from "../siteContent";
-import { workPath } from "../routes";
+import { homepageCopy, siteLocales, type SiteLocale } from "../siteContent";
+import { routePath, workPath, wrappedPath } from "../routes";
 import { talks, topProjects, wrappedCopy, wrappedFigures } from "../wrappedContent";
 
 const allChapters = ["wr-intro", "wr-commits", "wr-top", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
@@ -87,6 +89,32 @@ function ChapterRail({ labels }: { labels: string[] }) {
 	);
 }
 
+/** The page runs without the site header: a brand link home, languages and a close button. */
+function TopBar({ locale, close }: { locale: SiteLocale; close: string }) {
+	return (
+		<div className="wr-topbar">
+			<a className="wr-topbar__brand" href={routePath(locale)}>
+				<BrandMark className="h-7 w-7" />
+				<span>Lomon Ventures</span>
+			</a>
+			<div className="wr-topbar__right">
+				<nav className="wr-topbar__langs" aria-label="Language">
+					{siteLocales.map((item) => (
+						<a key={item} href={wrappedPath(item)} hrefLang={item} lang={item} aria-current={item === locale ? "page" : undefined}>
+							{item.toUpperCase()}
+						</a>
+					))}
+				</nav>
+				<a className="wr-topbar__close" href={routePath(locale)} aria-label={close} title={close}>
+					<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+						<path d="M6 6l12 12M18 6 6 18" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	);
+}
+
 function ScrollProgress() {
 	const { scrollYProgress } = useScroll();
 	const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
@@ -101,8 +129,10 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 
 	return (
 		<MotionConfig reducedMotion="user">
+			<ClickSpark>
 			<main className="wr">
 				<ScrollProgress />
+				<TopBar locale={locale} close={w.close} />
 				<ChapterRail labels={w.chapters} />
 
 				{/* 01 Intro */}
@@ -112,9 +142,10 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<span />
 						<span />
 					</div>
+					<Particles />
 					<div className="wr-shell">
 						<motion.p className="wr-kicker" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-							{w.kicker}
+							<ShinyText>{w.kicker}</ShinyText>
 						</motion.p>
 						<h1 id="wr-title" className="wr-intro__title">
 							<motion.span
@@ -128,44 +159,36 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							</motion.span>
 							<motion.span className="wr-intro__line" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }}>
 								<span className="sr-only">2026 Wrapped. </span>
-								{w.title} <em>{w.titleAccent}</em>
+								{w.title} <em><RotatingText words={w.titleWords} /></em>
 							</motion.span>
 						</h1>
-						<motion.p className="wr-lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45 }}>
-							{w.intro}
-						</motion.p>
+						<BlurText as="p" className="wr-lede" text={w.intro} delay={0.5} stagger={0.03} />
 						<a className="wr-scroll" href="#wr-commits">
 							<span>{w.scroll}</span>
 							<Icon name="arrowRight" className="h-4 w-4 wr-scroll__icon" />
 						</a>
 					</div>
-					<div className="wr-marquee" aria-hidden="true">
-						<div className="wr-marquee__track">
-							{[...marquee, ...marquee].map((name, index) => (
-								<span key={`${name}-${index}`}>
-									{name} <i>✦</i>
-								</span>
-							))}
-						</div>
-					</div>
 				</section>
+
+				<ScrollVelocity rows={[w.tickerA, marquee.join(" ✦ ") + " ✦ "]} />
 
 				{/* 02 Commits */}
 				<section id="wr-commits" className="wr-chapter wr-commits">
-					<div className="wr-shell wr-center">
+					<Particles count={60} />
+					<ScrollScene className="wr-shell wr-center">
 						<motion.p className="wr-kicker" {...rise()}>
 							{w.commitsLead}
 						</motion.p>
-						<motion.p className="wr-giant" {...rise(0.1)}>
+						<motion.p className="wr-giant wr-giant--flow" {...rise(0.1)}>
 							<CountUp value={wrappedFigures.commits} locale={locale} />
 						</motion.p>
-						<motion.h2 className="wr-giant__label" {...rise(0.2)}>
-							{w.commitsLabel}
-						</motion.h2>
+						<h2 className="wr-giant__label">
+							<BlurText text={w.commitsLabel} delay={0.3} />
+						</h2>
 						<motion.p className="wr-note" {...rise(0.3)}>
 							{w.commitsNote(fmt(wrappedFigures.repos))}
 						</motion.p>
-					</div>
+					</ScrollScene>
 					<div className="wr-ring" aria-hidden="true" />
 				</section>
 
@@ -175,9 +198,9 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<motion.p className="wr-kicker" {...rise()}>
 							{w.topLead}
 						</motion.p>
-						<motion.h2 className="wr-title" {...rise(0.08)}>
-							{w.topTitle}
-						</motion.h2>
+						<h2 className="wr-title">
+							<BlurText text={w.topTitle} />
+						</h2>
 						<ol className="wr-chart">
 							{topProjects.map((project, index) => (
 								<motion.li key={project.slug} {...rise(0.05 * index)}>
@@ -206,23 +229,23 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 
 				{/* 04 Biggest import */}
 				<section id="wr-records" className="wr-chapter wr-records">
-					<div className="wr-shell wr-center">
+					<ScrollScene className="wr-shell wr-center">
 						<motion.p className="wr-kicker wr-kicker--ink" {...rise()}>
 							{w.recordsLead}
 						</motion.p>
 						<motion.p className="wr-giant wr-giant--ink" {...rise(0.1)}>
 							<CountUp value={wrappedFigures.afocalRecords} locale={locale} duration={2.2} />
 						</motion.p>
-						<motion.h2 className="wr-giant__label wr-giant__label--ink" {...rise(0.2)}>
-							{w.recordsLabel}
-						</motion.h2>
+						<h2 className="wr-giant__label wr-giant__label--ink">
+							<BlurText text={w.recordsLabel} delay={0.3} stagger={0.05} />
+						</h2>
 						<motion.p className="wr-note wr-note--ink" {...rise(0.3)}>
 							{w.recordsNote}
 						</motion.p>
 						<motion.a className="wr-pill wr-pill--ink" href={workPath(locale, "afocal")} {...rise(0.4)}>
 							AFOCAL <Icon name="arrowRight" className="h-4 w-4" />
 						</motion.a>
-					</div>
+					</ScrollScene>
 				</section>
 
 				{/* 05 Milestones */}
@@ -231,18 +254,22 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<motion.p className="wr-kicker" {...rise()}>
 							{w.milestonesLead}
 						</motion.p>
-						<motion.h2 className="wr-title" {...rise(0.08)}>
-							{w.milestonesTitle}
-						</motion.h2>
+						<h2 className="wr-title">
+							<BlurText text={w.milestonesTitle} />
+						</h2>
 						<ul className="wr-cards">
 							{w.milestones.map((item, index) => (
 								<motion.li key={item.value} className="wr-card" {...rise(0.08 * index)}>
-									<a href={workPath(locale, item.slug)}>
-										<span className="wr-card__project">{item.project}</span>
-										<strong>{item.value}</strong>
-										<span className="wr-card__label">{item.label}</span>
-										<Icon name="arrowRight" className="h-5 w-5 wr-card__arrow" />
-									</a>
+									<SpotlightTiltCard className="wr-card__inner">
+										<a href={workPath(locale, item.slug)}>
+											<span className="wr-card__project">{item.project}</span>
+											<strong>
+												<DecryptedText text={item.value} />
+											</strong>
+											<span className="wr-card__label">{item.label}</span>
+											<Icon name="arrowRight" className="h-5 w-5 wr-card__arrow" />
+										</a>
+									</SpotlightTiltCard>
 								</motion.li>
 							))}
 						</ul>
@@ -282,6 +309,8 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 				</section>
 				) : null}
 
+				<ScrollVelocity rows={[w.tickerB]} />
+
 				{/* 07 Outro */}
 				<section id="wr-outro" className="wr-chapter wr-outro">
 					<div className="wr-aurora wr-aurora--soft" aria-hidden="true">
@@ -289,22 +318,29 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<span />
 						<span />
 					</div>
+					<Particles count={70} />
 					<div className="wr-shell wr-center">
 						<motion.p className="wr-kicker" {...rise()}>
 							{w.outroKicker}
 						</motion.p>
-						<motion.h2 className="wr-outro__title" {...rise(0.08)}>
-							{w.outroTitle} <em>{w.outroAccent}</em>
-						</motion.h2>
+						<h2 className="wr-outro__title">
+							<BlurText text={w.outroTitle} stagger={0.1} /> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
+						</h2>
 						<motion.p className="wr-lede" {...rise(0.16)}>
 							{w.outroBody}
 						</motion.p>
 						<motion.dl className="wr-stats" {...rise(0.22)}>
-							{w.outroStats.map(([value, label]) => (
-								<div key={label}>
+							{w.outroStats.map(([value, label], index) => (
+								<motion.div
+									key={label}
+									initial={{ opacity: 0, scale: 0.6 }}
+									whileInView={{ opacity: 1, scale: 1 }}
+									viewport={{ once: true, amount: 0.6 }}
+									transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.3 + index * 0.1 }}
+								>
 									<dt>{value}</dt>
 									<dd>{label}</dd>
-								</div>
+								</motion.div>
 							))}
 						</motion.dl>
 						<motion.div className="wr-actions" {...rise(0.3)}>
@@ -316,6 +352,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 					</div>
 				</section>
 			</main>
+			</ClickSpark>
 		</MotionConfig>
 	);
 }

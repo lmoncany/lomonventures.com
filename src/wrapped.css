@@ -18,12 +18,6 @@
   overflow-x: clip;
 }
 
-/* The light header stays solid above the dark story. */
-.poc-site:has(.wr) .poc-nav {
-  background: var(--hp-canvas);
-  border-bottom-color: var(--hp-hairline);
-}
-
 .wr ::selection {
   background: var(--wr-accent);
   color: #16151a;
@@ -46,7 +40,7 @@
 .wr-chapter {
   position: relative;
   isolation: isolate;
-  min-height: calc(100svh - 72px);
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -217,7 +211,6 @@
 /* ── 01 Intro ────────────────────────────────────────────────────── */
 .wr-intro {
   text-align: center;
-  padding-bottom: 150px;
 }
 
 .wr-intro__title {
@@ -321,39 +314,6 @@
   opacity: 0.32;
 }
 
-.wr-marquee {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 34px;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.wr-marquee__track {
-  display: flex;
-  width: max-content;
-  gap: 36px;
-  animation: wr-marquee 38s linear infinite;
-}
-
-.wr-marquee span {
-  font-size: clamp(22px, 3vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: transparent;
-  -webkit-text-stroke: 1px #6f6a78;
-  white-space: nowrap;
-}
-
-.wr-marquee i {
-  font-style: normal;
-  color: var(--wr-accent);
-  -webkit-text-stroke: 0;
-  margin-left: 32px;
-}
-
 /* ── 02 Commits ──────────────────────────────────────────────────── */
 .wr-giant {
   margin: 0;
@@ -452,6 +412,14 @@
 
 .wr-chart li:first-child .wr-chart__bar {
   background: linear-gradient(90deg, #f05a00, #ff3d6e);
+}
+
+.wr-chart li {
+  transition: background 0.3s;
+}
+
+.wr-chart li:hover {
+  background: linear-gradient(90deg, rgba(240, 90, 0, 0.08), transparent 70%);
 }
 
 .wr-chart__value {
@@ -754,7 +722,211 @@
   margin-top: 36px;
 }
 
+/* ── Top bar (the page has no site header) ─────────────────────── */
+.wr-topbar {
+  position: fixed;
+  inset: 14px 16px auto;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.wr-topbar > * {
+  pointer-events: auto;
+}
+
+.wr-topbar__brand,
+.wr-topbar__langs,
+.wr-topbar__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 13, 17, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--wr-ink);
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.wr-topbar__right {
+  display: flex;
+  gap: 8px;
+}
+
+.wr-topbar__langs {
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.wr-topbar__langs a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 34px;
+  border-radius: 999px;
+  color: var(--wr-mute);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.wr-topbar__langs a[aria-current="page"] {
+  background: var(--wr-ink);
+  color: var(--wr-bg);
+}
+
+.wr-topbar__close {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+
+.wr-topbar__close:hover,
+.wr-topbar__brand:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 520px) {
+  .wr-topbar__brand span {
+    display: none;
+  }
+}
+
+.wr-giant--flow {
+  background: linear-gradient(90deg, #ff6b1a, #ffb27d, #ff3d6e, #ff6b1a);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wr-sheen 6s linear infinite alternate;
+}
+
+/* ── Effects (components/wrapped/fx.tsx) ─────────────────────────── */
+.fx-blur__word {
+  display: inline-block;
+}
+
+.fx-shiny {
+  background: linear-gradient(110deg, var(--wr-accent) 40%, #ffe2cf 50%, var(--wr-accent) 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-shine 3.2s linear infinite;
+}
+
+.fx-rotate {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+}
+
+.fx-rotate__word {
+  display: inline-block;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ff8a3d, #ff3d6e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fx-decrypt {
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-velocity {
+  position: relative;
+  z-index: 2;
+  padding: 26px 0;
+  background: var(--wr-bg);
+  border-block: 1px solid var(--wr-line);
+  overflow: hidden;
+}
+
+.fx-velocity__row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fx-velocity__track {
+  display: flex;
+  width: max-content;
+}
+
+.fx-velocity__track span {
+  display: block;
+  padding-right: 0.3em;
+  font-size: clamp(32px, 5.4vw, 72px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--wr-ink);
+}
+
+.fx-velocity__row:nth-child(2) .fx-velocity__track span {
+  color: transparent;
+  -webkit-text-stroke: 1.2px #8b8594;
+}
+
+.fx-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fx-sparks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.fx-spot {
+  position: relative;
+  height: 100%;
+  border-radius: var(--hp-radius);
+  transform-style: preserve-3d;
+}
+
+.fx-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 138, 61, 0.18), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fx-spot:hover::before {
+  opacity: 1;
+}
+
 /* ── Keyframes ───────────────────────────────────────────────────── */
+@keyframes fx-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
 @keyframes wr-sheen {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
@@ -795,8 +967,11 @@
     transition: none !important;
   }
 
-  .wr-marquee__track {
-    transform: none;
+  .fx-shiny,
+  .fx-rotate__word,
+  .wr-giant--flow {
+    background: none;
+    color: var(--wr-accent);
   }
 
   .wr-card a:hover {
