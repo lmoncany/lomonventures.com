@@ -252,6 +252,11 @@ function AwardCard({ award, grand = false, locale }: { award: Award; grand?: boo
 		<SpotlightTiltCard className="wr-award__inner">
 			<Laurel stat={typeof award.stat === "string" ? award.stat : award.stat[locale]} grand={grand} />
 			<div className="wr-award__body">
+				{!grand && award.client ? (
+					<p className="wr-award__client">
+						{award.client.logo ? <img src={award.client.logo} alt={award.client.name} width={award.client.width} height={120} loading="lazy" decoding="async" /> : <strong>{award.client.name}</strong>}
+					</p>
+				) : null}
 				<p className="wr-award__meta">
 					<span className="wr-award__winner">
 						<span aria-hidden="true">★</span> {w.awardsWinner} · 2026
@@ -644,7 +649,10 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						</motion.h2>
 						<ul className="wr-talks">
 							{shownTalks.map((talk, index) => (
-								<motion.li key={talk.title.en} className="wr-talk" {...rise(0.1 * index)}>
+								<motion.li key={talk.title.en} className={`wr-talk${talk.image ? " wr-talk--image" : ""}`} {...rise(0.1 * index)}>
+									{talk.image ? (
+										<img className="wr-talk__image" src={talk.image.src} alt={talk.image.alt[locale]} width={talk.image.width} height={talk.image.height} loading="lazy" decoding="async" />
+									) : null}
 									<span className="wr-talk__badge">
 										<span className="wr-talk__live" aria-hidden="true" />
 										{talk.format[locale]}
