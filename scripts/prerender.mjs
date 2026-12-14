@@ -85,7 +85,7 @@ for (const route of siteRoutes) {
   });
 }
 
-// Real 404: noindex, no canonical, served by Vercel with a 404 status.
+// Real 404: noindex, no canonical, served with a 404 status (see Caddyfile).
 written.push(await emit("404.html", compose(render("/", { notFound: true }))));
 
 const today = new Date().toISOString().slice(0, 10);
