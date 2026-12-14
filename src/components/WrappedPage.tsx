@@ -594,7 +594,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							{w.outroKicker}
 						</motion.p>
 						<h2 className="wr-outro__title">
-							<BlurText text={w.outroTitle} stagger={0.1} /> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
+							<span className="wr-outro__line"><BlurText text={w.outroTitle} stagger={0.1} /></span> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
 						</h2>
 						<motion.figure className="wr-founder" {...rise(0.16)}>
 							<span className="wr-founder__ring" aria-hidden="true" />

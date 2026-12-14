@@ -1735,3 +1735,20 @@ a.wr-logos__tile:hover {
     opacity: 0;
   }
 }
+
+/* Closing title: exactly two lines where there is room */
+.wr-outro__title {
+  max-width: none;
+  font-size: clamp(36px, 6.2vw, 92px);
+}
+
+.wr-outro__line {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .wr-outro__line,
+  .wr-outro__title em {
+    white-space: nowrap;
+  }
+}
