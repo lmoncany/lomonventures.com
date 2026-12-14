@@ -17,16 +17,17 @@ export const wrappedFigures = {
 	caseStudies: 8,
 };
 
-/** Loïc's own 2026 commits per case-study project (same numbers as the case pages). */
-export const topProjects: { name: string; slug: CaseSlug; commits: number }[] = [
-	{ name: "Mixologiq", slug: "mixologiq", commits: 913 },
-	{ name: "Dataflow", slug: "dataflow", commits: 560 },
-	{ name: "ListingVid", slug: "listingvid", commits: 484 },
-	{ name: "AFOCAL", slug: "afocal", commits: 277 },
-	{ name: "est8", slug: "est8", commits: 276 },
-	{ name: "Hans Lucas", slug: "hans-lucas", commits: 164 },
-	{ name: "A-Meego", slug: "a-meego", commits: 89 },
-	{ name: "Odyssey", slug: "odyssey", commits: 38 },
+/** The teams we built with in 2026, thanked together: alphabetical, no ranking. */
+export const thanked: { name: string; slug?: CaseSlug; url?: string }[] = [
+	{ name: "A-Meego", slug: "a-meego" },
+	{ name: "AFOCAL", slug: "afocal" },
+	{ name: "Dataflow", slug: "dataflow" },
+	{ name: "Hans Lucas / MDALL", slug: "hans-lucas" },
+	{ name: "ListingVid", slug: "listingvid" },
+	{ name: "Mixologiq", slug: "mixologiq" },
+	{ name: "Odyssey", slug: "odyssey" },
+	{ name: "SafeNet Systems", url: "https://safenet-systems.fr/" },
+	{ name: "Veitura" },
 ];
 
 export interface Talk {
@@ -36,17 +37,27 @@ export interface Talk {
 	host: string;
 	date: L;
 	format: L;
+	/** Language of the title when it is not translated. */
+	titleLang?: string;
+	with?: L;
 	url?: string;
 }
 
-/** Talks and webinars of 2026. Details pending from Loïc. */
+/** Talks and webinars of 2026. */
 export const talks: Talk[] = [
 	{
-		confirmed: false,
-		title: { en: "Webinar title to confirm", fr: "Titre du webinaire à confirmer", it: "Titolo del webinar da confermare" },
-		host: "Host to confirm",
-		date: { en: "2026", fr: "2026", it: "2026" },
-		format: { en: "Webinar · Speaker", fr: "Webinaire · Intervenant", it: "Webinar · Relatore" },
+		confirmed: true,
+		title: { en: "Manager avec l'IA : l'humain, les limites, les bons réflexes", fr: "Manager avec l'IA : l'humain, les limites, les bons réflexes", it: "Manager avec l'IA : l'humain, les limites, les bons réflexes" },
+		titleLang: "fr",
+		host: "Ciel Learning · Les Rencontres À Ciel Ouvert",
+		date: { en: "December 8, 2026 · live", fr: "8 décembre 2026 · en direct", it: "8 dicembre 2026 · in diretta" },
+		format: { en: "Live webinar · Speaker", fr: "Webinaire en direct · Intervenant", it: "Webinar in diretta · Relatore" },
+		with: {
+			en: "With Antoine Pecheux, Arnaud Muller and Stefan Mühlemann. Two hours on what AI changes for managers and their teams, and what should stay in human hands.",
+			fr: "Avec Antoine Pecheux, Arnaud Muller et Stefan Mühlemann. Deux heures sur ce que l'IA change pour les managers et leurs équipes, et ce qui doit rester entre leurs mains.",
+			it: "Con Antoine Pecheux, Arnaud Muller e Stefan Mühlemann. Due ore su cosa cambia l'IA per i manager e i loro team, e cosa deve restare nelle mani delle persone.",
+		},
+		url: "https://www.ciel-learning.com/a-ciel-ouvert-decembre-26/",
 	},
 ];
 
@@ -67,10 +78,10 @@ export interface WrappedCopy {
 	commitsLead: string;
 	commitsLabel: string;
 	commitsNote: (repos: string) => string;
-	topLead: string;
-	topTitle: string;
-	topUnit: string;
-	topNote: string;
+	thanksLead: string;
+	thanksTitle: string;
+	thanksBody: string;
+	thanksWish: string;
 	recordsLead: string;
 	recordsLabel: string;
 	recordsNote: string;
@@ -103,14 +114,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Back to the site",
 		intro: "Twelve months of building, counted from the git history and the projects themselves. Every number on this page is verified.",
 		scroll: "Scroll to play",
-		chapters: ["Intro", "Commits", "Top projects", "Biggest import", "Milestones", "On stage", "2027"],
+		chapters: ["Intro", "Commits", "Thank you", "Biggest import", "Milestones", "On stage", "2027"],
 		commitsLead: "First, the volume.",
 		commitsLabel: "commits pushed in 2026",
 		commitsNote: (repos) => `Across ${repos} repositories, from January 1 to December 14.`,
-		topLead: "Your top projects",
-		topTitle: "Where the hours went.",
-		topUnit: "commits",
-		topNote: "Loïc's own commits per project in 2026.",
+		thanksLead: "Thank you",
+		thanksTitle: "To every team that built with us this year.",
+		thanksBody: "Clients, partners, early users: you trusted us with your workflows, your data and your deadlines. Thank you for the year.",
+		thanksWish: "Wishing you a wonderful 2027.",
 		recordsLead: "The biggest single move",
 		recordsLabel: "historical AFOCAL transactions imported and verified",
 		recordsNote: "Years of registrations and payments moved into the new registration API, then checked one by one against the legacy system.",
@@ -151,14 +162,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Retour au site",
 		intro: "Douze mois de construction, comptés à partir de l'historique git et des projets eux-mêmes. Chaque chiffre de cette page est vérifié.",
 		scroll: "Faites défiler",
-		chapters: ["Intro", "Commits", "Top projets", "Plus gros import", "Temps forts", "Sur scène", "2027"],
+		chapters: ["Intro", "Commits", "Merci", "Plus gros import", "Temps forts", "Sur scène", "2027"],
 		commitsLead: "D'abord, le volume.",
 		commitsLabel: "commits poussés en 2026",
 		commitsNote: (repos) => `Sur ${repos} dépôts, du 1er janvier au 14 décembre.`,
-		topLead: "Vos projets phares",
-		topTitle: "Là où sont passées les heures.",
-		topUnit: "commits",
-		topNote: "Commits de Loïc par projet en 2026.",
+		thanksLead: "Merci",
+		thanksTitle: "À chaque équipe qui a construit avec nous cette année.",
+		thanksBody: "Clients, partenaires, premiers utilisateurs : vous nous avez confié vos workflows, vos données et vos échéances. Merci pour cette année.",
+		thanksWish: "Nous vous souhaitons une merveilleuse année 2027.",
 		recordsLead: "Le plus gros déplacement",
 		recordsLabel: "transactions historiques de l'AFOCAL importées et vérifiées",
 		recordsNote: "Des années d'inscriptions et de paiements déplacées dans la nouvelle API d'inscription, puis vérifiées une à une avec le système existant.",
@@ -199,14 +210,14 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		close: "Torna al sito",
 		intro: "Dodici mesi di sviluppo, contati dalla cronologia git e dai progetti stessi. Ogni numero in questa pagina è verificato.",
 		scroll: "Scorri per iniziare",
-		chapters: ["Intro", "Commit", "Top progetti", "Import più grande", "Momenti", "Sul palco", "2027"],
+		chapters: ["Intro", "Commit", "Grazie", "Import più grande", "Momenti", "Sul palco", "2027"],
 		commitsLead: "Prima di tutto, il volume.",
 		commitsLabel: "commit pubblicati nel 2026",
 		commitsNote: (repos) => `Su ${repos} repository, dal 1° gennaio al 14 dicembre.`,
-		topLead: "I progetti top",
-		topTitle: "Dove sono andate le ore.",
-		topUnit: "commit",
-		topNote: "Commit di Loïc per progetto nel 2026.",
+		thanksLead: "Grazie",
+		thanksTitle: "A ogni team che ha costruito con noi quest'anno.",
+		thanksBody: "Clienti, partner, primi utenti: ci avete affidato i vostri workflow, i vostri dati e le vostre scadenze. Grazie per quest'anno.",
+		thanksWish: "Vi auguriamo uno splendido 2027.",
 		recordsLead: "Lo spostamento più grande",
 		recordsLabel: "transazioni storiche AFOCAL importate e verificate",
 		recordsNote: "Anni di iscrizioni e pagamenti spostati nella nuova API di iscrizione, poi verificati uno per uno con il sistema esistente.",
