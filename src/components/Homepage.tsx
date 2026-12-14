@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import BrandMark from "./BrandMark";
 import Icon from "./Icon";
-import { Founder, FinalCta, HeroGlow, Kicker, OfferCards, PrimaryCta, Testimonials } from "./Sections";
+import { ClientStrip, Founder, FinalCta, HeroGlow, Kicker, OfferCards, OwnProduct, PrimaryCta, Testimonials } from "./Sections";
 import { bare, reveal } from "./sectionUtils";
 import { homepageCopy, type SiteLocale } from "../siteContent";
 
@@ -32,13 +32,13 @@ const local: Record<
 	en: {
 		seeWork: "See the work",
 		stats: [
-			["30 days", "to a first useful version"],
 			["6", "products in production"],
+			["1", "SaaS of our own: est8"],
+			["4", "countries with clients"],
 			["15+ yrs", "building for the web"],
-			["100%", "of the code is yours"],
 		],
 		workTitle: "Real products. Real operations.",
-		byline: "Built by Loïc, founder-developer · 9 LinkedIn recommendations",
+		byline: "A founder-led product studio · 9 LinkedIn recommendations",
 		teamAlt: "The A-Meego team in their Bangkok agency",
 		tribe: "Join the AI Tribe",
 		tribeNote: "No form, no funnel. A human answers.",
@@ -46,13 +46,13 @@ const local: Record<
 	fr: {
 		seeWork: "Voir les projets",
 		stats: [
-			["30 jours", "pour une première version utile"],
 			["6", "produits en production"],
+			["1", "SaaS maison : est8"],
+			["4", "pays clients"],
 			["15+ ans", "à construire pour le web"],
-			["100 %", "du code vous appartient"],
 		],
 		workTitle: "De vrais produits. De vraies opérations.",
-		byline: "Construit par Loïc, fondateur-développeur · 9 recommandations LinkedIn",
+		byline: "Un studio produit mené par son fondateur · 9 recommandations LinkedIn",
 		teamAlt: "L'équipe A-Meego dans son agence de Bangkok",
 		tribe: "Rejoindre l'AI Tribe",
 		tribeNote: "Pas de formulaire, pas de tunnel. Un humain vous répond.",
@@ -60,13 +60,13 @@ const local: Record<
 	it: {
 		seeWork: "Guarda i progetti",
 		stats: [
-			["30 giorni", "per una prima versione utile"],
 			["6", "prodotti in produzione"],
+			["1", "SaaS nostro: est8"],
+			["4", "paesi con clienti"],
 			["15+ anni", "di sviluppo web"],
-			["100%", "del codice è tuo"],
 		],
 		workTitle: "Prodotti reali. Operazioni reali.",
-		byline: "Costruito da Loïc, founder-developer · 9 raccomandazioni LinkedIn",
+		byline: "Uno studio di prodotto guidato dal fondatore · 9 raccomandazioni LinkedIn",
 		teamAlt: "Il team A-Meego nella sua agenzia di Bangkok",
 		tribe: "Entra nella AI Tribe",
 		tribeNote: "Nessun form, nessun funnel. Risponde una persona.",
@@ -140,12 +140,19 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 				</div>
 			</section>
 
-			<section id="portfolio" className="hp-section">
+			<section id="products" className="hp-section">
+				<div className="hp-shell">
+					<OwnProduct locale={locale} />
+				</div>
+			</section>
+
+			<section id="portfolio" className="hp-section hp-section--soft">
 				<div className="hp-shell">
 					<motion.header className="hp-head" {...reveal()}>
 						<Kicker>{bare(c.s06kicker)}</Kicker>
 						<h2>{l.workTitle}</h2>
 					</motion.header>
+					<ClientStrip locale={locale} />
 					<div className="hp-work">
 						{[
 							{ eyebrow: c.case1eyebrow, lead: c.case1h2Lead, accent: c.case1h2Accent, body: c.case1body, cta: c.case1cta, href: "https://a-meego.com", img: "/images/a-meego-team.webp", imgW: 1200, imgH: 900, alt: l.teamAlt, inset: "/images/a-meego-screenshot.webp", insetAlt: "A-Meego website screenshot" },
@@ -172,13 +179,13 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 				</div>
 			</section>
 
-			<section id="founder" className="hp-section hp-section--soft">
+			<section id="founder" className="hp-section">
 				<div className="hp-shell">
 					<Founder locale={locale} />
 				</div>
 			</section>
 
-			<section id="how-it-works" className="hp-section">
+			<section id="how-it-works" className="hp-section hp-section--soft">
 				<div className="hp-shell">
 					<motion.header className="hp-head" {...reveal()}>
 						<Kicker>{bare(c.s03kicker)}</Kicker>
@@ -201,7 +208,7 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 				</div>
 			</section>
 
-			<section id="offers" className="hp-section hp-section--soft">
+			<section id="offers" className="hp-section">
 				<div className="hp-shell">
 					<motion.header className="hp-head" {...reveal()}>
 						<Kicker>{bare(c.s04kicker)}</Kicker>
@@ -214,13 +221,13 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 				</div>
 			</section>
 
-			<section id="recommendations" className="hp-section">
+			<section id="recommendations" className="hp-section hp-section--soft">
 				<div className="hp-shell">
 					<Testimonials locale={locale} />
 				</div>
 			</section>
 
-			<section className="hp-section hp-section--soft">
+			<section className="hp-section">
 				<div className="hp-shell hp-faq">
 					<header className="hp-head hp-head--left">
 						<Kicker>{bare(c.s11kicker)}</Kicker>

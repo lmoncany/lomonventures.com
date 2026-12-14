@@ -92,7 +92,7 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
     "@id": `${SITE_URL}/#organization`,
     name: "Lomon Ventures",
     url: SITE_URL,
-    email: "lomonventures@gmail.com",
+    email: "hello@lomonventures.com",
     founder: { "@type": "Person", name: "Loïc Moncany" },
     address: { "@type": "PostalAddress", addressCountry: "IT" },
   };

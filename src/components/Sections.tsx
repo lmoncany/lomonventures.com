@@ -3,7 +3,7 @@ import { useRef, type ReactNode } from "react";
 import Icon from "./Icon";
 import { homepageCopy, localizedPath, type SiteLocale } from "../siteContent";
 import { reveal, whatsappHref } from "./sectionUtils";
-import { founderCopy, linkedinUrl, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
+import { clientNames, clientsLabel, est8Copy, founderCopy, linkedinUrl, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
 
 
 
@@ -123,6 +123,7 @@ export function Testimonials({ locale, limit, featured = true }: { locale: SiteL
 			<div className="hp-quotes">
 				{grid.map((rec, index) => (
 					<motion.figure className="hp-card" key={rec.name} {...reveal((index % 3) * 0.07)}>
+						<span className="hp-chip hp-chip--accent">{rec.highlight[locale]}</span>
 						<blockquote lang={rec.lang}>“{rec.quote}”</blockquote>
 						<figcaption>
 							<Avatar rec={rec} />
@@ -246,5 +247,61 @@ export function FinalCta({
 			</div>
 			{note ? <small>{note}</small> : null}
 		</motion.div>
+	);
+}
+
+/** The studio's own SaaS, shown as a large product card. */
+export function OwnProduct({ locale }: { locale: SiteLocale }) {
+	const p = est8Copy[locale];
+	const reduce = useReducedMotion();
+	return (
+		<>
+			<motion.header className="hp-head" {...reveal()}>
+				<Kicker>{p.kicker}</Kicker>
+				<h2>
+					{p.titleLead} <span>{p.titleAccent}</span>
+				</h2>
+				<p>{p.sub}</p>
+			</motion.header>
+			<motion.article className="hp-card hp-product" {...reveal(0.05)} whileHover={reduce ? undefined : { y: -4 }}>
+				<div className="hp-product__body">
+					<p className="hp-eyebrow">{p.eyebrow}</p>
+					<h3>
+						{p.name} <span>· {p.tagline}</span>
+					</h3>
+					<p>{p.body}</p>
+					<ul>
+						{p.points.map((point) => (
+							<li key={point}>
+								<Icon name="check" className="h-4 w-4" />
+								{point}
+							</li>
+						))}
+					</ul>
+					<div className="hp-product__foot">
+						<span className="hp-chip">{p.price}</span>
+						<a className="hp-btn hp-btn--primary" href="https://est8.app" target="_blank" rel="noreferrer">
+							{p.cta}
+							<Icon name="external" className="h-4 w-4" />
+						</a>
+					</div>
+				</div>
+				<figure className="hp-product__shot">
+					<img src="/images/est8-app.webp" alt={p.imageAlt} width={1300} height={540} loading="lazy" decoding="async" />
+				</figure>
+			</motion.article>
+		</>
+	);
+}
+
+/** Plain-text client wordmarks, figue-style. */
+export function ClientStrip({ locale }: { locale: SiteLocale }) {
+	return (
+		<motion.p className="hp-clients" {...reveal(0.05)}>
+			<span>{clientsLabel[locale]}</span>
+			{clientNames.map((name) => (
+				<strong key={name}>{name}</strong>
+			))}
+		</motion.p>
 	);
 }

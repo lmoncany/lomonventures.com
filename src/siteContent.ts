@@ -107,7 +107,7 @@ const englishPages = {
     intro:
       "Lomon Ventures helps business owners turn workflows, ideas, and half-built prototypes into useful software without hiring an agency or babysitting a freelancer.",
     primary: "Tell me what you want to build",
-    primaryHref: "mailto:lomonventures@gmail.com?subject=Tell%20me%20what%20you%20want%20to%20build",
+    primaryHref: "mailto:hello@lomonventures.com?subject=Tell%20me%20what%20you%20want%20to%20build",
     note: "Direct work. Clear scope. You own what ships.",
     sections: [
       ["MVP in 30 days", "A focused product sprint for business owners who need the first useful version scoped, built, deployed, and handed over.", "/#mvp-in-30-days"],
@@ -136,7 +136,7 @@ const englishPages = {
     intro:
       "I spent 15+ years building for the web and six years running a digital agency in Malta. Now I build products and selectively help business owners turn sharp market knowledge into useful software.",
     primary: "Tell me about the problem",
-    primaryHref: "mailto:lomonventures@gmail.com?subject=Tell%20me%20about%20the%20problem",
+    primaryHref: "mailto:hello@lomonventures.com?subject=Tell%20me%20about%20the%20problem",
     note: "Direct work only. No account managers or handoffs.",
     sections: [
       ["Products, not feature lists", "The hard part is rarely writing more code. It is deciding what deserves to exist in the first version."],
