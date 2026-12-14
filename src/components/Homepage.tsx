@@ -1,9 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import BrandMark from "./BrandMark";
 import Icon from "./Icon";
 import { ClientStrip, Founder, FinalCta, HeroGlow, Kicker, OfferCards, OwnProduct, PrimaryCta, Testimonials } from "./Sections";
 import { bare, reveal } from "./sectionUtils";
-import { homepageCopy, type SiteLocale } from "../siteContent";
+import { CaseGrid } from "./WorkPages";
+import { homepageCopy, localizedPath, type SiteLocale } from "../siteContent";
+import { workCopy } from "../workContent";
 
 const phoneDisplay = "+33 6 58 92 87 52";
 const tribeHref = "https://chat.whatsapp.com/JENTh7jL87qEF8layXTVWA?mode=gi_t";
@@ -24,7 +26,6 @@ const local: Record<
 		stats: [string, string][];
 		workTitle: string;
 		byline: string;
-		teamAlt: string;
 		tribe: string;
 		tribeNote: string;
 	}
@@ -39,7 +40,6 @@ const local: Record<
 		],
 		workTitle: "Real products. Real operations.",
 		byline: "A founder-led product studio · 9 LinkedIn recommendations",
-		teamAlt: "The A-Meego team in their Bangkok agency",
 		tribe: "Join the AI Tribe",
 		tribeNote: "No form, no funnel. A human answers.",
 	},
@@ -53,7 +53,6 @@ const local: Record<
 		],
 		workTitle: "De vrais produits. De vraies opérations.",
 		byline: "Un studio produit mené par son fondateur · 9 recommandations LinkedIn",
-		teamAlt: "L'équipe A-Meego dans son agence de Bangkok",
 		tribe: "Rejoindre l'AI Tribe",
 		tribeNote: "Pas de formulaire, pas de tunnel. Un humain vous répond.",
 	},
@@ -67,7 +66,6 @@ const local: Record<
 		],
 		workTitle: "Prodotti reali. Operazioni reali.",
 		byline: "Uno studio di prodotto guidato dal fondatore · 9 raccomandazioni LinkedIn",
-		teamAlt: "Il team A-Meego nella sua agenzia di Bangkok",
 		tribe: "Entra nella AI Tribe",
 		tribeNote: "Nessun form, nessun funnel. Risponde una persona.",
 	},
@@ -76,8 +74,6 @@ const local: Record<
 export default function Homepage({ locale }: { locale: SiteLocale }) {
 	const c = homepageCopy[locale];
 	const l = local[locale];
-	const reduce = useReducedMotion();
-	const lift = reduce ? undefined : { y: -4 };
 
 	return (
 		<main className="hp">
@@ -153,29 +149,12 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 						<h2>{l.workTitle}</h2>
 					</motion.header>
 					<ClientStrip locale={locale} />
-					<div className="hp-work">
-						{[
-							{ eyebrow: c.case1eyebrow, lead: c.case1h2Lead, accent: c.case1h2Accent, body: c.case1body, cta: c.case1cta, href: "https://a-meego.com", img: "/images/a-meego-team.webp", imgW: 1200, imgH: 900, alt: l.teamAlt, inset: "/images/a-meego-screenshot.webp", insetAlt: "A-Meego website screenshot" },
-							{ eyebrow: c.case2eyebrow, lead: c.case2h2Lead, accent: c.case2h2Accent, body: c.case2body, cta: c.case2cta, href: "https://mixologiq.com", img: "/images/mixologiq-screenshot.webp", imgW: 1440, imgH: 1000, alt: "Mixologiq website screenshot" },
-						].map((item, index) => (
-							<motion.article className="hp-card hp-work__card" key={item.href} {...reveal(index * 0.08)} whileHover={lift}>
-								<figure className={item.inset ? "hp-work__photo" : undefined}>
-									<img src={item.img} alt={item.alt} width={item.imgW} height={item.imgH} loading="lazy" decoding="async" />
-									{item.inset ? (
-										<img className="hp-work__inset" src={item.inset} alt={item.insetAlt} width={1440} height={1000} loading="lazy" decoding="async" />
-									) : null}
-								</figure>
-								<p className="hp-eyebrow">{item.eyebrow}</p>
-								<h3>
-									{item.lead} <span>{item.accent}</span>
-								</h3>
-								<p>{item.body}</p>
-								<a href={item.href} target="_blank" rel="noreferrer" className="hp-link">
-									{item.cta} <Icon name="external" className="h-4 w-4" />
-								</a>
-							</motion.article>
-						))}
-					</div>
+					<CaseGrid locale={locale} only={["afocal", "mixologiq", "a-meego", "dataflow"]} />
+					<p className="hp-work__more">
+						<a className="hp-btn hp-btn--ghost" href={localizedPath(locale, "/work")}>
+							{workCopy[locale].allWork} <Icon name="arrowRight" className="h-4 w-4" />
+						</a>
+					</p>
 				</div>
 			</section>
 

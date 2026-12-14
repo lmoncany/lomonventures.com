@@ -8,6 +8,7 @@ import {
   siteLocales,
   type SiteLocale,
 } from "../siteContent";
+import { workCopy } from "../workContent";
 
 interface SiteChromeProps {
   locale: SiteLocale;
@@ -54,6 +55,7 @@ export function SiteHeader({ locale, currentPath, onLocaleChange }: SiteChromePr
           <span>Lomon Ventures</span>
         </a>
         <nav className="poc-nav__links" aria-label="Main navigation">
+          <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
           <a href={withHash(homePath, "#how-it-works")}>{copy.how}</a>
           <div className="poc-nav-menu">
             <a href={offersPath} className="poc-nav-menu__trigger">
@@ -93,6 +95,7 @@ export function SiteFooter({ locale }: Pick<SiteChromeProps, "locale">) {
       <div className="poc-shell poc-footer__inner">
         <p><strong>Lomon Ventures</strong> · {copy.tagline}</p>
         <nav>
+          <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
           <a href={localizedPath(locale, "/resources")}>{copy.resources}</a>
           <a href={localizedPath(locale, "/offers")}>{copy.offers}</a>
           <a href={localizedPath(locale, "/newsletter")}>{copy.newsletter}</a>

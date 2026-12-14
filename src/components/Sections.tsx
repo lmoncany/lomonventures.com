@@ -80,7 +80,7 @@ export function OfferCards({ locale }: { locale: SiteLocale }) {
 	);
 }
 
-function Avatar({ rec }: { rec: Recommendation }) {
+export function Avatar({ rec }: { rec: Recommendation }) {
 	if (rec.photo) return <img src={rec.photo} alt="" width={48} height={48} loading="lazy" decoding="async" />;
 	const initials = rec.name
 		.split(/\s+/)

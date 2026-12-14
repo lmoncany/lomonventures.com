@@ -1,0 +1,764 @@
+import type { SiteLocale } from "./siteContent";
+
+/**
+ * Case studies for /work. Sources: Loïc's 2026 portfolio inventory, the 2026
+ * git history of each project, and the live sites (screenshots, Dec 2026).
+ * Only verified facts: no adoption, traffic or time-saved figures until a
+ * client confirms them. Commit counts are Loïc's own commits in 2026.
+ */
+
+export const caseSlugs = ["afocal", "mixologiq", "a-meego", "est8", "dataflow", "listingvid", "hans-lucas"] as const;
+export type CaseSlug = (typeof caseSlugs)[number];
+
+type L = Record<SiteLocale, string>;
+
+export interface CaseImage {
+	src: string;
+	width: number;
+	height: number;
+	alt: L;
+}
+
+export interface CaseCopy {
+	sector: string;
+	title: string;
+	summary: string;
+	challenge: string;
+	built: [string, string][];
+	outcome: string;
+	metrics: [string, string][];
+}
+
+export interface CaseStudy {
+	slug: CaseSlug;
+	name: string;
+	url?: string;
+	period: string;
+	stack: string[];
+	cover: CaseImage;
+	gallery?: CaseImage[];
+	/** Name of a LinkedIn recommendation (proofContent) tied to this project. */
+	quoteFrom?: string;
+	copy: Record<SiteLocale, CaseCopy>;
+}
+
+export const caseStudies: CaseStudy[] = [
+	{
+		slug: "afocal",
+		name: "AFOCAL",
+		url: "https://www.afocal.fr",
+		period: "Mar – Oct 2026",
+		stack: ["Next.js", "PostgreSQL", "WordPress plugin", "Lyra payments", "GMS integration"],
+		cover: {
+			src: "/images/afocal-catalog.webp",
+			width: 1374,
+			height: 868,
+			alt: {
+				en: "AFOCAL BAFA and BAFD course catalog with filters and 519 sessions found",
+				fr: "Catalogue des formations BAFA et BAFD de l'AFOCAL, avec filtres et 519 sessions trouvées",
+				it: "Catalogo dei corsi BAFA e BAFD di AFOCAL, con filtri e 519 sessioni trovate",
+			},
+		},
+		gallery: [
+			{
+				src: "/images/afocal-home.webp",
+				width: 1374,
+				height: 868,
+				alt: { en: "The new AFOCAL homepage", fr: "La nouvelle page d'accueil de l'AFOCAL", it: "La nuova homepage di AFOCAL" },
+			},
+		],
+		copy: {
+			en: {
+				sector: "Youth training · France",
+				title: "A national training network takes back control of its website, registrations and payments.",
+				summary: "A staff CRM, a registration API and a new WordPress catalog, built around the training software AFOCAL already runs on.",
+				challenge:
+					"AFOCAL trains youth leaders and directors (BAFA, BAFD) across France. Its old website ran on an outdated PHP stack: hard to update, and publishing courses, taking registrations and collecting payments all depended on it. The brief was to give the team back control, without replacing GMS, the training software that holds every session and booking.",
+				built: [
+					["Registration API around GMS", "A PostgreSQL-backed API imports sessions and availability from GMS, re-checks seats before registration and payment, and writes registrations and balance payments back to the legacy system."],
+					["Public catalog and sign-up", "A WordPress plugin powers the BAFA and BAFD catalog and registration flow. Staff choose which sessions are listed; partner sessions can stay unlisted and still take registrations by direct link."],
+					["Staff CRM", "Next.js dashboards by delegation, a session calendar, participant lists and registration records, with roles and exports."],
+					["Payments and follow-up", "Lyra checkout with deposits and balances, booking references, status tracking and payment links staff can send when a registration needs a nudge. Editable emails, sync logs and retry buttons."],
+				],
+				outcome:
+					"AFOCAL edits its own website and catalog again. Staff handle online registrations, payment follow-up and exceptions from one CRM, while GMS stays the system of record. 112,136 historical transactions were imported and verified so staff can look up any past booking.",
+				metrics: [
+					["112,136", "historical transactions imported and verified"],
+					["519", "open sessions in the live catalog when we checked (Dec 2026)"],
+					["8 months", "of delivery, 277 commits"],
+				],
+			},
+			fr: {
+				sector: "Formation · France",
+				title: "Un réseau national de formation reprend la main sur son site, ses inscriptions et ses paiements.",
+				summary: "Un CRM, une API d'inscription et un nouveau catalogue WordPress, construits autour du logiciel de formation que l'AFOCAL utilise déjà.",
+				challenge:
+					"L'AFOCAL forme des animateurs et des directeurs (BAFA, BAFD) partout en France. L'ancien site tournait sur une pile PHP vieillissante : difficile à mettre à jour, alors que la publication des formations, les inscriptions et les paiements en dépendaient. L'objectif : rendre la main à l'équipe, sans remplacer GMS, le logiciel qui contient chaque session et chaque réservation.",
+				built: [
+					["API d'inscription autour de GMS", "Une API adossée à PostgreSQL importe sessions et disponibilités depuis GMS, revérifie les places avant l'inscription et le paiement, puis renvoie inscriptions et soldes vers le système existant."],
+					["Catalogue public et inscription", "Un plugin WordPress alimente le catalogue BAFA et BAFD et le parcours d'inscription. L'équipe choisit les sessions publiées ; une session partenaire peut rester masquée tout en acceptant des inscriptions par lien direct."],
+					["CRM pour l'équipe", "Tableaux de bord Next.js par délégation, calendrier des sessions, listes de participants et fiches d'inscription, avec rôles et exports."],
+					["Paiements et relances", "Paiement Lyra avec acompte et solde, références de réservation, suivi des statuts et liens de paiement à envoyer quand une inscription bloque. E-mails modifiables, journaux de synchronisation et relance en un clic."],
+				],
+				outcome:
+					"L'AFOCAL modifie de nouveau elle-même son site et son catalogue. L'équipe gère inscriptions en ligne, relances de paiement et cas particuliers depuis un seul CRM, et GMS reste la référence. 112 136 transactions historiques ont été importées et vérifiées pour retrouver n'importe quelle réservation passée.",
+				metrics: [
+					["112 136", "transactions historiques importées et vérifiées"],
+					["519", "sessions ouvertes dans le catalogue en ligne (déc. 2026)"],
+					["8 mois", "de livraison, 277 commits"],
+				],
+			},
+			it: {
+				sector: "Formazione · Francia",
+				title: "Una rete nazionale di formazione riprende il controllo del sito, delle iscrizioni e dei pagamenti.",
+				summary: "Un CRM, un'API di iscrizione e un nuovo catalogo WordPress, costruiti attorno al software di formazione che AFOCAL usa già.",
+				challenge:
+					"AFOCAL forma animatori e direttori (BAFA, BAFD) in tutta la Francia. Il vecchio sito girava su uno stack PHP datato: difficile da aggiornare, mentre pubblicazione dei corsi, iscrizioni e pagamenti dipendevano da lui. L'obiettivo: restituire il controllo al team senza sostituire GMS, il software che contiene ogni sessione e prenotazione.",
+				built: [
+					["API di iscrizione attorno a GMS", "Un'API su PostgreSQL importa sessioni e disponibilità da GMS, ricontrolla i posti prima di iscrizione e pagamento e rimanda iscrizioni e saldi al sistema esistente."],
+					["Catalogo pubblico e iscrizione", "Un plugin WordPress gestisce il catalogo BAFA e BAFD e il flusso di iscrizione. Il team sceglie quali sessioni pubblicare; una sessione partner può restare nascosta e ricevere iscrizioni tramite link diretto."],
+					["CRM per il team", "Dashboard Next.js per delegazione, calendario delle sessioni, elenchi partecipanti e schede di iscrizione, con ruoli ed export."],
+					["Pagamenti e solleciti", "Checkout Lyra con acconto e saldo, riferimenti di prenotazione, stato dei pagamenti e link da inviare quando un'iscrizione si blocca. Email modificabili, log di sincronizzazione e retry."],
+				],
+				outcome:
+					"AFOCAL modifica di nuovo da sola il sito e il catalogo. Il team gestisce iscrizioni online, solleciti di pagamento ed eccezioni da un solo CRM, mentre GMS resta il sistema di riferimento. 112.136 transazioni storiche sono state importate e verificate per ritrovare qualsiasi prenotazione passata.",
+				metrics: [
+					["112.136", "transazioni storiche importate e verificate"],
+					["519", "sessioni aperte nel catalogo online (dic. 2026)"],
+					["8 mesi", "di lavoro, 277 commit"],
+				],
+			},
+		},
+	},
+	{
+		slug: "mixologiq",
+		name: "Mixologiq",
+		url: "https://mixologiq.com",
+		period: "Jan – Dec 2026",
+		stack: ["Astro", "React", "WebSockets", "Next.js", "Playwright"],
+		cover: {
+			src: "/images/mixologiq-screenshot.webp",
+			width: 1440,
+			height: 1000,
+			alt: { en: "Mixologiq website", fr: "Site de Mixologiq", it: "Sito di Mixologiq" },
+		},
+		copy: {
+			en: {
+				sector: "Connected hardware · Hospitality",
+				title: "Touchscreen controls and fleet reporting for connected cocktail machines.",
+				summary: "Two interfaces for one fleet: the screen on the machine, and the back office operators use to run many of them.",
+				challenge:
+					"Mixologiq builds precision cocktail machines. Someone standing at a machine needs fast controls that work with a finger. Someone responsible for a fleet needs to compare machines and understand why one behaved differently on a given day.",
+				built: [
+					["On-machine app", "Astro and React with live machine status over WebSockets: Wi-Fi onboarding ordered by signal strength, on-screen keyboards, staff access and installation flows."],
+					["Fleet back office", "A Next.js workspace with cocktail history, cleaning cycles, pump usage and KPI views, all sharing the same date and time filters, with PDF and CSV exports."],
+					["Localized documentation", "Screen8n generates documentation screenshots with Playwright and overlays translations, so the manuals keep up with the interface."],
+				],
+				outcome:
+					"A technician can connect a Mixo20 to a hidden network from the machine, and an operator can pull a date-specific history of that machine from the office. We worked on both sides all year.",
+				metrics: [
+					["2", "apps: on-machine UI and fleet back office"],
+					["913", "commits in 2026"],
+					["PDF + CSV", "fleet report exports"],
+				],
+			},
+			fr: {
+				sector: "Objets connectés · Hôtellerie",
+				title: "Interface tactile et reporting de flotte pour des machines à cocktails connectées.",
+				summary: "Deux interfaces pour une même flotte : l'écran de la machine, et le back-office des opérateurs qui en gèrent plusieurs.",
+				challenge:
+					"Mixologiq conçoit des machines à cocktails de précision. Devant la machine, il faut des commandes rapides, utilisables au doigt. Pour une flotte, il faut comparer les machines et comprendre pourquoi l'une d'elles s'est comportée différemment un jour donné.",
+				built: [
+					["App embarquée", "Astro et React avec l'état de la machine en temps réel via WebSockets : connexion Wi-Fi triée par signal, claviers à l'écran, accès équipe et parcours d'installation."],
+					["Back-office de flotte", "Un espace Next.js avec historique des cocktails, cycles de nettoyage, usage des pompes et KPI, tous filtrés par les mêmes dates et heures, avec exports PDF et CSV."],
+					["Documentation traduite", "Screen8n génère les captures de la documentation avec Playwright et y superpose les traductions, pour que les manuels suivent l'interface."],
+				],
+				outcome:
+					"Un technicien peut connecter une Mixo20 à un réseau masqué depuis la machine, et un opérateur peut sortir l'historique de cette machine sur une date précise depuis le bureau. Nous avons travaillé sur les deux côtés toute l'année.",
+				metrics: [
+					["2", "apps : interface machine et back-office"],
+					["913", "commits en 2026"],
+					["PDF + CSV", "exports des rapports de flotte"],
+				],
+			},
+			it: {
+				sector: "Hardware connesso · Hospitality",
+				title: "Controlli touch e report di flotta per macchine da cocktail connesse.",
+				summary: "Due interfacce per una flotta: lo schermo della macchina e il back office degli operatori che ne gestiscono molte.",
+				challenge:
+					"Mixologiq costruisce macchine da cocktail di precisione. Davanti alla macchina servono comandi rapidi, da usare con un dito. Per una flotta serve confrontare le macchine e capire perché una si è comportata diversamente in un certo giorno.",
+				built: [
+					["App sulla macchina", "Astro e React con lo stato della macchina in tempo reale via WebSocket: Wi-Fi ordinato per segnale, tastiere a schermo, accesso staff e flussi di installazione."],
+					["Back office di flotta", "Uno spazio Next.js con storico cocktail, cicli di pulizia, uso delle pompe e KPI, tutti con gli stessi filtri di data e ora, ed export PDF e CSV."],
+					["Documentazione tradotta", "Screen8n genera gli screenshot della documentazione con Playwright e sovrappone le traduzioni, così i manuali seguono l'interfaccia."],
+				],
+				outcome:
+					"Un tecnico può collegare una Mixo20 a una rete nascosta dalla macchina, e un operatore può estrarre lo storico di quella macchina per una data precisa dall'ufficio. Abbiamo lavorato su entrambi i lati tutto l'anno.",
+				metrics: [
+					["2", "app: interfaccia macchina e back office"],
+					["913", "commit nel 2026"],
+					["PDF + CSV", "export dei report di flotta"],
+				],
+			},
+		},
+	},
+	{
+		slug: "a-meego",
+		name: "A-Meego",
+		url: "https://a-meego.com",
+		period: "2026",
+		stack: ["CRM", "PostgreSQL", "Website", "Kanban"],
+		cover: {
+			src: "/images/a-meego-team.webp",
+			width: 1200,
+			height: 900,
+			alt: { en: "The A-Meego team in their Bangkok agency", fr: "L'équipe A-Meego dans son agence de Bangkok", it: "Il team A-Meego nella sua agenzia di Bangkok" },
+		},
+		gallery: [
+			{
+				src: "/images/a-meego-screenshot.webp",
+				width: 1440,
+				height: 1000,
+				alt: { en: "A-Meego website", fr: "Site d'A-Meego", it: "Sito di A-Meego" },
+			},
+		],
+		quoteFrom: "Thierry Martino",
+		copy: {
+			en: {
+				sector: "Real estate agency · Bangkok",
+				title: "A CRM and website that follow a rental from first lead to lease expiry.",
+				summary: "Lead conversion, tenant records and signed leases connected, so a property's availability follows the real contract.",
+				challenge:
+					"A-Meego rents and sells property in Bangkok. If the CRM treats a lead, a tenant and a live contract as the same thing, a property shows as occupied or free at the wrong moment. Staff also needed to see upcoming lease expirations in the tool they already use.",
+				built: [
+					["Lead to lease", "Converting a lead creates the lease, and rental contracts live on the tenant's profile."],
+					["Occupancy that follows contracts", "A property's status follows active contracts. Expiry waits for the end date, checks for overlapping leases and keeps statuses like sold or under offer."],
+					["Expiry reminders", "One task per lease, scheduled on Thai business days, visible in the agency's Kanban."],
+				],
+				outcome:
+					"Contract overlap, expiry and reminder rules were tested against PostgreSQL, and the Kanban flow was checked in a browser. The same work later became the starting point for est8, our own CRM agent for agencies.",
+				metrics: [
+					["Lead → lease", "one connected flow"],
+					["Thai", "business-day calendar for reminders"],
+				],
+			},
+			fr: {
+				sector: "Agence immobilière · Bangkok",
+				title: "Un CRM et un site qui suivent une location du premier lead à la fin du bail.",
+				summary: "Conversion des leads, fiches locataires et baux signés reliés, pour que la disponibilité d'un bien suive le vrai contrat.",
+				challenge:
+					"A-Meego loue et vend des biens à Bangkok. Si le CRM confond un lead, un locataire et un contrat en cours, un bien apparaît occupé ou libre au mauvais moment. L'équipe devait aussi voir les fins de bail à venir dans l'outil qu'elle utilise déjà.",
+				built: [
+					["Du lead au bail", "Convertir un lead crée le bail, et les contrats de location vivent sur la fiche du locataire."],
+					["Occupation alignée sur les contrats", "Le statut d'un bien suit les contrats actifs. L'expiration attend la date de fin, vérifie les chevauchements et préserve les statuts comme vendu ou sous offre."],
+					["Rappels de fin de bail", "Une tâche par bail, planifiée sur les jours ouvrés thaïlandais, visible dans le Kanban de l'agence."],
+				],
+				outcome:
+					"Les règles de chevauchement, d'expiration et de rappel ont été testées sur PostgreSQL, et le Kanban vérifié dans le navigateur. Ce travail est ensuite devenu le point de départ d'est8, notre propre agent CRM pour agences.",
+				metrics: [
+					["Lead → bail", "un seul parcours relié"],
+					["Thaï", "calendrier des jours ouvrés pour les rappels"],
+				],
+			},
+			it: {
+				sector: "Agenzia immobiliare · Bangkok",
+				title: "Un CRM e un sito che seguono un affitto dal primo lead alla scadenza del contratto.",
+				summary: "Conversione dei lead, schede inquilino e contratti firmati collegati, così la disponibilità di un immobile segue il contratto reale.",
+				challenge:
+					"A-Meego affitta e vende immobili a Bangkok. Se il CRM confonde un lead, un inquilino e un contratto attivo, un immobile risulta occupato o libero nel momento sbagliato. Il team doveva anche vedere le scadenze in arrivo nello strumento che già usa.",
+				built: [
+					["Dal lead al contratto", "Convertire un lead crea il contratto, e i contratti di affitto stanno sulla scheda dell'inquilino."],
+					["Occupazione legata ai contratti", "Lo stato di un immobile segue i contratti attivi. La scadenza aspetta la data di fine, controlla le sovrapposizioni e mantiene stati come venduto o in trattativa."],
+					["Promemoria di scadenza", "Un task per contratto, pianificato sui giorni lavorativi thailandesi, visibile nel Kanban dell'agenzia."],
+				],
+				outcome:
+					"Le regole di sovrapposizione, scadenza e promemoria sono state testate su PostgreSQL e il Kanban verificato nel browser. Lo stesso lavoro è poi diventato il punto di partenza di est8, il nostro agente CRM per agenzie.",
+				metrics: [
+					["Lead → contratto", "un solo flusso collegato"],
+					["Thai", "calendario dei giorni lavorativi per i promemoria"],
+				],
+			},
+		},
+	},
+	{
+		slug: "est8",
+		name: "est8",
+		url: "https://est8.app",
+		period: "Jan – Dec 2026",
+		stack: ["Next.js", "AI agent", "WhatsApp", "CRM integrations"],
+		cover: {
+			src: "/images/est8-app.webp",
+			width: 1300,
+			height: 540,
+			alt: {
+				en: "est8 on mobile: morning brief, WhatsApp reply, agent chat, pipeline and voice note",
+				fr: "est8 sur mobile : brief du matin, réponse WhatsApp, agent, pipeline et note vocale",
+				it: "est8 su mobile: brief del mattino, risposta WhatsApp, agente, pipeline e nota vocale",
+			},
+		},
+		copy: {
+			en: {
+				sector: "Our own SaaS · Real estate",
+				title: "est8: the AI agent for real estate agents, designed, built and sold by us.",
+				summary: "Our own product. It answers leads, books viewings, updates the CRM and briefs every agent in the morning.",
+				challenge:
+					"After building CRMs for agencies, we kept seeing the same gap: leads arrive on WhatsApp, email and portals at all hours, and the CRM is only as good as what agents have time to type in. est8 is our answer, and running it ourselves keeps us honest about scope, cost and what users actually do.",
+				built: [
+					["Agency workspace", "Organization setup, contact pipelines, settings and integration views in a Next.js app."],
+					["Copilot that knows the agency", "An agent chat that works with the current organization's contacts and pipeline, with fast startup and streaming replies."],
+					["Product site", "est8.app introduces the product, its integrations, a demo and a free trial."],
+				],
+				outcome:
+					"est8 is live and sold at €49 per agent per month, with a 7-day free trial. It is the product we point to when someone asks whether we can take a SaaS from idea to paying users.",
+				metrics: [
+					["€49", "per agent per month"],
+					["7 days", "free trial"],
+					["276", "commits in 2026"],
+				],
+			},
+			fr: {
+				sector: "Notre SaaS · Immobilier",
+				title: "est8 : l'agent IA des agents immobiliers, conçu, construit et vendu par nous.",
+				summary: "Notre propre produit. Il répond aux leads, planifie les visites, met à jour le CRM et briefe chaque agent le matin.",
+				challenge:
+					"Après avoir construit des CRM pour des agences, nous voyions toujours le même manque : les leads arrivent sur WhatsApp, par e-mail et via les portails à toute heure, et le CRM ne vaut que ce que les agents ont le temps d'y saisir. est8 est notre réponse, et l'exploiter nous-mêmes nous garde lucides sur le périmètre, les coûts et les usages réels.",
+				built: [
+					["Espace agence", "Création d'organisation, pipelines de contacts, réglages et intégrations dans une app Next.js."],
+					["Un copilote qui connaît l'agence", "Un chat agent qui travaille avec les contacts et le pipeline de l'organisation en cours, avec démarrage rapide et réponses en streaming."],
+					["Site produit", "est8.app présente le produit, ses intégrations, une démo et un essai gratuit."],
+				],
+				outcome:
+					"est8 est en ligne et vendu 49 € par agent et par mois, avec 7 jours d'essai gratuit. C'est le produit que nous montrons quand on nous demande si nous savons mener un SaaS de l'idée aux premiers clients payants.",
+				metrics: [
+					["49 €", "par agent et par mois"],
+					["7 jours", "d'essai gratuit"],
+					["276", "commits en 2026"],
+				],
+			},
+			it: {
+				sector: "Il nostro SaaS · Immobiliare",
+				title: "est8: l'agente AI per gli agenti immobiliari, progettato, costruito e venduto da noi.",
+				summary: "Il nostro prodotto. Risponde ai lead, prenota le visite, aggiorna il CRM e prepara un brief per ogni agente al mattino.",
+				challenge:
+					"Dopo aver costruito CRM per agenzie, vedevamo sempre lo stesso vuoto: i lead arrivano su WhatsApp, email e portali a ogni ora, e il CRM vale quanto gli agenti hanno tempo di inserire. est8 è la nostra risposta, e gestirlo in prima persona ci tiene onesti su scope, costi e uso reale.",
+				built: [
+					["Spazio agenzia", "Creazione dell'organizzazione, pipeline dei contatti, impostazioni e integrazioni in un'app Next.js."],
+					["Un copilota che conosce l'agenzia", "Una chat con l'agente che lavora su contatti e pipeline dell'organizzazione corrente, con avvio rapido e risposte in streaming."],
+					["Sito prodotto", "est8.app presenta il prodotto, le integrazioni, una demo e una prova gratuita."],
+				],
+				outcome:
+					"est8 è online e venduto a 49 € per agente al mese, con 7 giorni di prova gratuita. È il prodotto che mostriamo quando ci chiedono se sappiamo portare un SaaS dall'idea ai primi clienti paganti.",
+				metrics: [
+					["49 €", "per agente al mese"],
+					["7 giorni", "di prova gratuita"],
+					["276", "commit nel 2026"],
+				],
+			},
+		},
+	},
+	{
+		slug: "dataflow",
+		name: "Dataflow",
+		url: "https://dataflow.photo",
+		period: "Aug – Dec 2026",
+		stack: ["Lightroom plugin", "API", "IPTC", "C2PA", "AWS KMS"],
+		cover: {
+			src: "/images/dataflow-home.webp",
+			width: 1374,
+			height: 690,
+			alt: {
+				en: "Dataflow.photo homepage: photos leave complete, with automatic IPTC captions",
+				fr: "Page d'accueil de Dataflow.photo : enrichissement IPTC automatique des photos",
+				it: "Homepage di Dataflow.photo: arricchimento IPTC automatico delle foto",
+			},
+		},
+		copy: {
+			en: {
+				sector: "Photojournalism · Content provenance",
+				title: "Editorial metadata and Content Credentials for photographers, from Lightroom to the agency.",
+				summary: "A metadata and provenance workflow that lets photographers deliver complete, signed images without spending the evening on captions.",
+				challenge:
+					"Photographers repeat the same editorial steps in their photo editor, a review tool and the agency that receives the images. Copying information by hand between them leads to inconsistent captions, places, filenames and rights.",
+				built: [
+					["Lightroom to API", "Delivery rules live in one API used by the Lightroom plugin, with shared export profiles and IPTC subjects."],
+					["Cleaner metadata", "Capture location is kept separate from the editorial place, and exports carry rights preferences and provenance."],
+					["Content Credentials", "JPEG exports carry a verifiable C2PA claim; the production signing certificate uses a non-exportable AWS KMS key."],
+					["Product around it", "Waitlist and signup, image previews, credits and signing flows, plus a preproduction environment for safe testing."],
+				],
+				outcome:
+					"Dataflow received C2PA Spec 2.4 conformance approval at Assurance Level 1 for JPEG claim generation and validation. The public opening is planned for December 15, 2026.",
+				metrics: [
+					["C2PA 2.4", "conformance, Assurance Level 1 (JPEG)"],
+					["Lightroom", "plugin connected to one delivery API"],
+					["560", "commits since August"],
+				],
+			},
+			fr: {
+				sector: "Photojournalisme · Provenance des contenus",
+				title: "Métadonnées éditoriales et Content Credentials pour les photographes, de Lightroom à l'agence.",
+				summary: "Un workflow de métadonnées et de provenance pour livrer des images complètes et signées, sans y passer la soirée.",
+				challenge:
+					"Les photographes répètent les mêmes étapes éditoriales dans leur logiciel photo, un outil de relecture et l'agence qui reçoit les images. Recopier à la main entre ces outils crée des légendes, lieux, noms de fichiers et droits incohérents.",
+				built: [
+					["De Lightroom à l'API", "Les règles de livraison vivent dans une API utilisée par le plugin Lightroom, avec des profils d'export partagés et des sujets IPTC."],
+					["Des métadonnées propres", "Le lieu de prise de vue reste distinct du lieu éditorial, et les exports portent les préférences de droits et la provenance."],
+					["Content Credentials", "Les exports JPEG portent une signature C2PA vérifiable ; le certificat de production utilise une clé AWS KMS non exportable."],
+					["Le produit autour", "Liste d'attente et inscription, aperçus d'images, crédits et signature, plus un environnement de préproduction pour tester sans risque."],
+				],
+				outcome:
+					"Dataflow a obtenu l'approbation de conformité C2PA Spec 2.4 au niveau d'assurance 1, pour la génération et la validation de claims JPEG. L'ouverture publique est prévue le 15 décembre 2026.",
+				metrics: [
+					["C2PA 2.4", "conformité, niveau d'assurance 1 (JPEG)"],
+					["Lightroom", "plugin relié à une API de livraison"],
+					["560", "commits depuis août"],
+				],
+			},
+			it: {
+				sector: "Fotogiornalismo · Provenienza dei contenuti",
+				title: "Metadati editoriali e Content Credentials per fotografi, da Lightroom all'agenzia.",
+				summary: "Un flusso di metadati e provenienza per consegnare immagini complete e firmate, senza passarci la serata.",
+				challenge:
+					"I fotografi ripetono gli stessi passaggi editoriali nel software foto, in uno strumento di revisione e nell'agenzia che riceve le immagini. Copiare a mano tra questi strumenti crea didascalie, luoghi, nomi file e diritti incoerenti.",
+				built: [
+					["Da Lightroom all'API", "Le regole di consegna stanno in un'API usata dal plugin Lightroom, con profili di export condivisi e soggetti IPTC."],
+					["Metadati puliti", "Il luogo di scatto resta separato dal luogo editoriale, e gli export portano preferenze sui diritti e provenienza."],
+					["Content Credentials", "Gli export JPEG portano una firma C2PA verificabile; il certificato di produzione usa una chiave AWS KMS non esportabile."],
+					["Il prodotto attorno", "Lista d'attesa e registrazione, anteprime, crediti e firma, più un ambiente di preproduzione per testare in sicurezza."],
+				],
+				outcome:
+					"Dataflow ha ottenuto l'approvazione di conformità C2PA Spec 2.4 al livello di garanzia 1, per generazione e validazione di claim JPEG. L'apertura pubblica è prevista per il 15 dicembre 2026.",
+				metrics: [
+					["C2PA 2.4", "conformità, livello di garanzia 1 (JPEG)"],
+					["Lightroom", "plugin collegato a un'API di consegna"],
+					["560", "commit da agosto"],
+				],
+			},
+		},
+	},
+	{
+		slug: "listingvid",
+		name: "ListingVid",
+		url: "https://listingvid.xyz",
+		period: "Jan – Aug 2026",
+		stack: ["Video rendering", "AI analysis", "Billing", "Marketing site"],
+		cover: {
+			src: "/images/listingvid-home.webp",
+			width: 1374,
+			height: 868,
+			alt: {
+				en: "ListingVid homepage: turn listing photos into stunning videos",
+				fr: "Page d'accueil de ListingVid : transformer les photos d'annonce en vidéos",
+				it: "Homepage di ListingVid: trasformare le foto degli annunci in video",
+			},
+		},
+		copy: {
+			en: {
+				sector: "Proptech · Video",
+				title: "From property photos to listing videos, without a production step.",
+				summary: "A product that turns the photos agents already have into ready-to-post listing videos.",
+				challenge:
+					"Making a video for every listing adds a production job to a workflow built around photos, property details and publishing deadlines. ListingVid starts from what the agent already has.",
+				built: [
+					["Import to video", "Paste a property page or upload media; the listing is analyzed, rendered and delivered to a video library."],
+					["Guard rails", "Listing-page validation stops unrelated URLs before they enter the pipeline."],
+					["Packages and billing", "Billing built around listing packages and entitlements."],
+					["Marketing site", "Pages for specific listing portals and product comparisons."],
+				],
+				outcome:
+					"One flow connects property import, video production, the library and billing. It is live at listingvid.xyz.",
+				metrics: [
+					["1", "flow: import, render, library, billing"],
+					["484", "commits, January to August"],
+				],
+			},
+			fr: {
+				sector: "Proptech · Vidéo",
+				title: "Des photos d'un bien à la vidéo d'annonce, sans étape de production.",
+				summary: "Un produit qui transforme les photos que les agents ont déjà en vidéos d'annonce prêtes à publier.",
+				challenge:
+					"Faire une vidéo par annonce ajoute un travail de production à un quotidien déjà rythmé par les photos, les fiches et les délais de publication. ListingVid part de ce que l'agent a déjà.",
+				built: [
+					["De l'import à la vidéo", "Collez une page d'annonce ou envoyez les médias : le bien est analysé, rendu en vidéo et rangé dans une bibliothèque."],
+					["Garde-fous", "La validation des pages d'annonce bloque les URL hors sujet avant qu'elles n'entrent dans le pipeline."],
+					["Forfaits et facturation", "Une facturation construite autour de packs d'annonces et de droits."],
+					["Site marketing", "Des pages par portail d'annonces et des comparatifs produit."],
+				],
+				outcome:
+					"Un seul parcours relie import, production vidéo, bibliothèque et facturation. Il est en ligne sur listingvid.xyz.",
+				metrics: [
+					["1", "parcours : import, rendu, bibliothèque, facturation"],
+					["484", "commits, de janvier à août"],
+				],
+			},
+			it: {
+				sector: "Proptech · Video",
+				title: "Dalle foto dell'immobile al video dell'annuncio, senza fase di produzione.",
+				summary: "Un prodotto che trasforma le foto che gli agenti hanno già in video pronti da pubblicare.",
+				challenge:
+					"Fare un video per ogni annuncio aggiunge un lavoro di produzione a una giornata già scandita da foto, schede e scadenze di pubblicazione. ListingVid parte da ciò che l'agente ha già.",
+				built: [
+					["Dall'import al video", "Incolla la pagina di un annuncio o carica i media: l'immobile viene analizzato, renderizzato e consegnato in una libreria video."],
+					["Controlli", "La validazione delle pagine annuncio blocca gli URL non pertinenti prima che entrino nella pipeline."],
+					["Pacchetti e fatturazione", "Fatturazione costruita attorno a pacchetti di annunci e diritti."],
+					["Sito marketing", "Pagine per portale immobiliare e confronti di prodotto."],
+				],
+				outcome:
+					"Un solo flusso collega import, produzione video, libreria e fatturazione. È online su listingvid.xyz.",
+				metrics: [
+					["1", "flusso: import, render, libreria, fatturazione"],
+					["484", "commit, da gennaio ad agosto"],
+				],
+			},
+		},
+	},
+	{
+		slug: "hans-lucas",
+		name: "Hans Lucas & Odyssey",
+		url: "https://odyssey.photo",
+		period: "2026",
+		stack: ["Laravel", "NativePHP", "iOS + Android", "Astro", "SEO"],
+		cover: {
+			src: "/images/odyssey-home.webp",
+			width: 1374,
+			height: 830,
+			alt: {
+				en: "Odyssey homepage: independent views, one engine",
+				fr: "Page d'accueil d'Odyssey : des regards indépendants, un seul moteur",
+				it: "Homepage di Odyssey: sguardi indipendenti, un solo motore",
+			},
+		},
+		copy: {
+			en: {
+				sector: "Photography agency · Media",
+				title: "Editorial tools, a mobile portfolio app and a new public site for a photography network.",
+				summary: "Work across a photo agency's editorial platform, its photographers' mobile app and the Odyssey website.",
+				challenge:
+					"A photography team needs several views of the same material. Staff manage series, metadata and publication records; photographers need to show a series or a tearsheet on their phone and share it with an editor or a client; the public needs a site that carries the brand.",
+				built: [
+					["Editorial platform", "Laravel updates to keyword entry, company search and the deployment workflow."],
+					["Mobile portfolio app", "A NativePHP app with series media and captions, profile sharing and QR codes, a tearsheet view, Android runtime fixes and iOS versioning."],
+					["Odyssey website", "An Astro rebuild using the original photography, logos and brand colors, with documented design tokens and a contributor workflow."],
+					["Discoverability", "Sitemaps, canonical metadata, static pagination, breadcrumbs and related-series links on the discovery app."],
+				],
+				outcome:
+					"The mobile app shipped a versioned iOS release (v0.8.15) after the versioning fix, and the Astro rebuild passed the repository's build and validation checks at handoff.",
+				metrics: [
+					["v0.8.15", "iOS release published"],
+					["2", "apps: editorial platform and mobile portfolio"],
+					["202", "commits in 2026"],
+				],
+			},
+			fr: {
+				sector: "Agence photo · Médias",
+				title: "Outils éditoriaux, app mobile de portfolio et nouveau site public pour un réseau de photographes.",
+				summary: "Un travail sur la plateforme éditoriale d'une agence photo, l'app mobile de ses photographes et le site d'Odyssey.",
+				challenge:
+					"Une équipe photo a besoin de plusieurs vues sur la même matière. L'équipe gère séries, métadonnées et publications ; les photographes doivent montrer une série ou une parution sur leur téléphone et la partager ; le public a besoin d'un site qui porte la marque.",
+				built: [
+					["Plateforme éditoriale", "Évolutions Laravel sur la saisie des mots-clés, la recherche d'entreprises et le déploiement."],
+					["App mobile de portfolio", "Une app NativePHP : médias et légendes des séries, partage de profil et QR codes, vue des parutions, correctifs Android et versionnage iOS."],
+					["Site Odyssey", "Une refonte en Astro avec les photos, logos et couleurs d'origine, des design tokens documentés et un workflow de contribution."],
+					["Référencement", "Sitemaps, métadonnées canoniques, pagination statique, fils d'Ariane et séries liées sur l'app de découverte."],
+				],
+				outcome:
+					"L'app a publié une version iOS (v0.8.15) après la correction du versionnage, et la refonte Astro a passé les contrôles de build et de validation du dépôt à la livraison.",
+				metrics: [
+					["v0.8.15", "version iOS publiée"],
+					["2", "apps : plateforme éditoriale et portfolio mobile"],
+					["202", "commits en 2026"],
+				],
+			},
+			it: {
+				sector: "Agenzia fotografica · Media",
+				title: "Strumenti editoriali, un'app mobile di portfolio e un nuovo sito pubblico per una rete di fotografi.",
+				summary: "Lavoro sulla piattaforma editoriale di un'agenzia fotografica, sull'app mobile dei suoi fotografi e sul sito di Odyssey.",
+				challenge:
+					"Un team fotografico ha bisogno di più viste sullo stesso materiale. Lo staff gestisce serie, metadati e pubblicazioni; i fotografi devono mostrare una serie o un tearsheet dal telefono e condividerlo; il pubblico ha bisogno di un sito che porti il brand.",
+				built: [
+					["Piattaforma editoriale", "Aggiornamenti Laravel su parole chiave, ricerca aziende e deploy."],
+					["App mobile di portfolio", "Un'app NativePHP: media e didascalie delle serie, condivisione del profilo e QR code, vista tearsheet, fix Android e versioning iOS."],
+					["Sito Odyssey", "Un rifacimento in Astro con foto, loghi e colori originali, design token documentati e un flusso per i contributori."],
+					["Indicizzazione", "Sitemap, metadati canonici, paginazione statica, breadcrumb e serie correlate sull'app di scoperta."],
+				],
+				outcome:
+					"L'app ha pubblicato una release iOS (v0.8.15) dopo il fix del versioning, e il rifacimento in Astro ha superato i controlli di build e validazione del repository alla consegna.",
+				metrics: [
+					["v0.8.15", "release iOS pubblicata"],
+					["2", "app: piattaforma editoriale e portfolio mobile"],
+					["202", "commit nel 2026"],
+				],
+			},
+		},
+	},
+];
+
+/** Smaller 2026 projects shown on the Work index, without their own page. */
+export const moreWork: { name: string; text: L }[] = [
+	{
+		name: "SafePlan",
+		text: {
+			en: "Mobile plan editor for construction sites: upload a PDF plan, place equipment with a tap, attach photos.",
+			fr: "Éditeur de plans mobile pour chantiers : importer un plan PDF, placer un équipement d'un tap, joindre des photos.",
+			it: "Editor di planimetrie mobile per cantieri: carica un PDF, posiziona un'attrezzatura con un tap, allega foto.",
+		},
+	},
+	{
+		name: "GetCreatives",
+		text: {
+			en: "Brand-aware AI video workspace: brand context, scripts, avatars and reusable creative templates.",
+			fr: "Atelier vidéo IA qui connaît la marque : contexte, scripts, avatars et modèles réutilisables.",
+			it: "Workspace video AI che conosce il brand: contesto, script, avatar e template riutilizzabili.",
+		},
+	},
+	{
+		name: "La Côte Vintage",
+		text: {
+			en: "Bilingual classic-car valuation: make, model, year, condition and history, on mobile.",
+			fr: "Estimation bilingue de voitures de collection : marque, modèle, année, état et historique, sur mobile.",
+			it: "Valutazione bilingue di auto d'epoca: marca, modello, anno, condizioni e storia, su mobile.",
+		},
+	},
+	{
+		name: "WP AI Answer",
+		text: {
+			en: "Multi-tenant backend that turns Google “People also ask” questions into drafts on connected WordPress sites.",
+			fr: "Backend multi-clients qui transforme les questions « Autres questions posées » de Google en brouillons WordPress.",
+			it: "Backend multi-tenant che trasforma le domande “Altre domande” di Google in bozze WordPress.",
+		},
+	},
+	{
+		name: "Ora del Garda",
+		text: {
+			en: "Astro travel publication: photo-led homepage, hotel pages, destination hubs, search and image SEO.",
+			fr: "Média voyage en Astro : accueil photo, pages hôtels, hubs destinations, recherche et SEO des images.",
+			it: "Magazine di viaggio in Astro: homepage fotografica, pagine hotel, hub di destinazione, ricerca e SEO immagini.",
+		},
+	},
+	{
+		name: "Handmade Seller",
+		text: {
+			en: "Pricing MVP for French makers: work out a sale price that leaves a real margin.",
+			fr: "MVP de calcul de prix pour les créateurs : trouver un prix de vente qui laisse une vraie marge.",
+			it: "MVP di pricing per artigiani francesi: trovare un prezzo che lasci un margine reale.",
+		},
+	},
+];
+
+export interface WorkCopy {
+	nav: string;
+	kicker: string;
+	title: string;
+	titleAccent: string;
+	intro: string;
+	stats: [string, string][];
+	read: string;
+	visit: string;
+	moreTitle: string;
+	moreSub: string;
+	challenge: string;
+	built: string;
+	outcome: string;
+	stack: string;
+	back: string;
+	next: string;
+	ctaLead: string;
+	ctaAccent: string;
+	ctaBody: string;
+	seoTitle: string;
+	seoDescription: string;
+	allWork: string;
+}
+
+export const workCopy: Record<SiteLocale, WorkCopy> = {
+	en: {
+		nav: "Work",
+		kicker: "Work · 2026",
+		title: "What we shipped this year.",
+		titleAccent: "Real clients, real operations.",
+		intro: "Training networks, connected machines, real estate agencies, photo agencies and our own SaaS. Every figure on these pages comes from the project itself.",
+		stats: [
+			["2,700+", "commits shipped in 2026"],
+			["7", "case studies"],
+			["4", "countries with clients"],
+			["1", "SaaS of our own"],
+		],
+		read: "Read the case study",
+		visit: "Visit the live site",
+		moreTitle: "Also shipped in 2026",
+		moreSub: "Smaller builds, MVPs and internal tools.",
+		challenge: "The starting point",
+		built: "What we built",
+		outcome: "What changed",
+		stack: "Stack",
+		back: "All work",
+		next: "Next case study",
+		ctaLead: "Your project could be the next one here.",
+		ctaAccent: "Let's talk about it.",
+		ctaBody: "Tell us about the workflow, the idea or the half-built product. You talk to the person who will build it.",
+		seoTitle: "Work and case studies",
+		seoDescription: "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid and Hans Lucas. Real products, verified results.",
+		allWork: "See all case studies",
+	},
+	fr: {
+		nav: "Réalisations",
+		kicker: "Réalisations · 2026",
+		title: "Ce que nous avons livré cette année.",
+		titleAccent: "De vrais clients, de vraies opérations.",
+		intro: "Réseaux de formation, machines connectées, agences immobilières, agences photo et notre propre SaaS. Chaque chiffre de ces pages vient du projet lui-même.",
+		stats: [
+			["2 700+", "commits livrés en 2026"],
+			["7", "études de cas"],
+			["4", "pays clients"],
+			["1", "SaaS maison"],
+		],
+		read: "Lire l'étude de cas",
+		visit: "Voir le site en ligne",
+		moreTitle: "Aussi livré en 2026",
+		moreSub: "Projets plus courts, MVP et outils internes.",
+		challenge: "Le point de départ",
+		built: "Ce que nous avons construit",
+		outcome: "Ce qui a changé",
+		stack: "Technologies",
+		back: "Toutes les réalisations",
+		next: "Étude de cas suivante",
+		ctaLead: "Votre projet pourrait être le prochain ici.",
+		ctaAccent: "Parlons-en.",
+		ctaBody: "Parlez-nous du workflow, de l'idée ou du produit à moitié construit. Vous parlez à la personne qui va le construire.",
+		seoTitle: "Réalisations et études de cas",
+		seoDescription: "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid et Hans Lucas. De vrais produits, des résultats vérifiés.",
+		allWork: "Voir toutes les études de cas",
+	},
+	it: {
+		nav: "Progetti",
+		kicker: "Progetti · 2026",
+		title: "Cosa abbiamo consegnato quest'anno.",
+		titleAccent: "Clienti veri, operazioni vere.",
+		intro: "Reti di formazione, macchine connesse, agenzie immobiliari, agenzie fotografiche e il nostro SaaS. Ogni numero in queste pagine viene dal progetto stesso.",
+		stats: [
+			["2.700+", "commit consegnati nel 2026"],
+			["7", "casi studio"],
+			["4", "paesi con clienti"],
+			["1", "SaaS nostro"],
+		],
+		read: "Leggi il caso studio",
+		visit: "Visita il sito",
+		moreTitle: "Consegnato anche nel 2026",
+		moreSub: "Progetti più brevi, MVP e strumenti interni.",
+		challenge: "Il punto di partenza",
+		built: "Cosa abbiamo costruito",
+		outcome: "Cosa è cambiato",
+		stack: "Tecnologie",
+		back: "Tutti i progetti",
+		next: "Caso studio successivo",
+		ctaLead: "Il tuo progetto potrebbe essere il prossimo qui.",
+		ctaAccent: "Parliamone.",
+		ctaBody: "Raccontaci il workflow, l'idea o il prodotto a metà. Parli con la persona che lo costruirà.",
+		seoTitle: "Progetti e casi studio",
+		seoDescription: "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid e Hans Lucas. Prodotti reali, risultati verificati.",
+		allWork: "Vedi tutti i casi studio",
+	},
+};
+
+export function findCase(slug: string) {
+	return caseStudies.find((item) => item.slug === slug);
+}

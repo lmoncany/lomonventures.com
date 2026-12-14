@@ -206,8 +206,6 @@ export interface HomepageContent {
   s05kicker: string; s05h2Lead: string; s05h2Accent: string;
   comparisonHeaders: string[];
   s06kicker: string;
-  case1eyebrow: string; case1h2Lead: string; case1h2Accent: string; case1body: string; case1cta: string;
-  case2eyebrow: string; case2h2Lead: string; case2h2Accent: string; case2body: string; case2cta: string;
   s07kicker: string; s07h2Lead: string; s07h2Accent: string; notFitLabel: string;
   s08kicker: string; s08h2Lead: string; s08h2Accent: string;
   s09kicker: string; s09h2Lead: string; s09h2Accent: string; s09sub: string; moreSignal: string;
@@ -276,16 +274,6 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
     s05h2Accent: "Not all roads lead to a working product.",
     comparisonHeaders: ["", "Do It Yourself", "Validate Before Coding", "Build", "Freelancer", "Agency"],
     s06kicker: "06 / Portfolio proof",
-    case1eyebrow: "A-Meego · Bangkok real estate",
-    case1h2Lead: "A CRM and website for a real estate agency",
-    case1h2Accent: "with a real workflow.",
-    case1body: "A-Meego needed more than a brochure site. The business runs on listings, rentals, sales, BTS station searches, and customer matching. The software had to support the way the agency actually works.",
-    case1cta: "Explore a-meego.com",
-    case2eyebrow: "Mixologiq · Hospitality operations",
-    case2h2Lead: "When the product is physical,",
-    case2h2Accent: "the software still runs the operation.",
-    case2body: "Mixologiq combines precision cocktail dispensing with integrated software and a smart back office. The value is not only the machine: it is consistency, menu control, and operational visibility at scale.",
-    case2cta: "Explore mixologiq.com",
     s07kicker: "07 / Fit",
     s07h2Lead: "This is for you if",
     s07h2Accent: "the problem is already real.",
@@ -420,16 +408,6 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
     s05h2Accent: "Toutes les routes ne mènent pas à un produit fonctionnel.",
     comparisonHeaders: ["", "Do It Yourself", "Valider avant de coder", "Build", "Freelance", "Agence"],
     s06kicker: "06 / Portfolio",
-    case1eyebrow: "A-Meego · Immobilier Bangkok",
-    case1h2Lead: "Un CRM et un site pour une agence immobilière",
-    case1h2Accent: "avec un vrai workflow.",
-    case1body: "A-Meego avait besoin de plus qu'un site vitrine. L'activité repose sur les annonces, locations, ventes, recherches par station BTS et la mise en relation. Le logiciel devait soutenir la façon dont l'agence fonctionne réellement.",
-    case1cta: "Explorer a-meego.com",
-    case2eyebrow: "Mixologiq · Opérations hospitality",
-    case2h2Lead: "Quand le produit est physique,",
-    case2h2Accent: "le logiciel fait quand même tourner l'opération.",
-    case2body: "Mixologiq associe distribution de cocktails de précision à un logiciel intégré et un back-office intelligent. La valeur n'est pas seulement la machine : c'est la cohérence, le contrôle des menus et la visibilité opérationnelle à grande échelle.",
-    case2cta: "Explorer mixologiq.com",
     s07kicker: "07 / Pour qui",
     s07h2Lead: "C'est pour vous si",
     s07h2Accent: "le problème est déjà réel.",
@@ -562,16 +540,6 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
     s05h2Accent: "Non tutte le strade portano a un prodotto funzionante.",
     comparisonHeaders: ["", "Do It Yourself", "Valida prima del codice", "Build", "Freelance", "Agenzia"],
     s06kicker: "06 / Portfolio",
-    case1eyebrow: "A-Meego · Immobiliare Bangkok",
-    case1h2Lead: "Un CRM e un sito per un'agenzia immobiliare",
-    case1h2Accent: "con un workflow reale.",
-    case1body: "A-Meego aveva bisogno di più di un sito brochure. L'attività si basa su annunci, affitti, vendite, ricerche per stazione BTS e corrispondenza clienti. Il software doveva supportare il modo in cui l'agenzia funziona davvero.",
-    case1cta: "Esplora a-meego.com",
-    case2eyebrow: "Mixologiq · Operazioni hospitality",
-    case2h2Lead: "Quando il prodotto è fisico,",
-    case2h2Accent: "il software fa comunque girare l'operazione.",
-    case2body: "Mixologiq combina la distribuzione di cocktail di precisione con software integrato e un back office intelligente. Il valore non è solo la macchina: è coerenza, controllo del menu e visibilità operativa su scala.",
-    case2cta: "Esplora mixologiq.com",
     s07kicker: "07 / Per chi",
     s07h2Lead: "È per te se",
     s07h2Accent: "il problema è già reale.",

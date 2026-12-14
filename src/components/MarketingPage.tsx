@@ -67,7 +67,7 @@ export default function MarketingPage({ locale, pageKey }: MarketingPageProps) {
 						<p className="hp-hero__sub">{page.intro}</p>
 						<div className="hp-hero__actions">
 							<PrimaryCta label={page.primary} href={localize(locale, page.primaryHref)} />
-							<a className="hp-btn hp-btn--ghost" href={`${localizedPath(locale)}#portfolio`}>
+							<a className="hp-btn hp-btn--ghost" href={localizedPath(locale, "/work")}>
 								{l.seeWork}
 							</a>
 						</div>
