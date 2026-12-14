@@ -5,15 +5,15 @@
  * --wr-ink / --wr-mute / --wr-accent on --wr-bg, and --hp-ink on --hp-accent.
  */
 .wr {
-  --wr-bg: #fbfafc;
-  --wr-bg-2: #f2f0f4;
-  --wr-line: #e2dee7;
-  --wr-ink: #16151a;
-  --wr-mute: #57535f;
-  /* Brand orange for large type (3:1+ on white); the darker tone for small text (5:1). */
-  --wr-hot: #f05a00;
-  --wr-chrome: linear-gradient(100deg, #16151a 8%, #6e6a78 30%, #d9d6df 46%, #f7f6f9 50%, #9a96a3 58%, #2a2830 78%, #16151a 95%);
-  --wr-accent: #b84400;
+  --wr-bg: #0e0d11;
+  --wr-bg-2: #17151c;
+  --wr-line: #2a2731;
+  --wr-ink: #f6f3f8;
+  --wr-mute: #b4afbd;
+  /* Brand orange for large numbers; the lighter tone for small text on dark (AA). */
+  --wr-hot: #ff6b1a;
+  --wr-chrome: linear-gradient(100deg, #8d8896 6%, #e4e1e8 28%, #ffffff 44%, #ffb27d 54%, #ff6b1a 68%, #d9d6df 86%, #8d8896 98%);
+  --wr-accent: #ff6b1a;
   --wr-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   background: var(--wr-bg);
@@ -23,7 +23,7 @@
 
 .wr ::selection {
   background: var(--wr-accent);
-  color: #fff;
+  color: #16151a;
 }
 
 .wr-shell {
@@ -49,6 +49,24 @@
   justify-content: center;
   padding: clamp(72px, 11vw, 140px) 0;
   overflow: hidden;
+}
+
+/* Dark page, light cards: every card re-scopes the palette to the light set. */
+.wr-figure__inner,
+.wr-moment__inner,
+.wr-talk,
+.wr-end__card,
+.wr-topbar,
+.wr-paid,
+.wr-rail__label {
+  --wr-bg: #fbfafc;
+  --wr-bg-2: #f2f0f4;
+  --wr-line: #e2dee7;
+  --wr-ink: #16151a;
+  --wr-mute: #57535f;
+  --wr-hot: #f05a00;
+  --wr-accent: #b84400;
+  color: var(--wr-ink);
 }
 
 .wr-chapter + .wr-chapter {
@@ -898,7 +916,7 @@ a.wr-logos__tile:hover {
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(22, 21, 26, 0.08);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 8px 24px -16px rgba(22, 21, 26, 0.4);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1089,8 +1107,8 @@ a.wr-logos__tile:hover {
 
 .wr-intro {
   background:
-    radial-gradient(80% 60% at 50% 0%, #ffffff, transparent 70%),
-    linear-gradient(180deg, #fbfafc, #eeecf1);
+    radial-gradient(80% 60% at 50% 0%, #1f1c26, transparent 70%),
+    linear-gradient(180deg, #0e0d11, #131118);
 }
 
 /* Faint case-study screenshots behind a chapter */
@@ -1106,9 +1124,9 @@ a.wr-logos__tile:hover {
   position: absolute;
   width: min(520px, 46vw);
   border-radius: 18px;
-  opacity: 0.06;
-  filter: grayscale(0.4) blur(1.5px);
-  box-shadow: 0 30px 60px -30px rgba(22, 21, 26, 0.6);
+  opacity: 0.1;
+  filter: grayscale(0.5) blur(1.5px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
 }
 
 .wr-bgshots__img--0 { left: -4%; top: 8%; rotate: -6deg; }
@@ -1146,7 +1164,7 @@ a.wr-logos__tile:hover {
   min-height: 190px;
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid var(--wr-line);
-  background: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(160deg, #ffffff, #f4f2f6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 20px 50px -34px rgba(22, 21, 26, 0.45);
@@ -1155,8 +1173,8 @@ a.wr-logos__tile:hover {
 .wr-figure--hero .wr-figure__inner {
   min-height: 260px;
   background:
-    radial-gradient(60% 80% at 90% 10%, rgba(240, 90, 0, 0.12), transparent 70%),
-    rgba(255, 255, 255, 0.9);
+    radial-gradient(60% 80% at 90% 10%, rgba(240, 90, 0, 0.14), transparent 70%),
+    linear-gradient(160deg, #ffffff, #f4f2f6);
 }
 
 .wr-figure__value {
@@ -1453,4 +1471,18 @@ a.wr-logos__tile:hover {
   .wr-card a:hover {
     transform: none;
   }
+}
+
+/* Light cards on the dark page (kept last so it wins over the base rules). */
+.wr-talk,
+.wr-end__card:not(.wr-end__card--hot) {
+  background: linear-gradient(160deg, #ffffff, #f2f0f4);
+  border-color: transparent;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+
+.wr-figure__inner,
+.wr-moment__inner {
+  border-color: transparent;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
 }
