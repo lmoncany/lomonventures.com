@@ -3,9 +3,8 @@ import BrandMark from "./BrandMark";
 import { BlurText, ClickSpark, DecryptedText, Particles, RotatingText, ScrollScene, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import { PrimaryCta } from "./Sections";
-import { homepageCopy, siteLocales, type SiteLocale } from "../siteContent";
-import { routePath, workPath, wrappedPath } from "../routes";
+import { siteLocales, type SiteLocale } from "../siteContent";
+import { SITE_URL, routePath, workPath, wrappedPath } from "../routes";
 import { talks, thanked, wrappedCopy, wrappedFigures } from "../wrappedContent";
 
 const allChapters = ["wr-intro", "wr-commits", "wr-thanks", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
@@ -89,6 +88,76 @@ function ChapterRail({ labels }: { labels: string[] }) {
 	);
 }
 
+const waNumber = "33658928752";
+const waLink = (text: string) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+/** End of the story: share it, reply to Loïc, or ask for your own Wrapped. */
+function EndCards({ locale }: { locale: SiteLocale }) {
+	const w = wrappedCopy[locale];
+	const [copied, setCopied] = useState(false);
+	const url = `${SITE_URL}${wrappedPath(locale)}`;
+	const share = async () => {
+		if (navigator.share) {
+			try {
+				await navigator.share({ title: w.seoTitle, url });
+				return;
+			} catch {
+				/* cancelled: fall back to copying */
+			}
+		}
+		await navigator.clipboard?.writeText(url);
+		setCopied(true);
+		window.setTimeout(() => setCopied(false), 2400);
+	};
+	return (
+		<div className="wr-end">
+			<SpotlightTiltCard className="wr-end__card">
+				<p className="wr-end__title">{w.shareTitle}</p>
+				<div className="wr-end__row">
+					<button type="button" className="wr-btn wr-btn--accent" onClick={share}>
+						{w.shareLabel}
+					</button>
+					<a className="wr-btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer">
+						LinkedIn
+					</a>
+					<button
+						type="button"
+						className="wr-btn"
+						onClick={async () => {
+							await navigator.clipboard?.writeText(url);
+							setCopied(true);
+							window.setTimeout(() => setCopied(false), 2400);
+						}}
+					>
+						{copied ? w.copiedLabel : w.copyLabel}
+					</button>
+				</div>
+				<p className="sr-only" aria-live="polite">
+					{copied ? w.copiedLabel : ""}
+				</p>
+			</SpotlightTiltCard>
+			<SpotlightTiltCard className="wr-end__card">
+				<p className="wr-end__title">{w.replyTitle}</p>
+				<div className="wr-end__row">
+					<a className="wr-btn wr-btn--accent" href={waLink(w.replyMessage)} target="_blank" rel="noreferrer">
+						WhatsApp
+					</a>
+					<a className="wr-btn" href={`mailto:hello@lomonventures.com?subject=${encodeURIComponent("2026 Wrapped")}&body=${encodeURIComponent(w.replyMessage)}`}>
+						Email
+					</a>
+				</div>
+			</SpotlightTiltCard>
+			<SpotlightTiltCard className="wr-end__card wr-end__card--hot">
+				<p className="wr-end__title">{w.ownTitle}</p>
+				<p className="wr-end__body">{w.ownBody}</p>
+				<a className="wr-btn wr-btn--ink" href={waLink(w.ownMessage)} target="_blank" rel="noreferrer">
+					{w.ownLabel} <Icon name="arrowRight" className="h-4 w-4" />
+				</a>
+			</SpotlightTiltCard>
+		</div>
+	);
+}
+
 /** The page runs without the site header: a brand link home, languages and a close button. */
 function TopBar({ locale, close }: { locale: SiteLocale; close: string }) {
 	return (
@@ -123,7 +192,6 @@ function ScrollProgress() {
 
 export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
-	const fmt = (n: number) => new Intl.NumberFormat(intlLocale[locale]).format(n);
 	const marquee = thanked.map((p) => p.name);
 
 	return (
@@ -185,7 +253,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							<BlurText text={w.commitsLabel} delay={0.3} />
 						</h2>
 						<motion.p className="wr-note" {...rise(0.3)}>
-							{w.commitsNote(fmt(wrappedFigures.repos))}
+							{w.commitsNote}
 						</motion.p>
 					</ScrollScene>
 					<div className="wr-ring" aria-hidden="true" />
@@ -206,7 +274,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							<span className="sr-only">{w.thanksLead}. </span>
 							<BlurText text={w.thanksTitle} />
 						</h2>
-						<ul className="wr-names">
+						<ul className="wr-logos">
 							{thanked.map((client, index) => (
 								<motion.li
 									key={client.name}
@@ -216,18 +284,29 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 									transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.1 + index * 0.08 }}
 								>
 									{(() => {
-										const inner = (
-											<>
-												<span className="wr-names__heart" aria-hidden="true">
-													♥
-												</span>
-												{client.name}
-											</>
+										const inner = client.logo ? (
+											<img src={client.logo} alt={client.name} width={client.width} height={120} loading="lazy" decoding="async" />
+										) : (
+											<span className="wr-logos__word">{client.name}</span>
 										);
 										const style = { animationDelay: `${index * -0.7}s` };
-										if (client.slug) return <a href={workPath(locale, client.slug)} style={style}>{inner}</a>;
-										if (client.url) return <a href={client.url} target="_blank" rel="noreferrer" style={style}>{inner}</a>;
-										return <span style={style}>{inner}</span>;
+										if (client.slug)
+											return (
+												<a className="wr-logos__tile" href={workPath(locale, client.slug)} style={style}>
+													{inner}
+												</a>
+											);
+										if (client.url)
+											return (
+												<a className="wr-logos__tile" href={client.url} target="_blank" rel="noreferrer" style={style}>
+													{inner}
+												</a>
+											);
+										return (
+											<span className="wr-logos__tile" style={style}>
+												{inner}
+											</span>
+										);
 									})()}
 								</motion.li>
 							))}
@@ -349,7 +428,15 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<h2 className="wr-outro__title">
 							<BlurText text={w.outroTitle} stagger={0.1} /> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
 						</h2>
-						<motion.p className="wr-lede" {...rise(0.16)}>
+						<motion.figure className="wr-founder" {...rise(0.16)}>
+							<span className="wr-founder__ring" aria-hidden="true" />
+							<img src="/images/loic-moncany.webp" alt="Loïc Moncany" width={480} height={480} loading="lazy" decoding="async" />
+							<figcaption>
+								<strong>Loïc Moncany</strong>
+								<span>{w.signRole}</span>
+							</figcaption>
+						</motion.figure>
+						<motion.p className="wr-lede" {...rise(0.2)}>
 							{w.outroBody}
 						</motion.p>
 						<motion.dl className="wr-stats" {...rise(0.22)}>
@@ -366,12 +453,10 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 								</motion.div>
 							))}
 						</motion.dl>
-						<motion.div className="wr-actions" {...rise(0.3)}>
-							<PrimaryCta label={homepageCopy[locale].formSubmit} dark />
-							<a className="wr-pill" href={workPath(locale)}>
-								{w.seeWork} <Icon name="arrowRight" className="h-4 w-4" />
-							</a>
-						</motion.div>
+						<EndCards locale={locale} />
+						<a className="wr-pill wr-pill--quiet" href={workPath(locale)}>
+							{w.seeWork} <Icon name="arrowRight" className="h-4 w-4" />
+						</a>
 					</div>
 				</section>
 			</main>

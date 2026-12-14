@@ -375,49 +375,49 @@
   text-align: center;
 }
 
-.wr-names {
+.wr-logos {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  max-width: 900px;
+  gap: 14px;
+  max-width: 980px;
   margin: 0 auto clamp(32px, 5vw, 48px);
   padding: 0;
   list-style: none;
 }
 
-.wr-names a,
-.wr-names li > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 0 24px;
-  border-radius: 999px;
-  border: 1px solid var(--wr-line);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--wr-ink);
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+.wr-logos__tile {
+  display: grid;
+  place-items: center;
+  width: clamp(140px, 17vw, 190px);
+  height: clamp(80px, 9vw, 100px);
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--hp-ink);
   text-decoration: none;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
   animation: wr-bob 4.2s ease-in-out infinite;
-  transition: border-color 0.3s, background 0.3s;
+  transition: transform 0.35s var(--wr-ease), box-shadow 0.35s;
 }
 
-.wr-names a:hover {
-  border-color: var(--wr-accent);
-  background: rgba(240, 90, 0, 0.1);
+.wr-logos__tile img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
-.wr-names__heart {
-  display: inline-block;
-  color: var(--wr-accent);
-  font-size: 0.8em;
+.wr-logos__word {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
-.wr-names a:hover .wr-names__heart {
-  animation: wr-beat 0.8s ease-in-out infinite;
+a.wr-logos__tile:hover {
+  box-shadow: 0 0 0 3px var(--wr-accent), 0 16px 40px -14px rgba(240, 90, 0, 0.6);
 }
 
 .wr-thanks__wish {
@@ -435,6 +435,157 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ── Outro: founder, end cards ───────────────────────────────────── */
+.wr-founder {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 8px 0 26px;
+}
+
+.wr-founder img {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--wr-bg);
+}
+
+.wr-founder__ring {
+  position: absolute;
+  top: -8px;
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff6b1a, #ff3d6e, #7b5cff, #ffb27d, #ff6b1a);
+  animation: wr-spin 6s linear infinite;
+}
+
+.wr-founder figcaption {
+  display: grid;
+  gap: 2px;
+}
+
+.wr-founder strong {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.wr-founder figcaption span {
+  font-size: 14px;
+  color: var(--wr-mute);
+}
+
+.wr-end {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin-top: 44px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .wr-end {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wr-end__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--wr-line);
+  background: var(--wr-bg-2);
+}
+
+.wr-end__card--hot {
+  background: var(--hp-accent);
+  border-color: transparent;
+  color: var(--hp-ink);
+}
+
+.wr-end__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.wr-end__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wr-end__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.wr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--wr-line);
+  background: transparent;
+  color: var(--wr-ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.wr-btn:hover {
+  border-color: var(--wr-ink);
+}
+
+.wr-btn--accent {
+  background: var(--wr-ink);
+  border-color: var(--wr-ink);
+  color: var(--wr-bg);
+}
+
+.wr-btn--accent:hover {
+  background: #fff;
+}
+
+.wr-btn--ink {
+  margin-top: auto;
+  width: fit-content;
+  background: var(--hp-ink);
+  border-color: var(--hp-ink);
+  color: #fff;
+}
+
+.wr-btn--ink:hover {
+  background: #000;
+}
+
+.wr-btn:focus-visible {
+  outline: 2px solid var(--wr-accent);
+  outline-offset: 3px;
+}
+
+.wr-end__card--hot .wr-btn:focus-visible {
+  outline-color: var(--hp-ink);
+}
+
+.wr-pill--quiet {
+  margin-top: 26px;
 }
 
 .wr-talk__meta {
