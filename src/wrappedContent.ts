@@ -149,6 +149,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L; client?
 			fr: "100 000 € générés dès le premier mois après la mise en ligne.",
 			it: "100.000 € generati già nel primo mese dopo la messa online.",
 		},
+		mystery: { src: "/images/wrapped/grand-prize-client.webp", width: 360, height: 120 },
 	},
 	{
 		stat: "112K",
