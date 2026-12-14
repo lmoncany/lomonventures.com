@@ -257,6 +257,11 @@ function AwardCard({ award, grand = false, locale }: { award: Award; grand?: boo
 						{award.client.logo ? <img src={award.client.logo} alt={award.client.name} width={award.client.width} height={120} loading="lazy" decoding="async" /> : <strong>{award.client.name}</strong>}
 					</p>
 				) : null}
+				{grand && award.mystery ? (
+					<p className="wr-award__client wr-award__client--mystery" aria-label={w.awardsMystery}>
+						<img src={award.mystery.src} alt="" width={award.mystery.width} height={award.mystery.height} loading="lazy" decoding="async" />
+					</p>
+				) : null}
 				<p className="wr-award__meta">
 					<span className="wr-award__winner">
 						<span aria-hidden="true">★</span> {w.awardsWinner} · 2026
