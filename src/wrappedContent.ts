@@ -10,12 +10,6 @@ import type { CaseSlug } from "./workContent";
 
 type L = Record<SiteLocale, string>;
 
-export const wrappedFigures = {
-	commits: 2793,
-	repos: 32,
-	afocalRecords: 112136,
-	caseStudies: 8,
-};
 
 /** The teams we built with in 2026, thanked together: alphabetical, no ranking. Logos as on the homepage. */
 export const thanked: { name: string; logo?: string; width?: number; slug?: CaseSlug; url?: string }[] = [
@@ -29,6 +23,115 @@ export const thanked: { name: string; logo?: string; width?: number; slug?: Case
 	{ name: "Safenet Systems", logo: "/logos/clients/safenet-systems.webp", width: 675, url: "https://safenet-systems.fr/" },
 	{ name: "Veitura", logo: "/logos/clients/veitura.webp", width: 463 },
 ];
+
+/**
+ * Year-in-numbers tiles. No client is named here: figures speak for the work.
+ * Unconfirmed entries stay hidden until Loïc gives the real number.
+ */
+export const figures: { value: number; display?: string; suffix?: string; prefix?: string; label: L; confirmed: boolean }[] = [
+	{ value: 2793, label: { en: "code changes shipped", fr: "modifications de code livrées", it: "modifiche al codice consegnate" }, confirmed: true },
+	{ value: 112136, label: { en: "records moved to a new system for a national network, checked one by one", fr: "dossiers transférés vers un nouveau système pour un réseau national, vérifiés un par un", it: "pratiche trasferite in un nuovo sistema per una rete nazionale, controllate una per una" }, confirmed: true },
+	{ value: 32, label: { en: "products and tools we worked on", fr: "produits et outils sur lesquels nous avons travaillé", it: "prodotti e strumenti su cui abbiamo lavorato" }, confirmed: true },
+	{ value: 9, label: { en: "client teams", fr: "équipes clientes", it: "team clienti" }, confirmed: true },
+	{ value: 2, label: { en: "app stores: iOS and Android", fr: "stores : iOS et Android", it: "store: iOS e Android" }, confirmed: true },
+	{ value: 1, label: { en: "software product of our own, launched", fr: "logiciel maison lancé", it: "software nostro lanciato" }, confirmed: true },
+	// Placeholders: hidden until Loïc confirms the real figure (set confirmed: true).
+	{ value: 100000, prefix: "€", label: { en: "in revenue for a client in the first month after launch", fr: "de chiffre d'affaires pour un client le premier mois après le lancement", it: "di fatturato per un cliente nel primo mese dopo il lancio" }, confirmed: false },
+	{ value: 0, display: "#1", label: { en: "on Google for a client's main keyword", fr: "sur Google pour le mot-clé principal d'un client", it: "su Google per la parola chiave principale di un cliente" }, confirmed: false },
+	{ value: 400, label: { en: "deployments to production", fr: "mises en production", it: "rilasci in produzione" }, confirmed: false },
+];
+
+/** One moment per team we worked with (est8 is our own). Background image from the case study. */
+export const moments: { name: string; logo?: string; width?: number; image: string; slug: CaseSlug; text: L }[] = [
+	{
+		name: "AFOCAL",
+		logo: "/logos/clients/afocal.webp",
+		width: 269,
+		image: "/images/afocal-home.webp",
+		slug: "afocal",
+		text: {
+			en: "A new website where trainees find a course, sign up and pay online.",
+			fr: "Un nouveau site où les stagiaires trouvent leur formation, s'inscrivent et paient en ligne.",
+			it: "Un nuovo sito dove i corsisti trovano il corso, si iscrivono e pagano online.",
+		},
+	},
+	{
+		name: "Mixologiq",
+		logo: "/logos/clients/mixologiq.webp",
+		width: 511,
+		image: "/images/mixologiq-screenshot.webp",
+		slug: "mixologiq",
+		text: {
+			en: "One touchscreen app now runs every Mixo8 and Mixo20 cocktail machine.",
+			fr: "Une seule application tactile fait tourner toutes les machines à cocktails Mixo8 et Mixo20.",
+			it: "Un'unica app touch fa funzionare tutte le macchine per cocktail Mixo8 e Mixo20.",
+		},
+	},
+	{
+		name: "A-Meego",
+		logo: "/logos/clients/a-meego.webp",
+		width: 300,
+		image: "/images/a-meego-screenshot.webp",
+		slug: "a-meego",
+		text: {
+			en: "From the first enquiry to the signed lease, in one connected flow in Bangkok.",
+			fr: "Du premier contact au bail signé, un seul parcours relié, à Bangkok.",
+			it: "Dal primo contatto al contratto firmato, un solo percorso collegato, a Bangkok.",
+		},
+	},
+	{
+		name: "Hans Lucas",
+		logo: "/logos/clients/hans-lucas.webp",
+		width: 414,
+		image: "/images/hans-lucas-app.webp",
+		slug: "hans-lucas",
+		text: {
+			en: "Photographers now carry their portfolio in their pocket, on iOS and Android.",
+			fr: "Les photographes ont désormais leur portfolio dans la poche, sur iOS et Android.",
+			it: "I fotografi ora hanno il loro portfolio in tasca, su iOS e Android.",
+		},
+	},
+	{
+		name: "Odyssey",
+		logo: "/logos/clients/odyssey.webp",
+		width: 445,
+		image: "/images/odyssey-home.webp",
+		slug: "odyssey",
+		text: {
+			en: "A new public website, rebuilt around the original photography.",
+			fr: "Un nouveau site public, reconstruit autour des photos d'origine.",
+			it: "Un nuovo sito pubblico, ricostruito attorno alle fotografie originali.",
+		},
+	},
+	{
+		name: "Dataflow",
+		logo: "/logos/clients/dataflow.webp",
+		width: 626,
+		image: "/images/dataflow-home.webp",
+		slug: "dataflow",
+		text: {
+			en: "Approved to add verified origin information to photos (C2PA), and opening to the public on December 15.",
+			fr: "Homologué pour ajouter aux photos une origine vérifiable (C2PA), et ouvert au public le 15 décembre.",
+			it: "Approvato per aggiungere alle foto un'origine verificabile (C2PA), e aperto al pubblico il 15 dicembre.",
+		},
+	},
+	{
+		name: "est8",
+		image: "/images/est8-app.webp",
+		slug: "est8",
+		text: {
+			en: "Our own software for real estate agents opened to customers, at €49 per agent per month.",
+			fr: "Notre propre logiciel pour agents immobiliers est ouvert aux clients, à 49 € par agent et par mois.",
+			it: "Il nostro software per agenti immobiliari è aperto ai clienti, a 49 € per agente al mese.",
+		},
+	},
+];
+
+/**
+ * Stripe Payment Link for "Get my Wrapped" (€49, live, product prod_VoBFrkQQ4C9txI).
+ * After payment Stripe sends buyers to /wrapped?paid=1, which shows a thank-you note.
+ */
+export const wrappedCheckoutUrl = "https://buy.stripe.com/eVqfZig0575lc2e2P22sM00";
 
 export interface Talk {
 	/** Shown only once Loïc has confirmed the details. */
@@ -51,7 +154,7 @@ export const talks: Talk[] = [
 		titleLang: "fr",
 		host: "Ciel Learning · Les Rencontres À Ciel Ouvert",
 		date: { en: "December 8, 2026 · live", fr: "8 décembre 2026 · en direct", it: "8 dicembre 2026 · in diretta" },
-		format: { en: "Live webinar · Speaker", fr: "Webinaire en direct · Intervenant", it: "Webinar in diretta · Relatore" },
+		format: { en: "Webinar · Speaker", fr: "Webinaire · Intervenant", it: "Webinar · Relatore" },
 		with: {
 			en: "With Antoine Pecheux, Arnaud Muller and Stefan Mühlemann. Two hours on what AI changes for managers and their teams, and what should stay in human hands.",
 			fr: "Avec Antoine Pecheux, Arnaud Muller et Stefan Mühlemann. Deux heures sur ce que l'IA change pour les managers et leurs équipes, et ce qui doit rester entre leurs mains.",
@@ -74,19 +177,14 @@ export interface WrappedCopy {
 	intro: string;
 	scroll: string;
 	chapters: string[];
-	commitsLead: string;
-	commitsLabel: string;
-	commitsNote: string;
 	thanksLead: string;
 	thanksTitle: string;
 	thanksBody: string;
 	thanksWish: string;
-	recordsLead: string;
-	recordsLabel: string;
-	recordsNote: string;
+	numbersLead: string;
+	numbersTitle: string;
 	milestonesLead: string;
 	milestonesTitle: string;
-	milestones: { value: string; label: string; project: string; slug: CaseSlug }[];
 	stageLead: string;
 	stageTitle: string;
 	outroKicker: string;
@@ -94,7 +192,6 @@ export interface WrappedCopy {
 	outroAccent: string;
 	outroBody: string;
 	signRole: string;
-	outroStats: [string, string][];
 	shareTitle: string;
 	shareLabel: string;
 	copyLabel: string;
@@ -105,6 +202,10 @@ export interface WrappedCopy {
 	ownTitle: string;
 	ownBody: string;
 	ownLabel: string;
+	ownPrice: string;
+	momentLink: string;
+	paidTitle: string;
+	paidBody: string;
 	ownMessage: string;
 	seeWork: string;
 }
@@ -114,47 +215,31 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: our year in review",
 		seoDescription:
-			"Lomon Ventures' 2026 in review: 9 clients to thank, 8 projects told as case studies, 112,136 records moved safely, a talk on managing with AI, and a SaaS of our own.",
+			"Lomon Ventures' 2026 in review: 9 clients to thank, 8 projects told as case studies, 112,136 records moved safely, a webinar on managing with AI, and a SaaS of our own.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Our year,",
 		titleWords: ["played back.", "built together.", "shipped.", "shared."],
-		tickerA: "9 clients ✦ 8 case studies ✦ 1 SaaS of our own ✦ 1 talk ✦ 3 languages ✦ ",
+		tickerA: "9 clients ✦ 8 case studies ✦ 1 SaaS of our own ✦ 1 webinar ✦ 3 languages ✦ ",
 		tickerB: "Thank you ✦ Merci ✦ Grazie ✦ ",
 		close: "Back to the site",
 		intro: "Twelve months of building products with the people who trusted us. Here is our year in a few numbers, and a lot of thanks.",
 		scroll: "Scroll to play",
-		chapters: ["Intro", "The year", "Thank you", "Biggest move", "Highlights", "On stage", "2027"],
-		commitsLead: "First, the work.",
-		commitsLabel: "changes shipped in 2026",
-		commitsNote: "Small steps that add up: every one of them moved a client's product forward.",
+		chapters: ["Intro", "In numbers", "Thank you", "Moments", "Webinar", "2027"],
 		thanksLead: "Thank you",
 		thanksTitle: "To every team that built with us this year.",
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
 		thanksWish: "Wishing you a wonderful 2027.",
-		recordsLead: "The biggest move of the year",
-		recordsLabel: "past registrations and payments moved to AFOCAL's new system",
-		recordsNote: "Years of history, carried over safely and checked one by one, so nothing was lost along the way.",
-		milestonesLead: "Highlights",
+		numbersLead: "2026 in numbers",
+		numbersTitle: "What the year added up to.",
+		milestonesLead: "One moment per team",
 		milestonesTitle: "The moments we're proud of.",
-		milestones: [
-			{ value: "C2PA", label: "Dataflow was approved to add verified origin information (Content Credentials) to photos.", project: "Dataflow", slug: "dataflow" },
-			{ value: "iOS + Android", label: "The Hans Lucas photographers now carry their portfolio in their pocket.", project: "Hans Lucas", slug: "hans-lucas" },
-			{ value: "€49", label: "est8, our own software for real estate agents, opened to customers.", project: "est8", slug: "est8" },
-			{ value: "Dec 15", label: "Dataflow opens to the public.", project: "Dataflow", slug: "dataflow" },
-		],
-		stageLead: "Away from the screen",
-		stageTitle: "On stage this year.",
+		stageLead: "Webinar",
+		stageTitle: "Speaker at a live webinar.",
 		outroKicker: "That's a wrap",
 		outroTitle: "See you in 2027.",
 		outroAccent: "Thank you for this year.",
 		outroBody: "If you have an idea, a workflow or a half-built product for next year, I'd love to hear about it.",
 		signRole: "Founder, Lomon Ventures",
-		outroStats: [
-			["9", "clients to thank"],
-			["8", "case studies"],
-			["1", "SaaS of our own"],
-			["1", "talk"],
-		],
 		shareTitle: "Liked it? Pass it on.",
 		shareLabel: "Share",
 		copyLabel: "Copy link",
@@ -163,8 +248,12 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		replyLabel: "Send a message",
 		replyMessage: "Hi Loïc, I just saw your 2026 Wrapped!",
 		ownTitle: "Want a Wrapped like this?",
-		ownBody: "We can build your company's own 2026 Wrapped from your data: your projects, your clients, your year.",
+		ownBody: "Your company's own 2026 Wrapped, built from your data: your projects, your clients, your year. Pay online, then we take it from there together.",
 		ownLabel: "Get my Wrapped",
+		ownPrice: "€49",
+		momentLink: "Read the story",
+		paidTitle: "Thank you, your Wrapped is booked!",
+		paidBody: "Loïc will get in touch within one business day to collect your data and start building your 2026 Wrapped.",
 		ownMessage: "Hi Loïc, I'd like a 2026 Wrapped for my company.",
 		seeWork: "See the case studies",
 	},
@@ -172,47 +261,31 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped : notre année en revue",
 		seoDescription:
-			"L'année 2026 de Lomon Ventures : 9 clients à remercier, 8 études de cas, 112 136 dossiers transférés en toute sécurité, une conférence sur le management avec l'IA et notre propre SaaS.",
+			"L'année 2026 de Lomon Ventures : 9 clients à remercier, 8 études de cas, 112 136 dossiers transférés en toute sécurité, un webinaire sur le management avec l'IA et notre propre SaaS.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Notre année,",
 		titleWords: ["en replay.", "construite ensemble.", "livrée.", "partagée."],
-		tickerA: "9 clients ✦ 8 études de cas ✦ 1 SaaS maison ✦ 1 conférence ✦ 3 langues ✦ ",
+		tickerA: "9 clients ✦ 8 études de cas ✦ 1 SaaS maison ✦ 1 webinaire ✦ 3 langues ✦ ",
 		tickerB: "Merci ✦ Thank you ✦ Grazie ✦ ",
 		close: "Retour au site",
 		intro: "Douze mois à construire des produits avec celles et ceux qui nous ont fait confiance. Voici notre année en quelques chiffres, et beaucoup de mercis.",
 		scroll: "Faites défiler",
-		chapters: ["Intro", "L'année", "Merci", "Le grand chantier", "Temps forts", "Sur scène", "2027"],
-		commitsLead: "D'abord, le travail.",
-		commitsLabel: "modifications livrées en 2026",
-		commitsNote: "De petits pas qui s'additionnent : chacun a fait avancer le produit d'un client.",
+		chapters: ["Intro", "En chiffres", "Merci", "Moments", "Webinaire", "2027"],
 		thanksLead: "Merci",
 		thanksTitle: "À toutes les équipes qui ont construit avec nous cette année.",
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
 		thanksWish: "Nous vous souhaitons une très belle année 2027.",
-		recordsLead: "Le grand chantier de l'année",
-		recordsLabel: "inscriptions et paiements passés transférés vers le nouveau système de l'AFOCAL",
-		recordsNote: "Des années d'historique reprises en toute sécurité et vérifiées une par une, sans rien perdre en route.",
-		milestonesLead: "Temps forts",
+		numbersLead: "2026 en chiffres",
+		numbersTitle: "Ce que l'année a donné.",
+		milestonesLead: "Un moment par équipe",
 		milestonesTitle: "Les moments dont nous sommes fiers.",
-		milestones: [
-			{ value: "C2PA", label: "Dataflow a été homologué pour ajouter aux photos une origine vérifiable (Content Credentials).", project: "Dataflow", slug: "dataflow" },
-			{ value: "iOS + Android", label: "Les photographes de Hans Lucas ont désormais leur portfolio dans la poche.", project: "Hans Lucas", slug: "hans-lucas" },
-			{ value: "49 €", label: "est8, notre logiciel pour les agents immobiliers, est ouvert aux clients.", project: "est8", slug: "est8" },
-			{ value: "15 déc.", label: "Dataflow ouvre au public.", project: "Dataflow", slug: "dataflow" },
-		],
-		stageLead: "Loin de l'écran",
-		stageTitle: "Sur scène cette année.",
+		stageLead: "Webinaire",
+		stageTitle: "Intervenant d'un webinaire en direct.",
 		outroKicker: "C'est dans la boîte",
 		outroTitle: "Rendez-vous en 2027.",
 		outroAccent: "Merci pour cette année.",
 		outroBody: "Une idée, un processus à simplifier ou un produit à terminer pour l'an prochain ? J'ai hâte d'en parler avec vous.",
 		signRole: "Fondateur, Lomon Ventures",
-		outroStats: [
-			["9", "clients à remercier"],
-			["8", "études de cas"],
-			["1", "SaaS maison"],
-			["1", "conférence"],
-		],
 		shareTitle: "Ça vous a plu ? Faites-le tourner.",
 		shareLabel: "Partager",
 		copyLabel: "Copier le lien",
@@ -221,8 +294,12 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		replyLabel: "Envoyer un message",
 		replyMessage: "Bonjour Loïc, je viens de voir ton 2026 Wrapped !",
 		ownTitle: "Envie du même Wrapped ?",
-		ownBody: "Nous pouvons créer le 2026 Wrapped de votre entreprise à partir de vos données : vos projets, vos clients, votre année.",
+		ownBody: "Le 2026 Wrapped de votre entreprise, créé à partir de vos données : vos projets, vos clients, votre année. Vous réglez en ligne, puis on s'en occupe ensemble.",
 		ownLabel: "Je veux mon Wrapped",
+		ownPrice: "49 €",
+		momentLink: "Lire l'histoire",
+		paidTitle: "Merci, votre Wrapped est réservé !",
+		paidBody: "Loïc vous contacte sous un jour ouvré pour récupérer vos données et lancer votre 2026 Wrapped.",
 		ownMessage: "Bonjour Loïc, j'aimerais un 2026 Wrapped pour mon entreprise.",
 		seeWork: "Voir les études de cas",
 	},
@@ -230,47 +307,31 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: il nostro anno in rassegna",
 		seoDescription:
-			"Il 2026 di Lomon Ventures: 9 clienti da ringraziare, 8 casi studio, 112.136 pratiche trasferite in sicurezza, un intervento sul management con l'IA e un SaaS tutto nostro.",
+			"Il 2026 di Lomon Ventures: 9 clienti da ringraziare, 8 casi studio, 112.136 pratiche trasferite in sicurezza, un webinar sul management con l'IA e un SaaS tutto nostro.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Il nostro anno,",
 		titleWords: ["in replay.", "costruito insieme.", "consegnato.", "condiviso."],
-		tickerA: "9 clienti ✦ 8 casi studio ✦ 1 SaaS nostro ✦ 1 intervento ✦ 3 lingue ✦ ",
+		tickerA: "9 clienti ✦ 8 casi studio ✦ 1 SaaS nostro ✦ 1 webinar ✦ 3 lingue ✦ ",
 		tickerB: "Grazie ✦ Merci ✦ Thank you ✦ ",
 		close: "Torna al sito",
 		intro: "Dodici mesi passati a costruire prodotti con chi ci ha dato fiducia. Ecco il nostro anno in qualche numero, e tanti grazie.",
 		scroll: "Scorri",
-		chapters: ["Intro", "L'anno", "Grazie", "Il grande trasloco", "Momenti", "Sul palco", "2027"],
-		commitsLead: "Prima di tutto, il lavoro.",
-		commitsLabel: "modifiche consegnate nel 2026",
-		commitsNote: "Piccoli passi che si sommano: ognuno ha fatto avanzare il prodotto di un cliente.",
+		chapters: ["Intro", "In numeri", "Grazie", "Momenti", "Webinar", "2027"],
 		thanksLead: "Grazie",
 		thanksTitle: "A tutti i team che hanno costruito con noi quest'anno.",
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
 		thanksWish: "Vi auguriamo uno splendido 2027.",
-		recordsLead: "Il grande trasloco dell'anno",
-		recordsLabel: "iscrizioni e pagamenti passati trasferiti nel nuovo sistema di AFOCAL",
-		recordsNote: "Anni di storico trasferiti in sicurezza e controllati uno per uno, senza perdere nulla per strada.",
-		milestonesLead: "Momenti",
+		numbersLead: "Il 2026 in numeri",
+		numbersTitle: "Il bilancio dell'anno.",
+		milestonesLead: "Un momento per ogni team",
 		milestonesTitle: "I momenti di cui siamo orgogliosi.",
-		milestones: [
-			{ value: "C2PA", label: "Dataflow è stato approvato per aggiungere alle foto un'origine verificabile (Content Credentials).", project: "Dataflow", slug: "dataflow" },
-			{ value: "iOS + Android", label: "I fotografi di Hans Lucas ora hanno il loro portfolio in tasca.", project: "Hans Lucas", slug: "hans-lucas" },
-			{ value: "49 €", label: "est8, il nostro software per agenti immobiliari, è aperto ai clienti.", project: "est8", slug: "est8" },
-			{ value: "15 dic", label: "Dataflow apre al pubblico.", project: "Dataflow", slug: "dataflow" },
-		],
-		stageLead: "Lontano dallo schermo",
-		stageTitle: "Sul palco quest'anno.",
+		stageLead: "Webinar",
+		stageTitle: "Relatore a un webinar in diretta.",
 		outroKicker: "È tutto",
 		outroTitle: "Ci vediamo nel 2027.",
 		outroAccent: "Grazie per quest'anno.",
 		outroBody: "Hai un'idea, un processo da semplificare o un prodotto da finire per l'anno prossimo? Mi farebbe piacere parlarne.",
 		signRole: "Fondatore, Lomon Ventures",
-		outroStats: [
-			["9", "clienti da ringraziare"],
-			["8", "casi studio"],
-			["1", "SaaS nostro"],
-			["1", "intervento"],
-		],
 		shareTitle: "Ti è piaciuto? Condividilo.",
 		shareLabel: "Condividi",
 		copyLabel: "Copia il link",
@@ -279,8 +340,12 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		replyLabel: "Invia un messaggio",
 		replyMessage: "Ciao Loïc, ho appena visto il tuo 2026 Wrapped!",
 		ownTitle: "Vuoi un Wrapped così?",
-		ownBody: "Possiamo creare il 2026 Wrapped della tua azienda partendo dai tuoi dati: i tuoi progetti, i tuoi clienti, il tuo anno.",
+		ownBody: "Il 2026 Wrapped della tua azienda, creato dai tuoi dati: i tuoi progetti, i tuoi clienti, il tuo anno. Paghi online, poi ce ne occupiamo insieme.",
 		ownLabel: "Voglio il mio Wrapped",
+		ownPrice: "49 €",
+		momentLink: "Leggi la storia",
+		paidTitle: "Grazie, il tuo Wrapped è prenotato!",
+		paidBody: "Loïc ti contatterà entro un giorno lavorativo per raccogliere i tuoi dati e iniziare il tuo 2026 Wrapped.",
 		ownMessage: "Ciao Loïc, vorrei un 2026 Wrapped per la mia azienda.",
 		seeWork: "Vedi i casi studio",
 	},

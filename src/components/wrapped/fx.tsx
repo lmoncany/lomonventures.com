@@ -186,7 +186,7 @@ export function SpotlightTiltCard({ children, className = "" }: { children: Reac
 }
 
 /* ── ClickSpark: lines burst from every click inside the wrapper ──── */
-export function ClickSpark({ children, color = "#ff8a3d" }: { children: ReactNode; color?: string }) {
+export function ClickSpark({ children, color = "#f05a00" }: { children: ReactNode; color?: string }) {
 	const reduce = useReducedMotion();
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const sparks = useRef<{ x: number; y: number; angle: number; start: number }[]>([]);
@@ -243,7 +243,7 @@ export function ClickSpark({ children, color = "#ff8a3d" }: { children: ReactNod
 	);
 }
 
-const particleColors = ["#ff8a3d", "#ffffff", "#ff3d6e"];
+const particleColors = ["#f05a00", "#a8a3b0", "#e0306a"];
 
 /* ── Particles: a slow drifting field that leans toward the cursor ── */
 export function Particles({ count = 90, className = "", colors = particleColors }: { count?: number; className?: string; colors?: string[] }) {
