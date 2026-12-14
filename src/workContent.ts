@@ -685,6 +685,22 @@ export const caseStudies: CaseStudy[] = [
 /** Smaller 2026 projects shown on the Work index, without their own page. */
 export const moreWork: { name: string; text: L }[] = [
 	{
+		name: "Veitura",
+		text: {
+			en: "veitura.net: buy and sell classic and exceptional cars, with advisors across France.",
+			fr: "veitura.net : achat et vente de voitures de collection et d'exception, avec des conseillers partout en France.",
+			it: "veitura.net: compravendita di auto d'epoca e di prestigio, con consulenti in tutta la Francia.",
+		},
+	},
+	{
+		name: "Safenet Systems",
+		text: {
+			en: "safenet-systems.fr: alarm, video surveillance and access control installer in Bordeaux.",
+			fr: "safenet-systems.fr : installateur d'alarmes, vidéosurveillance et contrôle d'accès à Bordeaux.",
+			it: "safenet-systems.fr: installatore di allarmi, videosorveglianza e controllo accessi a Bordeaux.",
+		},
+	},
+	{
 		name: "SafePlan",
 		text: {
 			en: "Mobile plan editor for construction sites: upload a PDF plan, place equipment with a tap, attach photos.",

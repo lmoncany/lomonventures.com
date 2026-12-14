@@ -89,8 +89,8 @@ export const clients: { name: string; logo?: string; width?: number }[] = [
 	{ name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414 },
 	{ name: "Odyssey", logo: "/logos/clients/odyssey.webp", width: 445 },
 	{ name: "Dataflow", logo: "/logos/clients/dataflow.webp", width: 626 },
-	{ name: "Vibely" },
-	{ name: "Espace City'zen Paris" },
+	{ name: "Veitura", logo: "/logos/clients/veitura.webp", width: 463 },
+	{ name: "Safenet Systems", logo: "/logos/clients/safenet-systems.webp", width: 675 },
 	{ name: "ALL IN APPLI" },
 ];
 
