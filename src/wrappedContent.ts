@@ -197,6 +197,36 @@ export const awards: { stat: string; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
+		stat: "Social",
+		category: { en: "Social media", fr: "Réseaux sociaux", it: "Social media" },
+		title: { en: "Collaboration of the Year", fr: "Collaboration de l'année", it: "Collaborazione dell'anno" },
+		text: {
+			en: "Our most successful social media collaboration, with a security and alarm company in Bordeaux.",
+			fr: "Notre collaboration réseaux sociaux la plus réussie, avec une entreprise de sécurité et d'alarme bordelaise.",
+			it: "La nostra collaborazione social più riuscita, con un'azienda di sicurezza e allarmi di Bordeaux.",
+		},
+	},
+	{
+		stat: "Record",
+		category: { en: "Web", fr: "Web", it: "Web" },
+		title: { en: "Listing Machine", fr: "Machine à annonces", it: "Macchina da annunci" },
+		text: {
+			en: "A brand-new website, and a record number of listings created on it this year.",
+			fr: "Un tout nouveau site, et un nombre record d'annonces créées dessus cette année.",
+			it: "Un sito tutto nuovo, e un numero record di annunci creati quest'anno.",
+		},
+	},
+	{
+		stat: "AI",
+		category: { en: "AI", fr: "IA", it: "IA" },
+		title: { en: "AI Move of the Year", fr: "Virage IA de l'année", it: "Svolta IA dell'anno" },
+		text: {
+			en: "A photo agency that chose to modernise, putting AI to work for its photographers.",
+			fr: "Une agence photo qui a choisi de se moderniser, en mettant l'IA au service de ses photographes.",
+			it: "Un'agenzia fotografica che ha scelto di modernizzarsi, mettendo l'IA al servizio dei suoi fotografi.",
+		},
+	},
+	{
 		stat: "LIVE",
 		category: { en: "Stage", fr: "Scène", it: "Palco" },
 		title: { en: "On Air", fr: "À l'antenne", it: "In onda" },
