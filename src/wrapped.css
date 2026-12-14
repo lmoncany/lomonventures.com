@@ -1556,6 +1556,9 @@ a.wr-logos__tile:hover {
   background:
     conic-gradient(from 180deg at 50% -10%, transparent 160deg, rgba(246, 210, 122, 0.14) 175deg, rgba(255, 241, 201, 0.22) 180deg, rgba(246, 210, 122, 0.14) 185deg, transparent 200deg),
     radial-gradient(50% 35% at 50% 0%, rgba(233, 178, 74, 0.16), transparent 70%);
+  /* the beam fades in below the divider instead of starting on a hard line */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 420px);
+  mask-image: linear-gradient(180deg, transparent, #000 420px);
   pointer-events: none;
 }
 
@@ -1960,6 +1963,11 @@ a.wr-logos__tile:hover {
   height: clamp(60px, 8vw, 110px);
   margin: calc(clamp(60px, 8vw, 110px) / -2) 0;
   pointer-events: none;
+}
+
+.wr-wave__reveal {
+  width: 100%;
+  height: 100%;
 }
 
 .wr-wave svg {

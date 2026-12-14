@@ -284,23 +284,33 @@ function Globe() {
 	);
 }
 
-/** A curved, glowing line that draws itself between two chapters. */
+/** A curved, glowing line that sweeps in between two chapters. */
 function WaveDivider({ flip = false }: { flip?: boolean }) {
 	const d = "M0 60 C 240 10, 420 10, 720 52 S 1200 100, 1440 40";
+	const ref = useRef<HTMLDivElement>(null);
+	// observed on an unclipped wrapper: a fully clipped element never reports as in view
+	const inView = useInView(ref, { once: true, amount: 0.3 });
 	return (
-		<div className={`wr-wave${flip ? " wr-wave--flip" : ""}`} aria-hidden="true">
-			<svg viewBox="0 0 1440 110" preserveAspectRatio="none">
-				<defs>
-					<linearGradient id="wr-wave-grad" x1="0" x2="1" y1="0" y2="0">
-						<stop offset="0" stopColor="#f05a00" stopOpacity="0" />
-						<stop offset="0.25" stopColor="#ff6b1a" />
-						<stop offset="0.6" stopColor="#e0306a" />
-						<stop offset="1" stopColor="#7b2ff7" stopOpacity="0" />
-					</linearGradient>
-				</defs>
-				<motion.path className="wr-wave__glow" d={d} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
-				<motion.path className="wr-wave__line" d={d} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
-			</svg>
+		<div ref={ref} className={`wr-wave${flip ? " wr-wave--flip" : ""}`} aria-hidden="true">
+			<motion.div
+				className="wr-wave__reveal"
+				initial={{ clipPath: "inset(-50% 100% -50% 0%)" }}
+				animate={inView ? { clipPath: "inset(-50% 0% -50% 0%)" } : undefined}
+				transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+			>
+				<svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+					<defs>
+						<linearGradient id="wr-wave-grad" x1="0" x2="1" y1="0" y2="0">
+							<stop offset="0" stopColor="#f05a00" stopOpacity="0" />
+							<stop offset="0.25" stopColor="#ff6b1a" />
+							<stop offset="0.6" stopColor="#e0306a" />
+							<stop offset="1" stopColor="#7b2ff7" stopOpacity="0" />
+						</linearGradient>
+					</defs>
+					<path className="wr-wave__glow" d={d} />
+					<path className="wr-wave__line" d={d} />
+				</svg>
+			</motion.div>
 		</div>
 	);
 }
