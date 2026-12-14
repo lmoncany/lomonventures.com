@@ -14,6 +14,55 @@ const shownTalks = talks.filter((talk) => talk.confirmed);
 const chapterIds: ChapterId[] = allChapters.filter((id) => id !== "wr-stage" || shownTalks.length > 0);
 const intlLocale: Record<SiteLocale, string> = { en: "en-US", fr: "fr-FR", it: "it-IT" };
 
+/** A gold laurel wreath drawn in SVG, leaves growing in when it scrolls into view. */
+const laurelLeaves = Array.from({ length: 9 }, (_, i) => {
+	const angle = ((118 + i * 16.5) * Math.PI) / 180;
+	const r = 74;
+	return { x: 100 + r * Math.cos(angle), y: 100 + r * Math.sin(angle), rot: (angle * 180) / Math.PI + 90 + 28, size: 1 - i * 0.035 };
+});
+
+function Laurel({ stat, grand = false }: { stat: string; grand?: boolean }) {
+	const id = grand ? "wr-gold-grand" : "wr-gold";
+	return (
+		<div className={`wr-laurel${grand ? " wr-laurel--grand" : ""}`} aria-hidden="true">
+			<svg viewBox="0 0 200 200" className="wr-laurel__svg">
+				<defs>
+					<linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stopColor="#fff1c9" />
+						<stop offset="35%" stopColor="#e9b24a" />
+						<stop offset="60%" stopColor="#b9781c" />
+						<stop offset="100%" stopColor="#f6d27a" />
+					</linearGradient>
+				</defs>
+				<circle cx="100" cy="100" r="56" className="wr-laurel__disc" />
+				<circle cx="100" cy="100" r="56" fill="none" stroke={`url(#${id})`} strokeWidth="2" />
+				{[1, -1].map((side) => (
+					<g key={side} transform={side === -1 ? "translate(200 0) scale(-1 1)" : undefined}>
+						<path d="M 100 182 Q 40 170 30 100" fill="none" stroke={`url(#${id})`} strokeWidth="2.4" strokeLinecap="round" />
+						{laurelLeaves.map((leaf, i) => (
+							<motion.ellipse
+								key={i}
+								cx={leaf.x}
+								cy={leaf.y}
+								rx={13 * leaf.size}
+								ry={5.6 * leaf.size}
+								fill={`url(#${id})`}
+								transform={`rotate(${leaf.rot} ${leaf.x} ${leaf.y})`}
+								initial={{ opacity: 0 }}
+								whileInView={{ opacity: 1 }}
+								viewport={{ once: true }}
+								transition={{ duration: 0.35, delay: 0.25 + (8 - i) * 0.07 }}
+							/>
+						))}
+					</g>
+				))}
+				<path d="M100 14 l4.2 8.6 9.5 1.4 -6.9 6.7 1.6 9.4 -8.4 -4.4 -8.4 4.4 1.6 -9.4 -6.9 -6.7 9.5 -1.4z" fill={`url(#${id})`} />
+			</svg>
+			<span className={`wr-laurel__stat${stat.length > 4 ? " wr-laurel__stat--long" : ""}`}>{stat}</span>
+		</div>
+	);
+}
+
 const rise = (delay = 0) =>
 	({
 		initial: { opacity: 0, y: 28 },
@@ -462,19 +511,24 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							{awards.map((award, index) => (
 								<motion.li
 									key={award.title.en}
-									className="wr-award"
-									initial={{ opacity: 0, y: 60, rotate: index % 2 ? 4 : -4, scale: 0.9 }}
-									whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+									className={`wr-award${index === 0 ? " wr-award--grand" : ""}`}
+									initial={{ opacity: 0, y: 50, scale: 0.94 }}
+									whileInView={{ opacity: 1, y: 0, scale: 1 }}
 									viewport={{ once: true, amount: 0.3 }}
-									transition={{ type: "spring", stiffness: 160, damping: 16, delay: (index % 3) * 0.12 }}
+									transition={{ type: "spring", stiffness: 150, damping: 18, delay: index === 0 ? 0 : ((index - 1) % 3) * 0.12 }}
 								>
 									<SpotlightTiltCard className="wr-award__inner">
-										<span className="wr-award__medal" aria-hidden="true">
-											<span className="wr-award__icon">{award.icon}</span>
-										</span>
-										<span className="wr-award__ribbon">2026</span>
-										<h3 className="wr-award__title">{award.title[locale]}</h3>
-										<p className="wr-award__text">{award.text[locale]}</p>
+										<Laurel stat={award.stat} grand={index === 0} />
+										<div className="wr-award__body">
+											<p className="wr-award__meta">
+												<span className="wr-award__winner">
+													<span aria-hidden="true">★</span> {w.awardsWinner} · 2026
+												</span>
+												<span className="wr-award__category">{award.category[locale]}</span>
+											</p>
+											<h3 className="wr-award__title">{award.title[locale]}</h3>
+											<p className="wr-award__text">{award.text[locale]}</p>
+										</div>
 									</SpotlightTiltCard>
 								</motion.li>
 							))}
