@@ -135,7 +135,7 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  * Our own end-of-year awards, Wrapped style. Each one rests on a confirmed fact
  * and names no client. External prizes go here too once Loic confirms them.
  */
-export const awards: { stat: string; category: L; title: L; text: L }[] = [
+export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	{
 		stat: "€100K",
 		category: { en: "Grand prize", fr: "Grand prix", it: "Gran premio" },
@@ -167,7 +167,7 @@ export const awards: { stat: string; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
-		stat: "Dozens",
+		stat: { en: "Dozens", fr: "Dizaines", it: "Decine" },
 		category: { en: "Hardware", fr: "Machines", it: "Macchine" },
 		title: { en: "Best Bartender Without Hands", fr: "Meilleur barman sans les mains", it: "Miglior barman senza mani" },
 		text: {
@@ -197,7 +197,7 @@ export const awards: { stat: string; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
-		stat: "Social",
+		stat: { en: "Social", fr: "Social", it: "Social" },
 		category: { en: "Social media", fr: "Réseaux sociaux", it: "Social media" },
 		title: { en: "Collaboration of the Year", fr: "Collaboration de l'année", it: "Collaborazione dell'anno" },
 		text: {
@@ -207,7 +207,7 @@ export const awards: { stat: string; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
-		stat: "Record",
+		stat: { en: "Record", fr: "Record", it: "Record" },
 		category: { en: "Web", fr: "Web", it: "Web" },
 		title: { en: "Listing Machine", fr: "Machine à annonces", it: "Macchina da annunci" },
 		text: {
@@ -224,6 +224,16 @@ export const awards: { stat: string; category: L; title: L; text: L }[] = [
 			en: "A photo agency that chose to modernise, putting AI to work for its photographers.",
 			fr: "Une agence photo qui a choisi de se moderniser, en mettant l'IA au service de ses photographes.",
 			it: "Un'agenzia fotografica che ha scelto di modernizzarsi, mettendo l'IA al servizio dei suoi fotografi.",
+		},
+	},
+	{
+		stat: { en: "Rising", fr: "Envol", it: "Ascesa" },
+		category: { en: "Real estate", fr: "Immobilier", it: "Immobiliare" },
+		title: { en: "Most Promising Agency", fr: "Agence la plus prometteuse", it: "Agenzia più promettente" },
+		text: {
+			en: "A real estate agency that set up everything this year for a breakout 2027.",
+			fr: "Une agence immobilière qui a tout mis en place cette année pour exploser en 2027.",
+			it: "Un'agenzia immobiliare che quest'anno ha preparato tutto per un 2027 da protagonista.",
 		},
 	},
 	{
@@ -290,6 +300,7 @@ export interface WrappedCopy {
 	awardsLead: string;
 	awardsTitle: string;
 	awardsWinner: string;
+	awardsHint: string;
 	thanksBody: string;
 	thanksWish: string;
 	numbersLead: string;
@@ -340,6 +351,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "To every team we built with in 2026.",
 		awardsLead: "The 2026 awards",
 		awardsWinner: "Winner",
+		awardsHint: "Keep scrolling: the trophies turn.",
 		awardsTitle: "And the trophy goes to…",
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
 		thanksWish: "Wishing you a wonderful 2027.",
@@ -389,6 +401,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "À toutes nos équipes de 2026.",
 		awardsLead: "Les trophées 2026",
 		awardsWinner: "Lauréat",
+		awardsHint: "Continuez à défiler : les trophées défilent.",
 		awardsTitle: "Et le trophée revient à…",
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
 		thanksWish: "Nous vous souhaitons une très belle année 2027.",
@@ -438,6 +451,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "A tutti i nostri team del 2026.",
 		awardsLead: "I premi 2026",
 		awardsWinner: "Vincitore",
+		awardsHint: "Continua a scorrere: i premi girano.",
 		awardsTitle: "E il premio va a…",
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
 		thanksWish: "Vi auguriamo uno splendido 2027.",
