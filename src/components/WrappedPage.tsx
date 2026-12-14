@@ -6,9 +6,9 @@ import Icon from "./Icon";
 import { PrimaryCta } from "./Sections";
 import { homepageCopy, siteLocales, type SiteLocale } from "../siteContent";
 import { routePath, workPath, wrappedPath } from "../routes";
-import { talks, topProjects, wrappedCopy, wrappedFigures } from "../wrappedContent";
+import { talks, thanked, wrappedCopy, wrappedFigures } from "../wrappedContent";
 
-const allChapters = ["wr-intro", "wr-commits", "wr-top", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
+const allChapters = ["wr-intro", "wr-commits", "wr-thanks", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
 type ChapterId = (typeof allChapters)[number];
 /** Only confirmed talks are shown; the "On stage" chapter is hidden until there is one. */
 const shownTalks = talks.filter((talk) => talk.confirmed);
@@ -123,9 +123,8 @@ function ScrollProgress() {
 
 export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
-	const max = topProjects[0].commits;
 	const fmt = (n: number) => new Intl.NumberFormat(intlLocale[locale]).format(n);
-	const marquee = topProjects.map((p) => p.name);
+	const marquee = thanked.map((p) => p.name);
 
 	return (
 		<MotionConfig reducedMotion="user">
@@ -192,38 +191,53 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 					<div className="wr-ring" aria-hidden="true" />
 				</section>
 
-				{/* 03 Top projects */}
-				<section id="wr-top" className="wr-chapter wr-top">
-					<div className="wr-shell">
-						<motion.p className="wr-kicker" {...rise()}>
-							{w.topLead}
-						</motion.p>
-						<h2 className="wr-title">
-							<BlurText text={w.topTitle} />
+				{/* 03 Thank you */}
+				<section id="wr-thanks" className="wr-chapter wr-thanks">
+					<div className="wr-aurora wr-aurora--soft" aria-hidden="true">
+						<span />
+						<span />
+						<span />
+					</div>
+					<div className="wr-shell wr-center">
+						<p className="wr-thanks__word" aria-hidden="true">
+							<ShinyText>{w.thanksLead}</ShinyText>
+						</p>
+						<h2 className="wr-title wr-title--center">
+							<span className="sr-only">{w.thanksLead}. </span>
+							<BlurText text={w.thanksTitle} />
 						</h2>
-						<ol className="wr-chart">
-							{topProjects.map((project, index) => (
-								<motion.li key={project.slug} {...rise(0.05 * index)}>
-									<span className="wr-chart__rank">{String(index + 1).padStart(2, "0")}</span>
-									<a className="wr-chart__name" href={workPath(locale, project.slug)}>
-										{project.name}
-									</a>
-									<span className="wr-chart__track" aria-hidden="true">
-										<motion.span
-											className="wr-chart__bar"
-											initial={{ scaleX: 0 }}
-											whileInView={{ scaleX: project.commits / max }}
-											viewport={{ once: true, amount: 0.6 }}
-											transition={{ duration: 1.1, delay: 0.15 + index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-										/>
-									</span>
-									<span className="wr-chart__value">
-										<CountUp value={project.commits} locale={locale} duration={1.2} /> <small>{w.topUnit}</small>
-									</span>
+						<ul className="wr-names">
+							{thanked.map((client, index) => (
+								<motion.li
+									key={client.name}
+									initial={{ opacity: 0, y: 30, scale: 0.85 }}
+									whileInView={{ opacity: 1, y: 0, scale: 1 }}
+									viewport={{ once: true, amount: 0.4 }}
+									transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.1 + index * 0.08 }}
+								>
+									{(() => {
+										const inner = (
+											<>
+												<span className="wr-names__heart" aria-hidden="true">
+													♥
+												</span>
+												{client.name}
+											</>
+										);
+										const style = { animationDelay: `${index * -0.7}s` };
+										if (client.slug) return <a href={workPath(locale, client.slug)} style={style}>{inner}</a>;
+										if (client.url) return <a href={client.url} target="_blank" rel="noreferrer" style={style}>{inner}</a>;
+										return <span style={style}>{inner}</span>;
+									})()}
 								</motion.li>
 							))}
-						</ol>
-						<p className="wr-note wr-note--left">{w.topNote}</p>
+						</ul>
+						<motion.p className="wr-lede" {...rise(0.2)}>
+							{w.thanksBody}
+						</motion.p>
+						<p className="wr-thanks__wish">
+							<BlurText text={w.thanksWish} delay={0.2} stagger={0.09} />
+						</p>
 					</div>
 				</section>
 
@@ -293,10 +307,19 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 										<span className="wr-talk__live" aria-hidden="true" />
 										{talk.format[locale]}
 									</span>
-									<h3>{talk.url ? <a href={talk.url}>{talk.title[locale]}</a> : talk.title[locale]}</h3>
-									<p>
+									<h3 lang={talk.titleLang}>
+										{talk.url ? (
+											<a href={talk.url} target="_blank" rel="noreferrer">
+												{talk.title[locale]}
+											</a>
+										) : (
+											talk.title[locale]
+										)}
+									</h3>
+									<p className="wr-talk__meta">
 										{talk.host} · {talk.date[locale]}
 									</p>
+									{talk.with ? <p>{talk.with[locale]}</p> : null}
 									<div className="wr-talk__wave" aria-hidden="true">
 										{Array.from({ length: 28 }, (_, i) => (
 											<span key={i} style={{ animationDelay: `${(i % 7) * -0.18}s`, height: `${30 + ((i * 37) % 70)}%` }} />

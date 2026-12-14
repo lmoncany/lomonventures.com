@@ -231,6 +231,9 @@
   background-clip: text;
   color: transparent;
   animation: wr-sheen 9s ease-in-out infinite alternate;
+  /* background-clip: text paints only inside the box: give the last glyph room. */
+  padding: 0.04em 0.1em 0.06em;
+  margin-inline: -0.1em;
 }
 
 .wr-intro__line {
@@ -349,103 +352,94 @@
   animation: wr-spin 16s linear infinite;
 }
 
-/* ── 03 Top projects ─────────────────────────────────────────────── */
-.wr-top {
+/* ── 03 Thank you ─────────────────────────────────────────────────── */
+.wr-thanks {
   background: var(--wr-bg-2);
 }
 
-.wr-chart {
-  list-style: none;
-  margin: 0;
+.wr-thanks__word {
+  margin: 0 0 6px;
+  font-size: clamp(72px, 15vw, 200px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.wr-thanks__word .fx-shiny {
+  padding: 0 0.1em 0.06em;
+}
+
+.wr-title--center {
+  margin-inline: auto;
+  max-width: 20ch;
+  text-align: center;
+}
+
+.wr-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto clamp(32px, 5vw, 48px);
   padding: 0;
-  display: grid;
-  gap: 10px;
+  list-style: none;
 }
 
-.wr-chart li {
-  display: grid;
-  grid-template-columns: 44px minmax(110px, 180px) 1fr minmax(120px, auto);
+.wr-names a,
+.wr-names li > span {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--wr-line);
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--wr-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--wr-ink);
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  animation: wr-bob 4.2s ease-in-out infinite;
+  transition: border-color 0.3s, background 0.3s;
 }
 
-.wr-chart__rank {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--wr-mute);
-  font-variant-numeric: tabular-nums;
+.wr-names a:hover {
+  border-color: var(--wr-accent);
+  background: rgba(240, 90, 0, 0.1);
 }
 
-.wr-chart li:first-child .wr-chart__rank {
+.wr-names__heart {
+  display: inline-block;
+  color: var(--wr-accent);
+  font-size: 0.8em;
+}
+
+.wr-names a:hover .wr-names__heart {
+  animation: wr-beat 0.8s ease-in-out infinite;
+}
+
+.wr-thanks__wish {
+  margin: 34px 0 0;
+  font-size: clamp(30px, 4.4vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: var(--wr-accent);
 }
 
-.wr-chart__name {
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--wr-ink);
-  text-decoration: none;
+.wr-thanks__wish .fx-blur__word {
+  padding-bottom: 0.08em;
+  background: linear-gradient(90deg, #ffb27d, #ff6b1a 60%, #ff3d6e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.wr-chart__name:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.wr-chart__track {
-  height: 14px;
-  border-radius: 999px;
-  background: #24212a;
-  overflow: hidden;
-}
-
-.wr-chart__bar {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, #f05a00, #ff8a3d);
-}
-
-.wr-chart li:first-child .wr-chart__bar {
-  background: linear-gradient(90deg, #f05a00, #ff3d6e);
-}
-
-.wr-chart li {
-  transition: background 0.3s;
-}
-
-.wr-chart li:hover {
-  background: linear-gradient(90deg, rgba(240, 90, 0, 0.08), transparent 70%);
-}
-
-.wr-chart__value {
-  text-align: right;
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.wr-chart__value small {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--wr-mute);
-  letter-spacing: 0;
-}
-
-@media (max-width: 640px) {
-  .wr-chart li {
-    grid-template-columns: 32px 1fr auto;
-    row-gap: 10px;
-  }
-
-  .wr-chart__track {
-    grid-column: 2 / -1;
-    grid-row: 2;
-  }
+.wr-talk__meta {
+  color: var(--wr-ink) !important;
+  font-weight: 600;
 }
 
 /* ── 04 Biggest import (orange chapter) ──────────────────────────── */
@@ -803,6 +797,7 @@
 }
 
 .wr-giant--flow {
+  padding-inline: 0.08em;
   background: linear-gradient(90deg, #ff6b1a, #ffb27d, #ff3d6e, #ff6b1a);
   background-size: 300% 100%;
   -webkit-background-clip: text;
@@ -817,6 +812,7 @@
 }
 
 .fx-shiny {
+  padding-right: 0.06em;
   background: linear-gradient(110deg, var(--wr-accent) 40%, #ffe2cf 50%, var(--wr-accent) 60%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -834,6 +830,7 @@
 }
 
 .fx-rotate__word {
+  padding-right: 0.08em;
   display: inline-block;
   white-space: nowrap;
   background: linear-gradient(90deg, #ff8a3d, #ff3d6e);
@@ -922,6 +919,16 @@
 }
 
 /* ── Keyframes ───────────────────────────────────────────────────── */
+@keyframes wr-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes wr-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
 @keyframes fx-shine {
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
@@ -970,6 +977,7 @@
   .fx-shiny,
   .fx-rotate__word,
   .wr-giant--flow {
+  padding-inline: 0.08em;
     background: none;
     color: var(--wr-accent);
   }
