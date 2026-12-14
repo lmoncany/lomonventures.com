@@ -9,7 +9,6 @@ export const marketingPageKeys: MarketingPageKey[] = [
   "offers",
   "about",
   "vibedoctor",
-  "roastmysaas",
 ];
 
 export interface SiteRoute {

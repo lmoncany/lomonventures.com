@@ -1,7 +1,7 @@
 {
   "generator": "scripts/prerender.mjs",
   "siteUrl": "https://lomonventures.com",
-  "routeCount": 21,
+  "routeCount": 18,
   "routes": [
     {
       "path": "/",
@@ -85,20 +85,6 @@
         "en": "https://lomonventures.com/vibedoctor",
         "fr": "https://lomonventures.com/fr/vibedoctor",
         "it": "https://lomonventures.com/it/vibedoctor"
-      }
-    },
-    {
-      "path": "/roastmysaas",
-      "url": "https://lomonventures.com/roastmysaas",
-      "locale": "en",
-      "page": "roastmysaas",
-      "file": "dist/roastmysaas/index.html",
-      "title": "RoastMySaas — blunt SaaS page audit | Lomon Ventures",
-      "description": "I review your positioning, landing page, offer, onboarding path, and trust signals so you know what is confusing buyers before spending more on traffic.",
-      "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
       }
     },
     {
@@ -186,20 +172,6 @@
       }
     },
     {
-      "path": "/fr/roastmysaas",
-      "url": "https://lomonventures.com/fr/roastmysaas",
-      "locale": "fr",
-      "page": "roastmysaas",
-      "file": "dist/fr/roastmysaas/index.html",
-      "title": "RoastMySaas — audit SaaS sans détour | Lomon Ventures",
-      "description": "Je passe en revue votre positionnement, landing page, offre, onboarding et signaux de confiance pour comprendre ce qui bloque les acheteurs avant de dépenser…",
-      "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
-      }
-    },
-    {
       "path": "/it",
       "url": "https://lomonventures.com/it",
       "locale": "it",
@@ -281,20 +253,6 @@
         "en": "https://lomonventures.com/vibedoctor",
         "fr": "https://lomonventures.com/fr/vibedoctor",
         "it": "https://lomonventures.com/it/vibedoctor"
-      }
-    },
-    {
-      "path": "/it/roastmysaas",
-      "url": "https://lomonventures.com/it/roastmysaas",
-      "locale": "it",
-      "page": "roastmysaas",
-      "file": "dist/it/roastmysaas/index.html",
-      "title": "RoastMySaas — audit SaaS diretto | Lomon Ventures",
-      "description": "Rivedo posizionamento, landing page, offerta, onboarding e segnali di fiducia per capire cosa confonde i buyer prima di spendere ancora in traffico.",
-      "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
       }
     }
   ]

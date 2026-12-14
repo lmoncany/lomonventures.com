@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/roastmysaas", "destination": "/offers", "permanent": true },
+    { "source": "/fr/roastmysaas", "destination": "/fr/offers", "permanent": true },
+    { "source": "/it/roastmysaas", "destination": "/it/offers", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/sitemap.xml",

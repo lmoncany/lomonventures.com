@@ -20,17 +20,14 @@ const offerNavItems: Record<SiteLocale, [string, string, string][]> = {
   en: [
     ["MVP in 30 days", "/offers#mvp-in-30-days", "Scope, build, handover"],
     ["Vibedoctor", "/vibedoctor", "We fix your AI website/app"],
-    ["RoastMySaas", "/roastmysaas", "Positioning and conversion audit"],
   ],
   fr: [
     ["MVP en 30 jours", "/fr/offers#mvp-en-30-jours", "Cadrage, build, transmission"],
     ["Vibedoctor", "/fr/vibedoctor", "Votre site/app IA corrigé"],
-    ["RoastMySaas", "/fr/roastmysaas", "Audit positionnement et conversion"],
   ],
   it: [
     ["MVP in 30 giorni", "/it/offers#mvp-in-30-giorni", "Scope, build, consegna"],
     ["Vibedoctor", "/it/vibedoctor", "Fix per siti/app AI"],
-    ["RoastMySaas", "/it/roastmysaas", "Audit posizionamento e conversione"],
   ],
 };
 const footerSocialLinks = [

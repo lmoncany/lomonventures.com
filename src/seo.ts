@@ -32,7 +32,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Ways to work together",
     about: "About Loïc Moncany, founder-developer",
     vibedoctor: "Vibedoctor — fix your AI-built app",
-    roastmysaas: "RoastMySaas — blunt SaaS page audit",
   },
   fr: {
     newsletter: "AI Caramba — la newsletter IA utile",
@@ -40,7 +39,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Travailler ensemble",
     about: "À propos de Loïc Moncany, fondateur-développeur",
     vibedoctor: "Vibedoctor — réparer votre app construite avec l'IA",
-    roastmysaas: "RoastMySaas — audit SaaS sans détour",
   },
   it: {
     newsletter: "AI Caramba — la newsletter AI utile",
@@ -48,7 +46,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Lavorare insieme",
     about: "Chi è Loïc Moncany, founder-developer",
     vibedoctor: "Vibedoctor — sistemiamo la tua app AI",
-    roastmysaas: "RoastMySaas — audit SaaS diretto",
   },
 };
 
