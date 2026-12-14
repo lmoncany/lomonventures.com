@@ -246,6 +246,65 @@ function BgShots({ images }: { images: string[] }) {
 /** One moment per team: a horizontal reel driven by vertical scroll on wide screens. */
 type Award = (typeof awards)[number];
 
+/** Hero figure decoration: bars that rise when the card comes into view. */
+function GrowthBars() {
+	const heights = [18, 26, 22, 38, 34, 52, 64, 100];
+	return (
+		<span className="wr-growth" aria-hidden="true">
+			{heights.map((h, i) => (
+				<motion.i
+					key={i}
+					style={{ height: `${h}%` }}
+					initial={{ scaleY: 0 }}
+					whileInView={{ scaleY: 1 }}
+					viewport={{ once: true, amount: 0.4 }}
+					transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.2 + i * 0.07 }}
+				/>
+			))}
+		</span>
+	);
+}
+
+/** "Machines around the world" decoration: a slowly turning wireframe globe. */
+function Globe() {
+	return (
+		<svg className="wr-globe" viewBox="0 0 200 200" aria-hidden="true">
+			<circle cx="100" cy="100" r="92" />
+			<ellipse cx="100" cy="100" rx="92" ry="34" />
+			<ellipse cx="100" cy="100" rx="92" ry="66" />
+			<g className="wr-globe__spin">
+				<ellipse cx="100" cy="100" rx="30" ry="92" />
+				<ellipse cx="100" cy="100" rx="62" ry="92" />
+				<line x1="100" y1="8" x2="100" y2="192" />
+			</g>
+			<circle className="wr-globe__dot" cx="58" cy="70" r="5" />
+			<circle className="wr-globe__dot" cx="136" cy="118" r="5" />
+			<circle className="wr-globe__dot" cx="112" cy="54" r="4" />
+		</svg>
+	);
+}
+
+/** A curved, glowing line that draws itself between two chapters. */
+function WaveDivider({ flip = false }: { flip?: boolean }) {
+	const d = "M0 60 C 240 10, 420 10, 720 52 S 1200 100, 1440 40";
+	return (
+		<div className={`wr-wave${flip ? " wr-wave--flip" : ""}`} aria-hidden="true">
+			<svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+				<defs>
+					<linearGradient id="wr-wave-grad" x1="0" x2="1" y1="0" y2="0">
+						<stop offset="0" stopColor="#f05a00" stopOpacity="0" />
+						<stop offset="0.25" stopColor="#ff6b1a" />
+						<stop offset="0.6" stopColor="#e0306a" />
+						<stop offset="1" stopColor="#7b2ff7" stopOpacity="0" />
+					</linearGradient>
+				</defs>
+				<motion.path className="wr-wave__glow" d={d} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
+				<motion.path className="wr-wave__line" d={d} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
+			</svg>
+		</div>
+	);
+}
+
 function AwardCard({ award, grand = false, locale }: { award: Award; grand?: boolean; locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
 	return (
@@ -533,13 +592,19 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							{shownFigures.map((figure, index) => (
 								<motion.div
 									key={figure.label.en}
-									className={`wr-figure${index === 0 ? " wr-figure--hero" : ""}${figure.confirmed ? "" : " wr-figure--placeholder"}`}
+									className={`wr-figure wr-figure--n${index}${index === 0 ? " wr-figure--hero" : ""}${index === 1 ? " wr-figure--accent" : ""}${figure.confirmed ? "" : " wr-figure--placeholder"}`}
 									initial={{ opacity: 0, y: 40, scale: 0.94 }}
 									whileInView={{ opacity: 1, y: 0, scale: 1 }}
 									viewport={{ once: true, amount: 0.35 }}
 									transition={{ type: "spring", stiffness: 180, damping: 20, delay: (index % 3) * 0.08 }}
 								>
 									<SpotlightTiltCard className="wr-figure__inner">
+										<span className="wr-figure__tag" aria-hidden="true">
+											{String(index + 1).padStart(2, "0")}
+											<i>/{String(shownFigures.length).padStart(2, "0")}</i>
+										</span>
+										{index === 0 ? <GrowthBars /> : null}
+										{index === 1 ? <Globe /> : null}
 										<p className={`wr-figure__value${index === 0 ? " wr-giant--flow" : ""}`}>
 											{figure.display?.[locale] ?? (
 												<>
@@ -556,6 +621,8 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						</div>
 					</div>
 				</section>
+
+				<WaveDivider />
 
 				{/* 03 Thank you */}
 				<section id="wr-thanks" className="wr-chapter wr-thanks">
@@ -618,8 +685,12 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 					</div>
 				</section>
 
+				<WaveDivider flip />
+
 				{/* 04 One moment per team */}
 				<Moments locale={locale} />
+
+				<WaveDivider />
 
 				{/* 05 Awards: our own, each from a confirmed fact */}
 				<section id="wr-awards" className="wr-chapter wr-awards">
@@ -641,6 +712,8 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 					</div>
 					<AwardsGallery locale={locale} />
 				</section>
+
+				<WaveDivider flip />
 
 				{/* 06 On stage */}
 				{shownTalks.length > 0 ? (
