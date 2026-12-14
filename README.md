@@ -85,7 +85,8 @@ a canonical that disagrees with the sitemap `<loc>`, a missing H1 or JSON-LD, a
 page under 5 kB (thin or unrendered), a surviving `<!--app-html-->` marker, an
 `html lang` that does not match the locale, a non-reciprocal hreflang cluster, a
 404 page that is indexable or carries a canonical, a `robots.txt` that omits the
-sitemap, or manifest/sitemap drift.
+sitemap, manifest/sitemap drift, or an internal link (or `#fragment`) that does
+not resolve to a built page and id.
 
 Verify the deployed site the same way a crawler does:
 

@@ -351,8 +351,12 @@ export default function PocHomepage({ locale }: Props) {
 						</div>
 						<figure className="poc-case-study__shot">
 							<img
-								src="/images/a-meego-screenshot.png"
+								src="/images/a-meego-screenshot.webp"
 								alt="A-Meego website screenshot"
+								width={1440}
+								height={1000}
+								loading="lazy"
+								decoding="async"
 							/>
 						</figure>
 					</motion.article>
@@ -373,8 +377,12 @@ export default function PocHomepage({ locale }: Props) {
 						</div>
 						<figure className="poc-case-study__shot">
 							<img
-								src="/images/mixologiq-screenshot.png"
+								src="/images/mixologiq-screenshot.webp"
 								alt="Mixologiq website screenshot"
+								width={1440}
+								height={1000}
+								loading="lazy"
+								decoding="async"
 							/>
 						</figure>
 					</motion.article>

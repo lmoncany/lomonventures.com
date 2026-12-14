@@ -124,6 +124,42 @@ try {
   problems.push(`routes.manifest.json could not be read: ${err.message}`);
 }
 
+// Every internal link must resolve to a built page or file, and every #fragment
+// to an id on the target page. A dead in-page anchor fails silently in a browser.
+const pageHtml = new Map();
+async function readTarget(pathname) {
+  const candidates =
+    pathname === "/"
+      ? ["index.html"]
+      : [pathname.slice(1), path.join(pathname.slice(1), "index.html"), `${pathname.slice(1)}.html`];
+  for (const rel of candidates) {
+    if (pageHtml.has(rel)) return pageHtml.get(rel);
+    try {
+      const body = await readFile(path.join(distDir, rel), "utf8");
+      pageHtml.set(rel, body);
+      return body;
+    } catch {
+      /* try the next candidate */
+    }
+  }
+  return null;
+}
+for (const loc of locs) {
+  const rel = loc.slice(SITE_URL.length) || "/";
+  const source = await readTarget(rel);
+  if (!source) continue;
+  const hrefs = new Set([...source.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]));
+  for (const href of hrefs) {
+    const [pathname, fragment] = href.split("#");
+    const target = await readTarget(pathname || rel);
+    if (target === null) {
+      problems.push(`${rel} links to ${href}, which is not in dist/`);
+    } else if (fragment && !target.includes(`id="${fragment}"`)) {
+      problems.push(`${rel} links to ${href}, but that page has no id="${fragment}"`);
+    }
+  }
+}
+
 const robotsTxt = await readFile(path.join(distDir, "robots.txt"), "utf8");
 if (!robotsTxt.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) problems.push("robots.txt does not declare the sitemap");
 if (/^\s*Disallow:\s*\/\s*$/m.test(robotsTxt)) problems.push("robots.txt blanket-disallows the whole site");
