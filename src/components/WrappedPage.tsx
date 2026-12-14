@@ -364,7 +364,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 								>
 									<SpotlightTiltCard className="wr-figure__inner">
 										<p className={`wr-figure__value${index === 0 ? " wr-giant--flow" : ""}`}>
-											{figure.display ?? (
+											{figure.display?.[locale] ?? (
 												<>
 													{figure.prefix}
 													<CountUp value={figure.value} locale={locale} duration={index === 0 ? 2 : 1.4} />

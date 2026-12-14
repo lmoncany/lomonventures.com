@@ -26,19 +26,19 @@ export const thanked: { name: string; logo?: string; width?: number; slug?: Case
 
 /**
  * Year-in-numbers tiles. No client is named here: figures speak for the work.
- * Unconfirmed entries stay hidden until Loïc gives the real number.
+ * Figures confirmed by Loïc on 2026-12-14. Unconfirmed entries (confirmed: false) stay hidden.
  */
-export const figures: { value: number; display?: string; suffix?: string; prefix?: string; label: L; confirmed: boolean }[] = [
-	{ value: 2793, label: { en: "code changes shipped", fr: "modifications de code livrées", it: "modifiche al codice consegnate" }, confirmed: true },
+export const figures: { value: number; display?: L; suffix?: string; prefix?: string; label: L; confirmed: boolean }[] = [
+	{ value: 100000, prefix: "€", label: { en: "generated in the first month after a launch", fr: "générés le premier mois après un lancement", it: "generati nel primo mese dopo un lancio" }, confirmed: true },
+	{ value: 0, display: { en: "Dozens", fr: "Des dizaines", it: "Decine" }, label: { en: "of machines running our software around the world, even on cruise ships", fr: "de machines équipées de notre logiciel dans le monde entier, jusque sur des bateaux de croisière", it: "di macchine con il nostro software in tutto il mondo, persino sulle navi da crociera" }, confirmed: true },
 	{ value: 112136, label: { en: "records moved to a new system for a national network, checked one by one", fr: "dossiers transférés vers un nouveau système pour un réseau national, vérifiés un par un", it: "pratiche trasferite in un nuovo sistema per una rete nazionale, controllate una per una" }, confirmed: true },
+	{ value: 519, label: { en: "real estate leads managed", fr: "contacts immobiliers suivis", it: "contatti immobiliari gestiti" }, confirmed: true },
+	{ value: 414, label: { en: "properties added to a portfolio", fr: "biens ajoutés au portefeuille", it: "immobili aggiunti al portafoglio" }, confirmed: true },
+	{ value: 130, label: { en: "updates delivered", fr: "mises à jour livrées", it: "aggiornamenti consegnati" }, confirmed: true },
+	{ value: 1, label: { en: "new app on the App Store and Google Play", fr: "nouvelle application sur l'App Store et Google Play", it: "nuova app sull'App Store e su Google Play" }, confirmed: true },
+	{ value: 0, display: { en: "C2PA", fr: "C2PA", it: "C2PA" }, label: { en: "certification for a photo platform", fr: "certification obtenue pour une plateforme photo", it: "certificazione ottenuta per una piattaforma foto" }, confirmed: true },
 	{ value: 32, label: { en: "products and tools we worked on", fr: "produits et outils sur lesquels nous avons travaillé", it: "prodotti e strumenti su cui abbiamo lavorato" }, confirmed: true },
 	{ value: 9, label: { en: "client teams", fr: "équipes clientes", it: "team clienti" }, confirmed: true },
-	{ value: 2, label: { en: "app stores: iOS and Android", fr: "stores : iOS et Android", it: "store: iOS e Android" }, confirmed: true },
-	{ value: 1, label: { en: "software product of our own, launched", fr: "logiciel maison lancé", it: "software nostro lanciato" }, confirmed: true },
-	// Placeholders: hidden until Loïc confirms the real figure (set confirmed: true).
-	{ value: 100000, prefix: "€", label: { en: "in revenue for a client in the first month after launch", fr: "de chiffre d'affaires pour un client le premier mois après le lancement", it: "di fatturato per un cliente nel primo mese dopo il lancio" }, confirmed: false },
-	{ value: 0, display: "#1", label: { en: "on Google for a client's main keyword", fr: "sur Google pour le mot-clé principal d'un client", it: "su Google per la parola chiave principale di un cliente" }, confirmed: false },
-	{ value: 400, label: { en: "deployments to production", fr: "mises en production", it: "rilasci in produzione" }, confirmed: false },
 ];
 
 /** One moment per team we worked with (est8 is our own). Background image from the case study. */
@@ -137,6 +137,15 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  */
 export const awards: { icon: string; title: L; text: L }[] = [
 	{
+		icon: "💶",
+		title: { en: "Launch of the Year", fr: "Lancement de l'année", it: "Lancio dell'anno" },
+		text: {
+			en: "€100,000 generated in the very first month after going live.",
+			fr: "100 000 € générés dès le premier mois après la mise en ligne.",
+			it: "100.000 € generati già nel primo mese dopo la messa online.",
+		},
+	},
+	{
 		icon: "📦",
 		title: { en: "The Big Move", fr: "Le Grand Déménagement", it: "Il Grande Trasloco" },
 		text: {
@@ -149,27 +158,27 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		icon: "📱",
 		title: { en: "Double Store", fr: "Doublé sur les stores", it: "Doppietta negli store" },
 		text: {
-			en: "Live on the App Store and on Google Play.",
-			fr: "En ligne sur l'App Store et sur Google Play.",
-			it: "Online sull'App Store e su Google Play.",
+			en: "A new app, live on the App Store and on Google Play.",
+			fr: "Une nouvelle application, en ligne sur l'App Store et Google Play.",
+			it: "Una nuova app, online sull'App Store e su Google Play.",
 		},
 	},
 	{
 		icon: "🍸",
 		title: { en: "Best Bartender Without Hands", fr: "Meilleur barman sans les mains", it: "Miglior barman senza mani" },
 		text: {
-			en: "Our software now pours the drinks on two families of cocktail machines.",
-			fr: "Notre logiciel sert désormais les cocktails sur deux gammes de machines.",
-			it: "Il nostro software ora serve i cocktail su due linee di macchine.",
+			en: "Dozens of cocktail machines run our software worldwide, even at sea on cruise ships.",
+			fr: "Des dizaines de machines à cocktails tournent avec notre logiciel, jusqu'en mer sur des bateaux de croisière.",
+			it: "Decine di macchine da cocktail usano il nostro software nel mondo, persino in mare sulle navi da crociera.",
 		},
 	},
 	{
 		icon: "🛡️",
 		title: { en: "Proof of Origin", fr: "Preuve d'origine", it: "Prova d'origine" },
 		text: {
-			en: "A photo platform approved for the C2PA standard of verified images.",
-			fr: "Une plateforme photo homologuée pour la norme C2PA des images vérifiées.",
-			it: "Una piattaforma foto approvata per lo standard C2PA delle immagini verificate.",
+			en: "C2PA certification for a photo platform: verified images, proven origin.",
+			fr: "Certification C2PA pour une plateforme photo : des images vérifiées, à l'origine prouvée.",
+			it: "Certificazione C2PA per una piattaforma foto: immagini verificate, origine provata.",
 		},
 	},
 	{
