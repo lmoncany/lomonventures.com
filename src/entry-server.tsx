@@ -47,8 +47,8 @@ function buildHead(route: SiteRoute, notFound: boolean) {
     `<meta property="twitter:title" content="${escapeAttr(title)}" />`,
     `<meta property="twitter:description" content="${escapeAttr(description)}" />`,
     `<meta property="twitter:image" content="${image}" />`,
-    `<meta name="theme-color" content="#f7f5f1" />`,
-    `<meta name="msapplication-TileColor" content="#f7f5f1" />`,
+    `<meta name="theme-color" content="#fcfbfd" />`,
+    `<meta name="msapplication-TileColor" content="#fcfbfd" />`,
   ];
 
   // Search Console HTML-tag verification. Set SITE_VERIFICATION_GOOGLE in the

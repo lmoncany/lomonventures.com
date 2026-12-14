@@ -57,8 +57,8 @@
     <meta property="twitter:image" content="https://lomonventures.com/og-validation.png" />
 
     <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" content="#f7f5f1" />
-    <meta name="msapplication-TileColor" content="#f7f5f1" />
+    <meta name="theme-color" content="#fcfbfd" />
+    <meta name="msapplication-TileColor" content="#fcfbfd" />
     <link rel="canonical" href="https://lomonventures.com/" />
     <link rel="alternate" hreflang="en" href="https://lomonventures.com/" />
     <link rel="alternate" hreflang="fr" href="https://lomonventures.com/fr" />
@@ -88,14 +88,6 @@
     <!--seo-head-end-->
   </head>
   <body>
-    <script>
-      // Set the theme before first paint so dark-mode visitors do not get a
-      // light flash on prerendered HTML. React reads the same key on mount.
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("lomon-theme") === "dark" ? "dark" : "light";
-      } catch (e) {}
-    </script>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
