@@ -35,3 +35,10 @@ dist-ssr
 .env.local
 .env.*.local
 .gstack/
+
+# Local agent runtime state (vector DBs, browser sessions)
+ruvector.db
+agentdb.rvf
+agentdb.rvf.lock
+.claude/memory.db
+.ruflo/
