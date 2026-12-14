@@ -1499,99 +1499,340 @@ a.wr-logos__tile:hover {
   }
 }
 
-/* 2026 awards */
+/* 2026 awards: a ceremony on the dark stage, light cards with gold foil */
+.wr-awards::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    conic-gradient(from 180deg at 50% -10%, transparent 160deg, rgba(246, 210, 122, 0.14) 175deg, rgba(255, 241, 201, 0.22) 180deg, rgba(246, 210, 122, 0.14) 185deg, transparent 200deg),
+    radial-gradient(50% 35% at 50% 0%, rgba(233, 178, 74, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.wr-awards .wr-kicker {
+  color: #f6d27a;
+}
+
 .wr-awards__grid {
   list-style: none;
   margin: 0;
   padding: 0;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  text-align: left;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.wr-award--grand {
+  grid-column: 1 / -1;
 }
 
 .wr-award__inner {
-  --wr-bg: #fbfafc;
-  --wr-line: #e2dee7;
   --wr-ink: #16151a;
   --wr-mute: #57535f;
-  --wr-accent: #b84400;
   position: relative;
   display: grid;
-  gap: 10px;
+  justify-items: center;
+  align-content: start;
+  gap: 18px;
   height: 100%;
-  padding: 30px 28px 28px;
+  padding: 32px 26px 30px;
+  border: 1.5px solid transparent;
   border-radius: var(--hp-radius);
-  background: linear-gradient(160deg, #ffffff, #f2f0f4);
-  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(246, 210, 122, 0.28), transparent 70%) padding-box,
+    linear-gradient(170deg, #ffffff, #f4f1ec) padding-box,
+    linear-gradient(135deg, #fff1c9, #d79a35 30%, #fff6dc 50%, #b9781c 72%, #f6d27a) border-box;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(246, 210, 122, 0.08);
   color: var(--wr-ink);
   overflow: hidden;
 }
 
-.wr-award__medal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 8px;
-  border-radius: 999px;
-  background: conic-gradient(from 210deg, #ffd9a8, #f05a00, #ffb27d, #c2410c, #ffd9a8);
-  box-shadow: 0 12px 28px -12px rgba(240, 90, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.6);
-  animation: wr-medal 6s ease-in-out infinite;
-}
-
-.wr-award__medal::after {
+/* a slow foil sheen across each card */
+.wr-award__inner::after {
   content: "";
   position: absolute;
-  inset: 6px;
-  border-radius: inherit;
-  background: radial-gradient(circle at 35% 30%, #fff7ef, #ffe3c7 70%);
+  inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 246, 220, 0.75) 50%, transparent 58%);
+  transform: translateX(-60%);
+  animation: wr-foil 7s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
 }
 
-.wr-award__icon {
-  position: relative;
-  z-index: 1;
-  font-size: 32px;
-  line-height: 1;
+.wr-award:nth-child(3n + 2) .wr-award__inner::after { animation-delay: 1.4s; }
+.wr-award:nth-child(3n) .wr-award__inner::after { animation-delay: 2.8s; }
+
+.wr-award__body {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
 }
 
-.wr-award__ribbon {
-  position: absolute;
-  top: 18px;
-  right: -34px;
-  rotate: 35deg;
-  padding: 4px 40px;
-  background: var(--hp-ink);
-  color: #fff;
-  font-size: 11px;
+.wr-award__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wr-award__winner,
+.wr-award__category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wr-award__winner {
+  background: #16151a;
+  color: #f6d27a;
+}
+
+.wr-award__category {
+  border: 1px solid #e4dccb;
+  color: #7a5212;
 }
 
 .wr-award__title {
   margin: 0;
-  font-size: 24px;
-  line-height: 1.1;
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.08;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .wr-award__text {
   margin: 0;
+  max-width: 34ch;
   color: var(--wr-mute);
   font-size: 15.5px;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
-@keyframes wr-medal {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  50% { transform: rotate(6deg) translateY(-4px); }
+/* Laurel */
+.wr-laurel {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 18px rgba(185, 120, 28, 0.35));
+}
+
+.wr-laurel__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wr-laurel__disc {
+  fill: #16151a;
+}
+
+.wr-laurel__stat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 3%;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(160deg, #fff6dc 10%, #f6d27a 45%, #d79a35 70%, #fff1c9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-laurel__stat--long {
+  font-size: 18px;
+}
+
+/* Grand prize: wide card, big wreath on the left */
+.wr-award--grand .wr-award__inner {
+  grid-template-columns: auto 1fr;
+  justify-items: start;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(32px, 5vw, 56px) clamp(28px, 6vw, 72px);
+  text-align: left;
+  background:
+    radial-gradient(60% 90% at 15% 50%, rgba(246, 210, 122, 0.35), transparent 70%) padding-box,
+    linear-gradient(170deg, #ffffff, #f4f1ec) padding-box,
+    linear-gradient(135deg, #fff1c9, #d79a35 30%, #fff6dc 50%, #b9781c 72%, #f6d27a) border-box;
+}
+
+.wr-award--grand .wr-laurel {
+  width: clamp(190px, 22vw, 270px);
+}
+
+.wr-award--grand .wr-laurel__stat {
+  font-size: clamp(30px, 3.3vw, 44px);
+}
+
+.wr-award--grand .wr-award__body {
+  justify-items: start;
+}
+
+.wr-award--grand .wr-award__meta {
+  justify-content: flex-start;
+}
+
+.wr-award--grand .wr-award__title {
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.wr-award--grand .wr-award__text {
+  max-width: 40ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+@media (max-width: 640px) {
+  .wr-awards__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wr-award--grand .wr-award__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .wr-award--grand .wr-award__body,
+  .wr-award--grand .wr-award__meta {
+    justify-items: center;
+    justify-content: center;
+  }
+}
+
+@keyframes wr-foil {
+  0%, 55% { transform: translateX(-60%); }
+  100% { transform: translateX(60%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wr-award__medal {
+  .wr-award__inner::after {
     animation: none;
+    opacity: 0;
   }
+}
+
+/* Closing title: exactly two lines where there is room */
+.wr-outro__title {
+  max-width: none;
+  font-size: clamp(36px, 6.2vw, 92px);
+}
+
+.wr-outro__line {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .wr-outro__line,
+  .wr-outro__title em {
+    white-space: nowrap;
+  }
+}
+
+/* Awards: curved gallery turned by the scroll (wide screens, motion allowed) */
+.wr-awards {
+  overflow: clip;
+}
+
+.wr-award--grand {
+  width: 100%;
+}
+
+.wr-gallery {
+  position: relative;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.wr-gallery__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  overflow: hidden;
+}
+
+.wr-gallery__ring {
+  position: relative;
+  width: 330px;
+  height: 470px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.wr-gallery__card {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.wr-gallery__card .wr-award__inner {
+  height: 100%;
+  align-content: center;
+}
+
+.wr-gallery__foot {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 5vh, 48px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.wr-gallery__bar {
+  display: block;
+  width: 180px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.wr-gallery__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f6d27a, #ff6b1a);
+  transform-origin: 0 50%;
+}
+
+.wr-gallery__hint {
+  color: var(--wr-mute);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* Neon glyphs background */
+.fx-glyphs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 85%);
 }

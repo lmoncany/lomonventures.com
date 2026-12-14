@@ -135,9 +135,10 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  * Our own end-of-year awards, Wrapped style. Each one rests on a confirmed fact
  * and names no client. External prizes go here too once Loic confirms them.
  */
-export const awards: { icon: string; title: L; text: L }[] = [
+export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	{
-		icon: "💶",
+		stat: "€100K",
+		category: { en: "Grand prize", fr: "Grand prix", it: "Gran premio" },
 		title: { en: "Launch of the Year", fr: "Lancement de l'année", it: "Lancio dell'anno" },
 		text: {
 			en: "€100,000 generated in the very first month after going live.",
@@ -146,7 +147,8 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 	{
-		icon: "📦",
+		stat: "112K",
+		category: { en: "Data", fr: "Données", it: "Dati" },
 		title: { en: "The Big Move", fr: "Le Grand Déménagement", it: "Il Grande Trasloco" },
 		text: {
 			en: "112,136 records carried to a new system, and not one lost.",
@@ -155,7 +157,8 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 	{
-		icon: "📱",
+		stat: "×2",
+		category: { en: "Mobile", fr: "Mobile", it: "Mobile" },
 		title: { en: "Double Store", fr: "Doublé sur les stores", it: "Doppietta negli store" },
 		text: {
 			en: "A new app, live on the App Store and on Google Play.",
@@ -164,7 +167,8 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 	{
-		icon: "🍸",
+		stat: { en: "Dozens", fr: "Dizaines", it: "Decine" },
+		category: { en: "Hardware", fr: "Machines", it: "Macchine" },
 		title: { en: "Best Bartender Without Hands", fr: "Meilleur barman sans les mains", it: "Miglior barman senza mani" },
 		text: {
 			en: "Dozens of cocktail machines run our software worldwide, even at sea on cruise ships.",
@@ -173,7 +177,8 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 	{
-		icon: "🛡️",
+		stat: "C2PA",
+		category: { en: "Trust", fr: "Confiance", it: "Fiducia" },
 		title: { en: "Proof of Origin", fr: "Preuve d'origine", it: "Prova d'origine" },
 		text: {
 			en: "C2PA certification for a photo platform: verified images, proven origin.",
@@ -182,16 +187,58 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 	{
-		icon: "🚀",
+		stat: "est8",
+		category: { en: "Our own", fr: "Fait maison", it: "Fatto in casa" },
 		title: { en: "Home-Grown Launch", fr: "Lancement maison", it: "Lancio fatto in casa" },
 		text: {
-			en: "We launched a product of our own: est8, for real estate agents.",
-			fr: "Nous avons lancé notre propre produit : est8, pour les agents immobiliers.",
-			it: "Abbiamo lanciato un prodotto tutto nostro: est8, per gli agenti immobiliari.",
+			en: "We launched a product of our own for real estate agents: 519 leads and 414 properties already in.",
+			fr: "Nous avons lancé notre propre produit pour les agents immobiliers : déjà 519 contacts et 414 biens.",
+			it: "Abbiamo lanciato un prodotto nostro per gli agenti immobiliari: già 519 contatti e 414 immobili.",
 		},
 	},
 	{
-		icon: "🎙️",
+		stat: { en: "Social", fr: "Social", it: "Social" },
+		category: { en: "Social media", fr: "Réseaux sociaux", it: "Social media" },
+		title: { en: "Collaboration of the Year", fr: "Collaboration de l'année", it: "Collaborazione dell'anno" },
+		text: {
+			en: "Our most successful social media collaboration, with a security and alarm company in Bordeaux.",
+			fr: "Notre collaboration réseaux sociaux la plus réussie, avec une entreprise de sécurité et d'alarme bordelaise.",
+			it: "La nostra collaborazione social più riuscita, con un'azienda di sicurezza e allarmi di Bordeaux.",
+		},
+	},
+	{
+		stat: { en: "Record", fr: "Record", it: "Record" },
+		category: { en: "Web", fr: "Web", it: "Web" },
+		title: { en: "Listing Machine", fr: "Machine à annonces", it: "Macchina da annunci" },
+		text: {
+			en: "A brand-new website, and a record number of listings created on it this year.",
+			fr: "Un tout nouveau site, et un nombre record d'annonces créées dessus cette année.",
+			it: "Un sito tutto nuovo, e un numero record di annunci creati quest'anno.",
+		},
+	},
+	{
+		stat: "AI",
+		category: { en: "AI", fr: "IA", it: "IA" },
+		title: { en: "AI Move of the Year", fr: "Virage IA de l'année", it: "Svolta IA dell'anno" },
+		text: {
+			en: "A photo agency that chose to modernise, putting AI to work for its photographers.",
+			fr: "Une agence photo qui a choisi de se moderniser, en mettant l'IA au service de ses photographes.",
+			it: "Un'agenzia fotografica che ha scelto di modernizzarsi, mettendo l'IA al servizio dei suoi fotografi.",
+		},
+	},
+	{
+		stat: { en: "Rising", fr: "Envol", it: "Ascesa" },
+		category: { en: "Real estate", fr: "Immobilier", it: "Immobiliare" },
+		title: { en: "Most Promising Agency", fr: "Agence la plus prometteuse", it: "Agenzia più promettente" },
+		text: {
+			en: "A real estate agency that set up everything this year for a breakout 2027.",
+			fr: "Une agence immobilière qui a tout mis en place cette année pour exploser en 2027.",
+			it: "Un'agenzia immobiliare che quest'anno ha preparato tutto per un 2027 da protagonista.",
+		},
+	},
+	{
+		stat: "LIVE",
+		category: { en: "Stage", fr: "Scène", it: "Palco" },
 		title: { en: "On Air", fr: "À l'antenne", it: "In onda" },
 		text: {
 			en: "Two hours live on managing with AI, alongside three other speakers.",
@@ -200,6 +247,7 @@ export const awards: { icon: string; title: L; text: L }[] = [
 		},
 	},
 ];
+
 
 export const wrappedCheckoutUrl = "https://buy.stripe.com/eVqfZig0575lc2e2P22sM00";
 
@@ -251,6 +299,8 @@ export interface WrappedCopy {
 	thanksTitle: string;
 	awardsLead: string;
 	awardsTitle: string;
+	awardsWinner: string;
+	awardsHint: string;
 	thanksBody: string;
 	thanksWish: string;
 	numbersLead: string;
@@ -300,6 +350,8 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksLead: "Thank you",
 		thanksTitle: "To every team we built with in 2026.",
 		awardsLead: "The 2026 awards",
+		awardsWinner: "Winner",
+		awardsHint: "Keep scrolling: the trophies turn.",
 		awardsTitle: "And the trophy goes to…",
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
 		thanksWish: "Wishing you a wonderful 2027.",
@@ -348,6 +400,8 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksLead: "Merci",
 		thanksTitle: "À toutes nos équipes de 2026.",
 		awardsLead: "Les trophées 2026",
+		awardsWinner: "Lauréat",
+		awardsHint: "Continuez à défiler : les trophées défilent.",
 		awardsTitle: "Et le trophée revient à…",
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
 		thanksWish: "Nous vous souhaitons une très belle année 2027.",
@@ -396,6 +450,8 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksLead: "Grazie",
 		thanksTitle: "A tutti i nostri team del 2026.",
 		awardsLead: "I premi 2026",
+		awardsWinner: "Vincitore",
+		awardsHint: "Continua a scorrere: i premi girano.",
 		awardsTitle: "E il premio va a…",
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
 		thanksWish: "Vi auguriamo uno splendido 2027.",

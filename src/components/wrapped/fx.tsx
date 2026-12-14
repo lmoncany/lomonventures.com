@@ -333,3 +333,96 @@ export function ScrollScene({ children, className = "", style }: { children: Rea
 		</motion.div>
 	);
 }
+
+/* ── NeonGlyphs: a dim grid of glyphs where random cells flare up in neon ── */
+const glyphSet = "LOMON2026<>/{}[]*+=#01ABCDEFXYZ$%&?";
+export function NeonGlyphs({ className = "", colors = ["#ff6b1a", "#ff3d6e", "#ffb27d", "#7b5cff"], cell = 22 }: { className?: string; colors?: string[]; cell?: number }) {
+	const reduce = useReducedMotion();
+	const ref = useRef<HTMLCanvasElement>(null);
+	useEffect(() => {
+		const canvas = ref.current;
+		const ctx = canvas?.getContext("2d");
+		if (!canvas || !ctx) return;
+		let w = 0;
+		let h = 0;
+		let cols = 0;
+		let rows = 0;
+		let raf = 0;
+		let last = 0;
+		let visible = true;
+		let grid: { ch: string; heat: number; color: string }[] = [];
+		const pick = () => glyphSet[Math.floor(Math.random() * glyphSet.length)];
+		const resize = () => {
+			const rect = canvas.getBoundingClientRect();
+			w = rect.width;
+			h = rect.height;
+			canvas.width = w * devicePixelRatio;
+			canvas.height = h * devicePixelRatio;
+			cols = Math.ceil(w / cell);
+			rows = Math.ceil(h / cell);
+			grid = Array.from({ length: cols * rows }, () => ({ ch: pick(), heat: 0, color: colors[0] }));
+		};
+		const draw = (now: number) => {
+			if (now - last > 50 || reduce) {
+				last = now;
+				ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+				ctx.clearRect(0, 0, w, h);
+				ctx.font = `600 ${Math.round(cell * 0.62)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+				ctx.textAlign = "center";
+				ctx.textBaseline = "middle";
+				if (!reduce) {
+					for (let k = 0; k < Math.max(2, grid.length / 260); k++) {
+						const cellRef = grid[Math.floor(Math.random() * grid.length)];
+						if (cellRef) {
+							cellRef.heat = 1;
+							cellRef.ch = pick();
+							cellRef.color = colors[Math.floor(Math.random() * colors.length)];
+						}
+					}
+				}
+				for (let i = 0; i < grid.length; i++) {
+					const g = grid[i];
+					const x = (i % cols) * cell + cell / 2;
+					const y = Math.floor(i / cols) * cell + cell / 2;
+					if (g.heat > 0.02) {
+						ctx.shadowBlur = 14 * g.heat;
+						ctx.shadowColor = g.color;
+						ctx.fillStyle = g.color;
+						ctx.globalAlpha = 0.15 + 0.85 * g.heat;
+						ctx.fillText(g.ch, x, y);
+						g.heat *= 0.93;
+					} else {
+						ctx.shadowBlur = 0;
+						ctx.fillStyle = "#ffffff";
+						ctx.globalAlpha = 0.045;
+						ctx.fillText(g.ch, x, y);
+					}
+				}
+				ctx.shadowBlur = 0;
+				ctx.globalAlpha = 1;
+			}
+			if (!reduce && visible) raf = requestAnimationFrame(draw);
+		};
+		const io = new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			if (visible && !reduce) {
+				cancelAnimationFrame(raf);
+				raf = requestAnimationFrame(draw);
+			}
+		});
+		resize();
+		draw(0);
+		io.observe(canvas);
+		const onResize = () => {
+			resize();
+			draw(performance.now());
+		};
+		window.addEventListener("resize", onResize);
+		return () => {
+			cancelAnimationFrame(raf);
+			io.disconnect();
+			window.removeEventListener("resize", onResize);
+		};
+	}, [reduce, colors, cell]);
+	return <canvas ref={ref} className={`fx-glyphs ${className}`} aria-hidden="true" />;
+}

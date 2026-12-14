@@ -1,6 +1,6 @@
-import { MotionConfig, animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { MotionConfig, animate, motion, type MotionValue, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import BrandMark from "./BrandMark";
-import { BlurText, ClickSpark, Particles, RotatingText, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
+import { BlurText, ClickSpark, NeonGlyphs, Particles, RotatingText, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { siteLocales, type SiteLocale } from "../siteContent";
@@ -13,6 +13,55 @@ type ChapterId = (typeof allChapters)[number];
 const shownTalks = talks.filter((talk) => talk.confirmed);
 const chapterIds: ChapterId[] = allChapters.filter((id) => id !== "wr-stage" || shownTalks.length > 0);
 const intlLocale: Record<SiteLocale, string> = { en: "en-US", fr: "fr-FR", it: "it-IT" };
+
+/** A gold laurel wreath drawn in SVG, leaves growing in when it scrolls into view. */
+const laurelLeaves = Array.from({ length: 9 }, (_, i) => {
+	const angle = ((118 + i * 16.5) * Math.PI) / 180;
+	const r = 74;
+	return { x: 100 + r * Math.cos(angle), y: 100 + r * Math.sin(angle), rot: (angle * 180) / Math.PI + 90 + 28, size: 1 - i * 0.035 };
+});
+
+function Laurel({ stat, grand = false }: { stat: string; grand?: boolean }) {
+	const id = grand ? "wr-gold-grand" : "wr-gold";
+	return (
+		<div className={`wr-laurel${grand ? " wr-laurel--grand" : ""}`} aria-hidden="true">
+			<svg viewBox="0 0 200 200" className="wr-laurel__svg">
+				<defs>
+					<linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stopColor="#fff1c9" />
+						<stop offset="35%" stopColor="#e9b24a" />
+						<stop offset="60%" stopColor="#b9781c" />
+						<stop offset="100%" stopColor="#f6d27a" />
+					</linearGradient>
+				</defs>
+				<circle cx="100" cy="100" r="56" className="wr-laurel__disc" />
+				<circle cx="100" cy="100" r="56" fill="none" stroke={`url(#${id})`} strokeWidth="2" />
+				{[1, -1].map((side) => (
+					<g key={side} transform={side === -1 ? "translate(200 0) scale(-1 1)" : undefined}>
+						<path d="M 100 182 Q 40 170 30 100" fill="none" stroke={`url(#${id})`} strokeWidth="2.4" strokeLinecap="round" />
+						{laurelLeaves.map((leaf, i) => (
+							<motion.ellipse
+								key={i}
+								cx={leaf.x}
+								cy={leaf.y}
+								rx={13 * leaf.size}
+								ry={5.6 * leaf.size}
+								fill={`url(#${id})`}
+								transform={`rotate(${leaf.rot} ${leaf.x} ${leaf.y})`}
+								initial={{ opacity: 0 }}
+								whileInView={{ opacity: 1 }}
+								viewport={{ once: true }}
+								transition={{ duration: 0.35, delay: 0.25 + (8 - i) * 0.07 }}
+							/>
+						))}
+					</g>
+				))}
+				<path d="M100 14 l4.2 8.6 9.5 1.4 -6.9 6.7 1.6 9.4 -8.4 -4.4 -8.4 4.4 1.6 -9.4 -6.9 -6.7 9.5 -1.4z" fill={`url(#${id})`} />
+			</svg>
+			<span className={`wr-laurel__stat${stat.length > 4 ? " wr-laurel__stat--long" : ""}`}>{stat}</span>
+		</div>
+	);
+}
 
 const rise = (delay = 0) =>
 	({
@@ -195,6 +244,123 @@ function BgShots({ images }: { images: string[] }) {
 }
 
 /** One moment per team: a horizontal reel driven by vertical scroll on wide screens. */
+type Award = (typeof awards)[number];
+
+function AwardCard({ award, grand = false, locale }: { award: Award; grand?: boolean; locale: SiteLocale }) {
+	const w = wrappedCopy[locale];
+	return (
+		<SpotlightTiltCard className="wr-award__inner">
+			<Laurel stat={typeof award.stat === "string" ? award.stat : award.stat[locale]} grand={grand} />
+			<div className="wr-award__body">
+				<p className="wr-award__meta">
+					<span className="wr-award__winner">
+						<span aria-hidden="true">★</span> {w.awardsWinner} · 2026
+					</span>
+					<span className="wr-award__category">{award.category[locale]}</span>
+				</p>
+				<h3 className="wr-award__title">{award.title[locale]}</h3>
+				<p className="wr-award__text">{award.text[locale]}</p>
+			</div>
+		</SpotlightTiltCard>
+	);
+}
+
+const GALLERY_CARD = 330;
+const GALLERY_GAP = 34;
+
+/** One card on the curved gallery: its place on the arc follows the scroll position. */
+function GalleryCard({ award, index, offset, locale }: { award: Award; index: number; offset: MotionValue<number>; locale: SiteLocale }) {
+	const x = useTransform(offset, (o) => (index - o) * (GALLERY_CARD + GALLERY_GAP));
+	const y = useTransform(offset, (o) => (index - o) ** 2 * 16);
+	const z = useTransform(offset, (o) => -(Math.abs(index - o) ** 1.5) * 90);
+	const rotateY = useTransform(offset, (o) => (o - index) * 16);
+	const rotateZ = useTransform(offset, (o) => (index - o) * 2.4);
+	const opacity = useTransform(offset, (o) => Math.max(0, Math.min(1, 1.25 - (Math.abs(index - o) - 1.6) * 0.5)));
+	return (
+		<motion.li className="wr-award wr-gallery__card" style={{ x, y, z, rotateY, rotateZ, opacity }}>
+			<AwardCard award={award} locale={locale} />
+		</motion.li>
+	);
+}
+
+/**
+ * Awards 2..n. On wide screens with motion allowed, a curved gallery that turns as the page
+ * scrolls (sticky stage); otherwise, after mount or on the server, a plain grid.
+ */
+function AwardsGallery({ locale }: { locale: SiteLocale }) {
+	const w = wrappedCopy[locale];
+	const rest = awards.slice(1);
+	const outer = useRef<HTMLDivElement>(null);
+	const reduce = useReducedMotion();
+	const [curved, setCurved] = useState(false);
+	useEffect(() => {
+		const query = window.matchMedia("(min-width: 900px)");
+		const update = () => setCurved(query.matches && !reduce);
+		update();
+		query.addEventListener("change", update);
+		return () => query.removeEventListener("change", update);
+	}, [reduce]);
+	// Measured by hand: the stage only gets its height after mount, which useScroll's target misses.
+	const { scrollY } = useScroll();
+	const span = useRef({ top: 0, length: 1 });
+	useEffect(() => {
+		if (!curved) return;
+		const measure = () => {
+			const node = outer.current;
+			if (!node) return;
+			span.current = { top: node.getBoundingClientRect().top + window.scrollY, length: Math.max(1, node.offsetHeight - window.innerHeight) };
+		};
+		measure();
+		const ro = new ResizeObserver(measure);
+		ro.observe(document.body);
+		window.addEventListener("resize", measure);
+		return () => {
+			ro.disconnect();
+			window.removeEventListener("resize", measure);
+		};
+	}, [curved]);
+	const progress = useTransform(scrollY, (y) => Math.max(0, Math.min(1, (y - span.current.top) / span.current.length)));
+	const offset = useTransform(progress, [0.04, 0.94], [0, rest.length - 1], { clamp: true });
+	const smooth = useSpring(offset, { stiffness: 120, damping: 24, mass: 0.4 });
+	const bar = useTransform(progress, [0.04, 0.94], [0, 1], { clamp: true });
+	if (!curved)
+		return (
+			<div className="wr-shell">
+				<ul className="wr-awards__grid">
+					{rest.map((award, index) => (
+						<motion.li
+							key={award.title.en}
+							className="wr-award"
+							initial={{ opacity: 0, y: 50, scale: 0.94 }}
+							whileInView={{ opacity: 1, y: 0, scale: 1 }}
+							viewport={{ once: true, amount: 0.3 }}
+							transition={{ type: "spring", stiffness: 150, damping: 18, delay: (index % 3) * 0.12 }}
+						>
+							<AwardCard award={award} locale={locale} />
+						</motion.li>
+					))}
+				</ul>
+			</div>
+		);
+	return (
+		<div ref={outer} className="wr-gallery" style={{ height: `${100 + rest.length * 42}svh` }}>
+			<div className="wr-gallery__stage">
+				<ul className="wr-gallery__ring">
+					{rest.map((award, index) => (
+						<GalleryCard key={award.title.en} award={award} index={index} offset={smooth} locale={locale} />
+					))}
+				</ul>
+				<div className="wr-gallery__foot">
+					<span className="wr-gallery__bar">
+						<motion.span style={{ scaleX: bar }} />
+					</span>
+					<span className="wr-gallery__hint">{w.awardsHint}</span>
+				</div>
+			</div>
+		</div>
+	);
+}
+
 function Moments({ locale }: { locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
 	const outer = useRef<HTMLElement>(null);
@@ -311,7 +477,8 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<span />
 						<span />
 					</div>
-					<Particles />
+					<NeonGlyphs />
+					<Particles count={50} />
 					<BgShots images={["/images/afocal-home.webp", "/images/hans-lucas-app.webp", "/images/odyssey-home.webp", "/images/a-meego-screenshot.webp"]} />
 					<div className="wr-shell">
 						<motion.p className="wr-kicker" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -458,28 +625,11 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<h2 className="wr-title wr-title--center">
 							<BlurText text={w.awardsTitle} />
 						</h2>
-						<ul className="wr-awards__grid">
-							{awards.map((award, index) => (
-								<motion.li
-									key={award.title.en}
-									className="wr-award"
-									initial={{ opacity: 0, y: 60, rotate: index % 2 ? 4 : -4, scale: 0.9 }}
-									whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-									viewport={{ once: true, amount: 0.3 }}
-									transition={{ type: "spring", stiffness: 160, damping: 16, delay: (index % 3) * 0.12 }}
-								>
-									<SpotlightTiltCard className="wr-award__inner">
-										<span className="wr-award__medal" aria-hidden="true">
-											<span className="wr-award__icon">{award.icon}</span>
-										</span>
-										<span className="wr-award__ribbon">2026</span>
-										<h3 className="wr-award__title">{award.title[locale]}</h3>
-										<p className="wr-award__text">{award.text[locale]}</p>
-									</SpotlightTiltCard>
-								</motion.li>
-							))}
-						</ul>
+						<motion.div className="wr-award wr-award--grand" initial={{ opacity: 0, y: 50, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: "spring", stiffness: 150, damping: 18 }}>
+							<AwardCard award={awards[0]} grand locale={locale} />
+						</motion.div>
 					</div>
+					<AwardsGallery locale={locale} />
 				</section>
 
 				{/* 06 On stage */}
@@ -540,7 +690,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							{w.outroKicker}
 						</motion.p>
 						<h2 className="wr-outro__title">
-							<BlurText text={w.outroTitle} stagger={0.1} /> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
+							<span className="wr-outro__line"><BlurText text={w.outroTitle} stagger={0.1} /></span> <em><BlurText text={w.outroAccent} delay={0.35} stagger={0.1} /></em>
 						</h2>
 						<motion.figure className="wr-founder" {...rise(0.16)}>
 							<span className="wr-founder__ring" aria-hidden="true" />
