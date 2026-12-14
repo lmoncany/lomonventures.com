@@ -23,6 +23,10 @@ pnpm build
 Other scripts: `pnpm dev` (dev server), `pnpm lint`, `pnpm verify:dist`
 (re-run the gate against an existing `dist/`).
 
+CI (`.github/workflows/ci.yml`) runs `pnpm lint` and `pnpm build` on every pull
+request and on pushes to `main`. pnpm is the only package manager; there is no
+`package-lock.json`.
+
 ### Environment
 
 | Variable | Effect |
