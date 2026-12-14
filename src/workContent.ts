@@ -7,7 +7,7 @@ import type { SiteLocale } from "./siteContent";
  * client confirms them. Commit counts are Loïc's own commits in 2026.
  */
 
-export const caseSlugs = ["afocal", "mixologiq", "a-meego", "est8", "dataflow", "listingvid", "hans-lucas"] as const;
+export const caseSlugs = ["afocal", "mixologiq", "a-meego", "est8", "dataflow", "listingvid", "hans-lucas", "odyssey"] as const;
 export type CaseSlug = (typeof caseSlugs)[number];
 
 type L = Record<SiteLocale, string>;
@@ -134,8 +134,8 @@ export const caseStudies: CaseStudy[] = [
 		slug: "mixologiq",
 		name: "Mixologiq",
 		url: "https://mixologiq.com",
-		period: "Jan – Dec 2026",
-		stack: ["Astro", "React", "WebSockets", "Next.js", "Playwright"],
+		period: "Since Sep 2024",
+		stack: ["Raspberry Pi", "Astro", "React", "WebSockets", "Next.js", "Tailwind CSS", "i18next", "Playwright"],
 		cover: {
 			src: "/images/mixologiq-screenshot.webp",
 			width: 1440,
@@ -145,59 +145,65 @@ export const caseStudies: CaseStudy[] = [
 		copy: {
 			en: {
 				sector: "Connected hardware · Hospitality",
-				title: "Touchscreen controls and fleet reporting for connected cocktail machines.",
-				summary: "Two interfaces for one fleet: the screen on the machine, and the back office operators use to run many of them.",
+				title: "Front-end lead for a fleet of connected cocktail machines, from the Raspberry Pi touchscreen to the back office.",
+				summary: "Since 2024 we have led front-end development at Mixologiq: the touchscreen app that runs on the machines' Raspberry Pi, and the back office operators use to run the fleet.",
 				challenge:
-					"Mixologiq builds precision cocktail machines. Someone standing at a machine needs fast controls that work with a finger. Someone responsible for a fleet needs to compare machines and understand why one behaved differently on a given day.",
+					"Mixologiq builds precision cocktail machines, the Mixo8 and the Mixo20. Each machine has a touchscreen driven by a Raspberry Pi, and the same software has to run every model and hardware revision. Bar staff need fast controls that work with a finger; operators need to compare machines across a fleet and understand why one behaved differently on a given day. We own both front-ends and work alongside the company's back-end and hardware team.",
 				built: [
-					["On-machine app", "Astro and React with live machine status over WebSockets: Wi-Fi onboarding ordered by signal strength, on-screen keyboards, staff access and installation flows."],
-					["Fleet back office", "A Next.js workspace with cocktail history, cleaning cycles, pump usage and KPI views, all sharing the same date and time filters, with PDF and CSV exports."],
-					["Localized documentation", "Screen8n generates documentation screenshots with Playwright and overlays translations, so the manuals keep up with the interface."],
+					["Front-end lead", "We set the architecture and ship most of the front-end work on both apps, with versioned releases to development and production."],
+					["Touchscreen app on Raspberry Pi", "Astro and React, typed end to end, with live machine status over WebSockets. One codebase supports the Mixo8 and both Mixo20 versions, including screen orientation and boot behavior on the Pi."],
+					["On-machine flows", "Wi-Fi onboarding ordered by signal strength, hidden networks, on-screen keyboards, staff access, installation and cleaning flows, in several languages."],
+					["Fleet back office", "A Next.js workspace with cocktail history, cleaning cycles, pump usage and KPIs, all with the same date and time filters, plus PDF and CSV exports."],
+					["Localized documentation", "Screen8n generates manual screenshots with Playwright and overlays translations, so the documentation keeps up with the interface."],
 				],
 				outcome:
-					"A technician can connect a Mixo20 to a hidden network from the machine, and an operator can pull a date-specific history of that machine from the office. We worked on both sides all year.",
+					"A technician can connect a Mixo20 to a hidden network from the machine itself, and an operator can pull a date-specific history of that machine from the office. Over two years we have written most of the front-end code on both apps.",
 				metrics: [
-					["2", "apps: on-machine UI and fleet back office"],
-					["913", "commits in 2026"],
-					["PDF + CSV", "fleet report exports"],
+					["2,100+", "front-end commits since 2024"],
+					["Mixo8 + Mixo20", "one touchscreen app for every model"],
+					["Raspberry Pi", "runs the on-machine interface"],
 				],
 			},
 			fr: {
 				sector: "Objets connectés · Hôtellerie",
-				title: "Interface tactile et reporting de flotte pour des machines à cocktails connectées.",
-				summary: "Deux interfaces pour une même flotte : l'écran de la machine, et le back-office des opérateurs qui en gèrent plusieurs.",
+				title: "Lead front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office.",
+				summary: "Depuis 2024, nous dirigeons le développement front-end de Mixologiq : l'app tactile qui tourne sur le Raspberry Pi des machines, et le back-office des opérateurs.",
 				challenge:
-					"Mixologiq conçoit des machines à cocktails de précision. Devant la machine, il faut des commandes rapides, utilisables au doigt. Pour une flotte, il faut comparer les machines et comprendre pourquoi l'une d'elles s'est comportée différemment un jour donné.",
+					"Mixologiq conçoit des machines à cocktails de précision, la Mixo8 et la Mixo20. Chaque machine a un écran tactile piloté par un Raspberry Pi, et le même logiciel doit faire tourner chaque modèle et chaque révision matérielle. Au bar, il faut des commandes rapides au doigt ; pour une flotte, il faut comparer les machines et comprendre pourquoi l'une d'elles s'est comportée différemment un jour donné. Nous portons les deux front-ends, aux côtés de l'équipe back-end et hardware.",
 				built: [
-					["App embarquée", "Astro et React avec l'état de la machine en temps réel via WebSockets : connexion Wi-Fi triée par signal, claviers à l'écran, accès équipe et parcours d'installation."],
+					["Lead front-end", "Nous définissons l'architecture et livrons l'essentiel du front-end des deux apps, avec des versions publiées en développement et en production."],
+					["App tactile sur Raspberry Pi", "Astro et React, typés de bout en bout, avec l'état de la machine en temps réel via WebSockets. Une seule base de code pour la Mixo8 et les deux versions de Mixo20, y compris l'orientation d'écran et le démarrage du Pi."],
+					["Parcours sur la machine", "Wi-Fi trié par signal, réseaux masqués, claviers à l'écran, accès équipe, installation et nettoyage, en plusieurs langues."],
 					["Back-office de flotte", "Un espace Next.js avec historique des cocktails, cycles de nettoyage, usage des pompes et KPI, tous filtrés par les mêmes dates et heures, avec exports PDF et CSV."],
-					["Documentation traduite", "Screen8n génère les captures de la documentation avec Playwright et y superpose les traductions, pour que les manuels suivent l'interface."],
+					["Documentation traduite", "Screen8n génère les captures des manuels avec Playwright et y superpose les traductions, pour que la documentation suive l'interface."],
 				],
 				outcome:
-					"Un technicien peut connecter une Mixo20 à un réseau masqué depuis la machine, et un opérateur peut sortir l'historique de cette machine sur une date précise depuis le bureau. Nous avons travaillé sur les deux côtés toute l'année.",
+					"Un technicien peut connecter une Mixo20 à un réseau masqué depuis la machine, et un opérateur peut sortir l'historique de cette machine sur une date précise depuis le bureau. En deux ans, nous avons écrit l’essentiel du code front-end des deux apps.",
 				metrics: [
-					["2", "apps : interface machine et back-office"],
-					["913", "commits en 2026"],
-					["PDF + CSV", "exports des rapports de flotte"],
+					["2 100+", "commits front-end depuis 2024"],
+					["Mixo8 + Mixo20", "une seule app tactile pour tous les modèles"],
+					["Raspberry Pi", "fait tourner l'interface de la machine"],
 				],
 			},
 			it: {
 				sector: "Hardware connesso · Hospitality",
-				title: "Controlli touch e report di flotta per macchine da cocktail connesse.",
-				summary: "Due interfacce per una flotta: lo schermo della macchina e il back office degli operatori che ne gestiscono molte.",
+				title: "Lead front-end per una flotta di macchine da cocktail connesse, dal touchscreen su Raspberry Pi al back office.",
+				summary: "Dal 2024 guidiamo lo sviluppo front-end di Mixologiq: l'app touch che gira sul Raspberry Pi delle macchine e il back office degli operatori.",
 				challenge:
-					"Mixologiq costruisce macchine da cocktail di precisione. Davanti alla macchina servono comandi rapidi, da usare con un dito. Per una flotta serve confrontare le macchine e capire perché una si è comportata diversamente in un certo giorno.",
+					"Mixologiq costruisce macchine da cocktail di precisione, la Mixo8 e la Mixo20. Ogni macchina ha un touchscreen gestito da un Raspberry Pi, e lo stesso software deve far girare ogni modello e revisione hardware. Al bancone servono comandi rapidi; per una flotta serve confrontare le macchine e capire perché una si è comportata diversamente in un certo giorno. Seguiamo entrambi i front-end, insieme al team back-end e hardware.",
 				built: [
-					["App sulla macchina", "Astro e React con lo stato della macchina in tempo reale via WebSocket: Wi-Fi ordinato per segnale, tastiere a schermo, accesso staff e flussi di installazione."],
+					["Lead front-end", "Definiamo l'architettura e consegniamo la maggior parte del front-end delle due app, con release versionate in sviluppo e produzione."],
+					["App touch su Raspberry Pi", "Astro e React, tipizzati end to end, con lo stato della macchina in tempo reale via WebSocket. Un solo codice per la Mixo8 e le due versioni di Mixo20, incluse orientazione dello schermo e avvio del Pi."],
+					["Flussi sulla macchina", "Wi-Fi ordinato per segnale, reti nascoste, tastiere a schermo, accesso staff, installazione e pulizia, in più lingue."],
 					["Back office di flotta", "Uno spazio Next.js con storico cocktail, cicli di pulizia, uso delle pompe e KPI, tutti con gli stessi filtri di data e ora, ed export PDF e CSV."],
-					["Documentazione tradotta", "Screen8n genera gli screenshot della documentazione con Playwright e sovrappone le traduzioni, così i manuali seguono l'interfaccia."],
+					["Documentazione tradotta", "Screen8n genera gli screenshot dei manuali con Playwright e sovrappone le traduzioni, così la documentazione segue l'interfaccia."],
 				],
 				outcome:
-					"Un tecnico può collegare una Mixo20 a una rete nascosta dalla macchina, e un operatore può estrarre lo storico di quella macchina per una data precisa dall'ufficio. Abbiamo lavorato su entrambi i lati tutto l'anno.",
+					"Un tecnico può collegare una Mixo20 a una rete nascosta dalla macchina, e un operatore può estrarre lo storico di quella macchina per una data precisa dall'ufficio. In due anni abbiamo scritto la maggior parte del codice front-end delle due app.",
 				metrics: [
-					["2", "app: interfaccia macchina e back office"],
-					["913", "commit nel 2026"],
-					["PDF + CSV", "export dei report di flotta"],
+					["2.100+", "commit front-end dal 2024"],
+					["Mixo8 + Mixo20", "una sola app touch per ogni modello"],
+					["Raspberry Pi", "fa girare l'interfaccia della macchina"],
 				],
 			},
 		},
@@ -513,10 +519,92 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "hans-lucas",
-		name: "Hans Lucas & Odyssey",
+		name: "Hans Lucas / MDALL",
+		url: "https://www.hanslucas.com",
+		period: "Dec 2025 – 2026",
+		stack: ["Laravel 12", "Livewire", "NativePHP Mobile", "SQLite", "iOS + Android"],
+		cover: {
+			src: "/images/hans-lucas-app.webp",
+			width: 1374,
+			height: 830,
+			alt: {
+				en: "Illustration of the Hans Lucas Portfolio app: series grid on iOS and Android, offline-first, French and English",
+				fr: "Illustration de l'app Hans Lucas Portfolio : grille de séries sur iOS et Android, hors ligne, français et anglais",
+				it: "Illustrazione dell'app Hans Lucas Portfolio: griglia di serie su iOS e Android, offline, francese e inglese",
+			},
+		},
+		copy: {
+			en: {
+				sector: "Photo agency · Media",
+				title: "A mobile portfolio app for the photographers of Hans Lucas, built on the agency's MDALL platform.",
+				summary: "An iOS and Android app that puts every photographer's series and publications in their pocket, offline, plus work on MDALL, the media platform behind hanslucas.com.",
+				challenge:
+					"Hans Lucas is a French photo agency and network whose photographers publish series every day. Its media platform, MDALL, holds the series, metadata and publication records. Photographers wanted to show a series or a tearsheet to an editor or a client from their phone, quickly, even without a connection.",
+				built: [
+					["Portfolio app for iOS and Android", "Laravel 12 and Livewire running on the device with NativePHP Mobile, with a local SQLite store: series, curated selections and the profile, in French and English."],
+					["Offline-first", "Images download in the background after the first sync and are served locally, so a portfolio opens on a plane or in a basement."],
+					["Secure link to MDALL", "Token-based sign-in against the MDALL API, stored in the iOS Keychain and Android Keystore, with native navigation and share sheet."],
+					["Sharing and tearsheets", "Profile sharing with a QR code, series media and captions, and a tearsheet view aligned with series browsing."],
+					["MDALL platform", "Contributions to the Laravel platform: keyword entry, company search and the deployment workflow."],
+				],
+				outcome:
+					"The app ships through a versioned release workflow (v0.8.15 published on iOS after the versioning fix), and runs on both iOS and Android from one Laravel codebase.",
+				metrics: [
+					["iOS + Android", "from one Laravel codebase"],
+					["Offline", "portfolios work without a connection"],
+					["v0.8.15", "release published"],
+				],
+			},
+			fr: {
+				sector: "Agence photo · Médias",
+				title: "Une app mobile de portfolio pour les photographes de Hans Lucas, construite sur la plateforme MDALL de l'agence.",
+				summary: "Une app iOS et Android qui met les séries et parutions de chaque photographe dans sa poche, hors ligne, et des évolutions de MDALL, la plateforme média derrière hanslucas.com.",
+				challenge:
+					"Hans Lucas est une agence et un réseau de photographes français qui publient des séries chaque jour. Sa plateforme média, MDALL, contient les séries, métadonnées et parutions. Les photographes voulaient montrer une série ou une parution à un éditeur ou un client depuis leur téléphone, vite, même sans réseau.",
+				built: [
+					["App portfolio iOS et Android", "Laravel 12 et Livewire exécutés sur l'appareil avec NativePHP Mobile, base SQLite locale : séries, sélections et profil, en français et en anglais."],
+					["Hors ligne d'abord", "Les images se téléchargent en arrière-plan après la première synchro et sont servies localement : un portfolio s'ouvre dans un avion ou un sous-sol."],
+					["Connexion sécurisée à MDALL", "Authentification par jeton sur l'API MDALL, stockée dans le Trousseau iOS et le Keystore Android, avec navigation et partage natifs."],
+					["Partage et parutions", "Partage du profil avec QR code, médias et légendes des séries, et une vue des parutions alignée sur la navigation des séries."],
+					["Plateforme MDALL", "Contributions à la plateforme Laravel : saisie des mots-clés, recherche d'entreprises et déploiement."],
+				],
+				outcome:
+					"L'app est livrée via un workflow de versions (v0.8.15 publiée sur iOS après la correction du versionnage) et tourne sur iOS et Android à partir d'une seule base Laravel.",
+				metrics: [
+					["iOS + Android", "une seule base Laravel"],
+					["Hors ligne", "les portfolios marchent sans réseau"],
+					["v0.8.15", "version publiée"],
+				],
+			},
+			it: {
+				sector: "Agenzia fotografica · Media",
+				title: "Un'app mobile di portfolio per i fotografi di Hans Lucas, costruita sulla piattaforma MDALL dell'agenzia.",
+				summary: "Un'app iOS e Android che mette in tasca serie e pubblicazioni di ogni fotografo, offline, più lavoro su MDALL, la piattaforma media dietro hanslucas.com.",
+				challenge:
+					"Hans Lucas è un'agenzia e una rete di fotografi francesi che pubblicano serie ogni giorno. La sua piattaforma media, MDALL, contiene serie, metadati e pubblicazioni. I fotografi volevano mostrare una serie o un tearsheet a un editore o a un cliente dal telefono, in fretta, anche senza rete.",
+				built: [
+					["App portfolio iOS e Android", "Laravel 12 e Livewire eseguiti sul dispositivo con NativePHP Mobile, con database SQLite locale: serie, selezioni e profilo, in francese e inglese."],
+					["Offline prima di tutto", "Le immagini si scaricano in background dopo la prima sincronizzazione e sono servite in locale: un portfolio si apre anche in aereo."],
+					["Accesso sicuro a MDALL", "Autenticazione a token sull'API MDALL, salvata nel Portachiavi iOS e nel Keystore Android, con navigazione e condivisione native."],
+					["Condivisione e tearsheet", "Condivisione del profilo con QR code, media e didascalie delle serie, e una vista tearsheet allineata alla navigazione delle serie."],
+					["Piattaforma MDALL", "Contributi alla piattaforma Laravel: parole chiave, ricerca aziende e deploy."],
+				],
+				outcome:
+					"L'app viene rilasciata con un flusso di versioni (v0.8.15 pubblicata su iOS dopo il fix del versioning) e gira su iOS e Android da un solo codice Laravel.",
+				metrics: [
+					["iOS + Android", "da un solo codice Laravel"],
+					["Offline", "i portfolio funzionano senza rete"],
+					["v0.8.15", "release pubblicata"],
+				],
+			},
+		},
+	},
+	{
+		slug: "odyssey",
+		name: "Odyssey",
 		url: "https://odyssey.photo",
-		period: "2026",
-		stack: ["Laravel", "NativePHP", "iOS + Android", "Astro", "SEO"],
+		period: "Aug – Nov 2026",
+		stack: ["Astro", "Design tokens", "SEO", "Sitemaps"],
 		cover: {
 			src: "/images/odyssey-home.webp",
 			width: 1374,
@@ -529,63 +617,57 @@ export const caseStudies: CaseStudy[] = [
 		},
 		copy: {
 			en: {
-				sector: "Photography agency · Media",
-				title: "Editorial tools, a mobile portfolio app and a new public site for a photography network.",
-				summary: "Work across a photo agency's editorial platform, its photographers' mobile app and the Odyssey website.",
+				sector: "Photo platform · Media",
+				title: "A new public site and better search visibility for Odyssey, a platform for independent photo agencies.",
+				summary: "Odyssey brings images from independent agencies and photo collectives into one search engine. We rebuilt its public site and made its collections easier to find.",
 				challenge:
-					"A photography team needs several views of the same material. Staff manage series, metadata and publication records; photographers need to show a series or a tearsheet on their phone and share it with an editor or a client; the public needs a site that carries the brand.",
+					"The redesign had to keep the photography and brand people already recognized, while giving contributors a site they could maintain. The collections themselves live in a separate discovery app that search engines struggled to crawl.",
 				built: [
-					["Editorial platform", "Laravel updates to keyword entry, company search and the deployment workflow."],
-					["Mobile portfolio app", "A NativePHP app with series media and captions, profile sharing and QR codes, a tearsheet view, Android runtime fixes and iOS versioning."],
-					["Odyssey website", "An Astro rebuild using the original photography, logos and brand colors, with documented design tokens and a contributor workflow."],
+					["Astro rebuild", "The marketing site rebuilt in Astro with the original images, logos and brand colors."],
+					["Design system", "Documented design decisions and shared tokens, plus a development-branch workflow for contributors."],
 					["Discoverability", "Sitemaps, canonical metadata, static pagination, breadcrumbs and related-series links on the discovery app."],
 				],
 				outcome:
-					"The mobile app shipped a versioned iOS release (v0.8.15) after the versioning fix, and the Astro rebuild passed the repository's build and validation checks at handoff.",
+					"The new site is live at odyssey.photo, and the rebuild passed the repository's build and validation checks at handoff, with a documented way for the team to keep it up to date.",
 				metrics: [
-					["v0.8.15", "iOS release published"],
-					["2", "apps: editorial platform and mobile portfolio"],
-					["202", "commits in 2026"],
+					["Astro", "public site rebuild"],
+					["38", "commits, August to November"],
 				],
 			},
 			fr: {
-				sector: "Agence photo · Médias",
-				title: "Outils éditoriaux, app mobile de portfolio et nouveau site public pour un réseau de photographes.",
-				summary: "Un travail sur la plateforme éditoriale d'une agence photo, l'app mobile de ses photographes et le site d'Odyssey.",
+				sector: "Plateforme photo · Médias",
+				title: "Un nouveau site public et un meilleur référencement pour Odyssey, plateforme d'agences photo indépendantes.",
+				summary: "Odyssey réunit les images d'agences et de collectifs indépendants dans un seul moteur. Nous avons refait son site public et rendu ses collections plus faciles à trouver.",
 				challenge:
-					"Une équipe photo a besoin de plusieurs vues sur la même matière. L'équipe gère séries, métadonnées et publications ; les photographes doivent montrer une série ou une parution sur leur téléphone et la partager ; le public a besoin d'un site qui porte la marque.",
+					"La refonte devait garder les photos et la marque que le public connaissait, tout en donnant aux contributeurs un site facile à maintenir. Les collections vivent dans une app de découverte séparée, que les moteurs de recherche exploraient mal.",
 				built: [
-					["Plateforme éditoriale", "Évolutions Laravel sur la saisie des mots-clés, la recherche d'entreprises et le déploiement."],
-					["App mobile de portfolio", "Une app NativePHP : médias et légendes des séries, partage de profil et QR codes, vue des parutions, correctifs Android et versionnage iOS."],
-					["Site Odyssey", "Une refonte en Astro avec les photos, logos et couleurs d'origine, des design tokens documentés et un workflow de contribution."],
+					["Refonte en Astro", "Le site vitrine reconstruit en Astro avec les images, logos et couleurs d'origine."],
+					["Design system", "Décisions de design documentées et tokens partagés, plus un workflow de contribution sur une branche de développement."],
 					["Référencement", "Sitemaps, métadonnées canoniques, pagination statique, fils d'Ariane et séries liées sur l'app de découverte."],
 				],
 				outcome:
-					"L'app a publié une version iOS (v0.8.15) après la correction du versionnage, et la refonte Astro a passé les contrôles de build et de validation du dépôt à la livraison.",
+					"Le nouveau site est en ligne sur odyssey.photo ; la refonte a passé les contrôles de build et de validation du dépôt à la livraison, avec une méthode documentée pour que l'équipe le fasse vivre.",
 				metrics: [
-					["v0.8.15", "version iOS publiée"],
-					["2", "apps : plateforme éditoriale et portfolio mobile"],
-					["202", "commits en 2026"],
+					["Astro", "refonte du site public"],
+					["38", "commits, d'août à novembre"],
 				],
 			},
 			it: {
-				sector: "Agenzia fotografica · Media",
-				title: "Strumenti editoriali, un'app mobile di portfolio e un nuovo sito pubblico per una rete di fotografi.",
-				summary: "Lavoro sulla piattaforma editoriale di un'agenzia fotografica, sull'app mobile dei suoi fotografi e sul sito di Odyssey.",
+				sector: "Piattaforma fotografica · Media",
+				title: "Un nuovo sito pubblico e una migliore indicizzazione per Odyssey, piattaforma di agenzie fotografiche indipendenti.",
+				summary: "Odyssey riunisce le immagini di agenzie e collettivi indipendenti in un solo motore. Abbiamo rifatto il sito pubblico e reso le collezioni più facili da trovare.",
 				challenge:
-					"Un team fotografico ha bisogno di più viste sullo stesso materiale. Lo staff gestisce serie, metadati e pubblicazioni; i fotografi devono mostrare una serie o un tearsheet dal telefono e condividerlo; il pubblico ha bisogno di un sito che porti il brand.",
+					"Il redesign doveva mantenere le foto e il brand che il pubblico conosceva, dando ai contributori un sito facile da mantenere. Le collezioni vivono in un'app di scoperta separata, che i motori di ricerca esploravano male.",
 				built: [
-					["Piattaforma editoriale", "Aggiornamenti Laravel su parole chiave, ricerca aziende e deploy."],
-					["App mobile di portfolio", "Un'app NativePHP: media e didascalie delle serie, condivisione del profilo e QR code, vista tearsheet, fix Android e versioning iOS."],
-					["Sito Odyssey", "Un rifacimento in Astro con foto, loghi e colori originali, design token documentati e un flusso per i contributori."],
+					["Rifacimento in Astro", "Il sito ricostruito in Astro con immagini, loghi e colori originali."],
+					["Design system", "Decisioni di design documentate e token condivisi, più un flusso per i contributori su un branch di sviluppo."],
 					["Indicizzazione", "Sitemap, metadati canonici, paginazione statica, breadcrumb e serie correlate sull'app di scoperta."],
 				],
 				outcome:
-					"L'app ha pubblicato una release iOS (v0.8.15) dopo il fix del versioning, e il rifacimento in Astro ha superato i controlli di build e validazione del repository alla consegna.",
+					"Il nuovo sito è online su odyssey.photo; il rifacimento ha superato i controlli di build e validazione del repository alla consegna, con un metodo documentato per tenerlo aggiornato.",
 				metrics: [
-					["v0.8.15", "release iOS pubblicata"],
-					["2", "app: piattaforma editoriale e portfolio mobile"],
-					["202", "commit nel 2026"],
+					["Astro", "rifacimento del sito pubblico"],
+					["38", "commit, da agosto a novembre"],
 				],
 			},
 		},
@@ -678,7 +760,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		intro: "Training networks, connected machines, real estate agencies, photo agencies and our own SaaS. Every figure on these pages comes from the project itself.",
 		stats: [
 			["2,700+", "commits shipped in 2026"],
-			["7", "case studies"],
+			["8", "case studies"],
 			["4", "countries with clients"],
 			["1", "SaaS of our own"],
 		],
@@ -696,7 +778,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		ctaAccent: "Let's talk about it.",
 		ctaBody: "Tell us about the workflow, the idea or the half-built product. You talk to the person who will build it.",
 		seoTitle: "Work and case studies",
-		seoDescription: "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid and Hans Lucas. Real products, verified results.",
+		seoDescription: "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas and Odyssey. Real products, verified results.",
 		allWork: "See all case studies",
 	},
 	fr: {
@@ -707,7 +789,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		intro: "Réseaux de formation, machines connectées, agences immobilières, agences photo et notre propre SaaS. Chaque chiffre de ces pages vient du projet lui-même.",
 		stats: [
 			["2 700+", "commits livrés en 2026"],
-			["7", "études de cas"],
+			["8", "études de cas"],
 			["4", "pays clients"],
 			["1", "SaaS maison"],
 		],
@@ -725,7 +807,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		ctaAccent: "Parlons-en.",
 		ctaBody: "Parlez-nous du workflow, de l'idée ou du produit à moitié construit. Vous parlez à la personne qui va le construire.",
 		seoTitle: "Réalisations et études de cas",
-		seoDescription: "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid et Hans Lucas. De vrais produits, des résultats vérifiés.",
+		seoDescription: "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas et Odyssey. De vrais produits, des résultats vérifiés.",
 		allWork: "Voir toutes les études de cas",
 	},
 	it: {
@@ -736,7 +818,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		intro: "Reti di formazione, macchine connesse, agenzie immobiliari, agenzie fotografiche e il nostro SaaS. Ogni numero in queste pagine viene dal progetto stesso.",
 		stats: [
 			["2.700+", "commit consegnati nel 2026"],
-			["7", "casi studio"],
+			["8", "casi studio"],
 			["4", "paesi con clienti"],
 			["1", "SaaS nostro"],
 		],
@@ -754,7 +836,7 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		ctaAccent: "Parliamone.",
 		ctaBody: "Raccontaci il workflow, l'idea o il prodotto a metà. Parli con la persona che lo costruirà.",
 		seoTitle: "Progetti e casi studio",
-		seoDescription: "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid e Hans Lucas. Prodotti reali, risultati verificati.",
+		seoDescription: "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas e Odyssey. Prodotti reali, risultati verificati.",
 		allWork: "Vedi tutti i casi studio",
 	},
 };

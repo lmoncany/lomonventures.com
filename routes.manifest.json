@@ -1,7 +1,7 @@
 {
   "generator": "scripts/prerender.mjs",
   "siteUrl": "https://lomonventures.com",
-  "routeCount": 42,
+  "routeCount": 45,
   "routes": [
     {
       "path": "/",
@@ -94,7 +94,7 @@
       "page": "work",
       "file": "dist/work/index.html",
       "title": "Work and case studies | Lomon Ventures",
-      "description": "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid and Hans Lucas. Real products, verified results.",
+      "description": "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas and Odyssey. Real products, verified results.",
       "alternates": {
         "en": "https://lomonventures.com/work",
         "fr": "https://lomonventures.com/fr/work",
@@ -122,7 +122,7 @@
       "page": "work/mixologiq",
       "file": "dist/work/mixologiq/index.html",
       "title": "Mixologiq case study | Lomon Ventures",
-      "description": "Touchscreen controls and fleet reporting for connected cocktail machines. Two interfaces for one fleet: the screen on the machine, and the back office operat…",
+      "description": "Front-end lead for a fleet of connected cocktail machines, from the Raspberry Pi touchscreen to the back office. Since 2024 we have led front-end development…",
       "alternates": {
         "en": "https://lomonventures.com/work/mixologiq",
         "fr": "https://lomonventures.com/fr/work/mixologiq",
@@ -191,12 +191,26 @@
       "locale": "en",
       "page": "work/hans-lucas",
       "file": "dist/work/hans-lucas/index.html",
-      "title": "Hans Lucas &amp; Odyssey case study | Lomon Ventures",
-      "description": "Editorial tools, a mobile portfolio app and a new public site for a photography network. Work across a photo agency's editorial platform, its photographers'…",
+      "title": "Hans Lucas / MDALL case study | Lomon Ventures",
+      "description": "A mobile portfolio app for the photographers of Hans Lucas, built on the agency's MDALL platform. An iOS and Android app that puts every photographer's serie…",
       "alternates": {
         "en": "https://lomonventures.com/work/hans-lucas",
         "fr": "https://lomonventures.com/fr/work/hans-lucas",
         "it": "https://lomonventures.com/it/work/hans-lucas"
+      }
+    },
+    {
+      "path": "/work/odyssey",
+      "url": "https://lomonventures.com/work/odyssey",
+      "locale": "en",
+      "page": "work/odyssey",
+      "file": "dist/work/odyssey/index.html",
+      "title": "Odyssey case study | Lomon Ventures",
+      "description": "A new public site and better search visibility for Odyssey, a platform for independent photo agencies. Odyssey brings images from independent agencies and ph…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/odyssey",
+        "fr": "https://lomonventures.com/fr/work/odyssey",
+        "it": "https://lomonventures.com/it/work/odyssey"
       }
     },
     {
@@ -290,7 +304,7 @@
       "page": "work",
       "file": "dist/fr/work/index.html",
       "title": "Réalisations et études de cas | Lomon Ventures",
-      "description": "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid et Hans Lucas. De vrais produits, des résultats vérifiés.",
+      "description": "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas et Odyssey. De vrais produits, des résultats vérifiés.",
       "alternates": {
         "en": "https://lomonventures.com/work",
         "fr": "https://lomonventures.com/fr/work",
@@ -318,7 +332,7 @@
       "page": "work/mixologiq",
       "file": "dist/fr/work/mixologiq/index.html",
       "title": "Mixologiq étude de cas | Lomon Ventures",
-      "description": "Interface tactile et reporting de flotte pour des machines à cocktails connectées. Deux interfaces pour une même flotte : l'écran de la machine, et le back-o…",
+      "description": "Lead front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office. Depuis 2024, nous dirigeons le développem…",
       "alternates": {
         "en": "https://lomonventures.com/work/mixologiq",
         "fr": "https://lomonventures.com/fr/work/mixologiq",
@@ -387,12 +401,26 @@
       "locale": "fr",
       "page": "work/hans-lucas",
       "file": "dist/fr/work/hans-lucas/index.html",
-      "title": "Hans Lucas &amp; Odyssey étude de cas | Lomon Ventures",
-      "description": "Outils éditoriaux, app mobile de portfolio et nouveau site public pour un réseau de photographes. Un travail sur la plateforme éditoriale d'une agence photo,…",
+      "title": "Hans Lucas / MDALL étude de cas | Lomon Ventures",
+      "description": "Une app mobile de portfolio pour les photographes de Hans Lucas, construite sur la plateforme MDALL de l'agence. Une app iOS et Android qui met les séries et…",
       "alternates": {
         "en": "https://lomonventures.com/work/hans-lucas",
         "fr": "https://lomonventures.com/fr/work/hans-lucas",
         "it": "https://lomonventures.com/it/work/hans-lucas"
+      }
+    },
+    {
+      "path": "/fr/work/odyssey",
+      "url": "https://lomonventures.com/fr/work/odyssey",
+      "locale": "fr",
+      "page": "work/odyssey",
+      "file": "dist/fr/work/odyssey/index.html",
+      "title": "Odyssey étude de cas | Lomon Ventures",
+      "description": "Un nouveau site public et un meilleur référencement pour Odyssey, plateforme d'agences photo indépendantes. Odyssey réunit les images d'agences et de collect…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/odyssey",
+        "fr": "https://lomonventures.com/fr/work/odyssey",
+        "it": "https://lomonventures.com/it/work/odyssey"
       }
     },
     {
@@ -486,7 +514,7 @@
       "page": "work",
       "file": "dist/it/work/index.html",
       "title": "Progetti e casi studio | Lomon Ventures",
-      "description": "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid e Hans Lucas. Prodotti reali, risultati verificati.",
+      "description": "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas e Odyssey. Prodotti reali, risultati verificati.",
       "alternates": {
         "en": "https://lomonventures.com/work",
         "fr": "https://lomonventures.com/fr/work",
@@ -514,7 +542,7 @@
       "page": "work/mixologiq",
       "file": "dist/it/work/mixologiq/index.html",
       "title": "Mixologiq caso studio | Lomon Ventures",
-      "description": "Controlli touch e report di flotta per macchine da cocktail connesse. Due interfacce per una flotta: lo schermo della macchina e il back office degli operato…",
+      "description": "Lead front-end per una flotta di macchine da cocktail connesse, dal touchscreen su Raspberry Pi al back office. Dal 2024 guidiamo lo sviluppo front-end di Mi…",
       "alternates": {
         "en": "https://lomonventures.com/work/mixologiq",
         "fr": "https://lomonventures.com/fr/work/mixologiq",
@@ -583,12 +611,26 @@
       "locale": "it",
       "page": "work/hans-lucas",
       "file": "dist/it/work/hans-lucas/index.html",
-      "title": "Hans Lucas &amp; Odyssey caso studio | Lomon Ventures",
-      "description": "Strumenti editoriali, un'app mobile di portfolio e un nuovo sito pubblico per una rete di fotografi. Lavoro sulla piattaforma editoriale di un'agenzia fotogr…",
+      "title": "Hans Lucas / MDALL caso studio | Lomon Ventures",
+      "description": "Un'app mobile di portfolio per i fotografi di Hans Lucas, costruita sulla piattaforma MDALL dell'agenzia. Un'app iOS e Android che mette in tasca serie e pub…",
       "alternates": {
         "en": "https://lomonventures.com/work/hans-lucas",
         "fr": "https://lomonventures.com/fr/work/hans-lucas",
         "it": "https://lomonventures.com/it/work/hans-lucas"
+      }
+    },
+    {
+      "path": "/it/work/odyssey",
+      "url": "https://lomonventures.com/it/work/odyssey",
+      "locale": "it",
+      "page": "work/odyssey",
+      "file": "dist/it/work/odyssey/index.html",
+      "title": "Odyssey caso studio | Lomon Ventures",
+      "description": "Un nuovo sito pubblico e una migliore indicizzazione per Odyssey, piattaforma di agenzie fotografiche indipendenti. Odyssey riunisce le immagini di agenzie e…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/odyssey",
+        "fr": "https://lomonventures.com/fr/work/odyssey",
+        "it": "https://lomonventures.com/it/work/odyssey"
       }
     }
   ]
