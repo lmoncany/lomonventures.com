@@ -1836,3 +1836,53 @@ a.wr-logos__tile:hover {
   -webkit-mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 85%);
   mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 85%);
 }
+
+/* Awards: centred text, and the client's logo on the small cards */
+.wr-award:not(.wr-award--grand) .wr-award__inner,
+.wr-award:not(.wr-award--grand) .wr-award__title,
+.wr-award:not(.wr-award--grand) .wr-award__text {
+  text-align: center;
+}
+
+.wr-award__text {
+  margin-inline: auto;
+}
+
+.wr-award__client {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px -10px rgba(22, 21, 26, 0.35), inset 0 0 0 1px #eee6d6;
+}
+
+.wr-award__client img {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.wr-award__client strong {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+/* Webinar poster on the talk card */
+.wr-talk--image {
+  padding-top: clamp(16px, 2vw, 22px);
+}
+
+.wr-talk__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: clamp(12px, 2vw, 20px);
+  border-radius: calc(var(--hp-radius) - 8px);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.6);
+}

@@ -136,7 +136,7 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  * Our own end-of-year awards, Wrapped style. Each one rests on a confirmed fact
  * and names no client. External prizes go here too once Loic confirms them.
  */
-export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
+export const awards: { stat: string | L; category: L; title: L; text: L; client?: { name: string; logo?: string; width?: number } }[] = [
 	{
 		stat: "€100K",
 		category: { en: "Grand prize", fr: "Grand prix", it: "Gran premio" },
@@ -149,6 +149,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "112K",
+		client: { name: "AFOCAL", logo: "/logos/clients/afocal.webp", width: 269 },
 		category: { en: "Data", fr: "Données", it: "Dati" },
 		title: { en: "The Big Move", fr: "Le Grand Déménagement", it: "Il Grande Trasloco" },
 		text: {
@@ -159,6 +160,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "×2",
+		client: { name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414 },
 		category: { en: "Mobile", fr: "Mobile", it: "Mobile" },
 		title: { en: "Double Store", fr: "Doublé sur les stores", it: "Doppietta negli store" },
 		text: {
@@ -169,6 +171,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: { en: "Dozens", fr: "Dizaines", it: "Decine" },
+		client: { name: "Mixologiq", logo: "/logos/clients/mixologiq.webp", width: 511 },
 		category: { en: "Hardware", fr: "Machines", it: "Macchine" },
 		title: { en: "Best Bartender Without Hands", fr: "Meilleur barman sans les mains", it: "Miglior barman senza mani" },
 		text: {
@@ -179,6 +182,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "C2PA",
+		client: { name: "Dataflow", logo: "/logos/clients/dataflow.webp", width: 626 },
 		category: { en: "Trust", fr: "Confiance", it: "Fiducia" },
 		title: { en: "Proof of Origin", fr: "Preuve d'origine", it: "Prova d'origine" },
 		text: {
@@ -198,17 +202,19 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
-		stat: { en: "Social", fr: "Social", it: "Social" },
-		category: { en: "Social media", fr: "Réseaux sociaux", it: "Social media" },
-		title: { en: "Collaboration of the Year", fr: "Collaboration de l'année", it: "Collaborazione dell'anno" },
+		stat: { en: "Growth", fr: "Essor", it: "Crescita" },
+		client: { name: "Safenet Systems", logo: "/logos/clients/safenet-systems.webp", width: 675 },
+		category: { en: "Growth", fr: "Croissance", it: "Crescita" },
+		title: { en: "Best Growth of the Year", fr: "La plus belle croissance", it: "La crescita più bella" },
 		text: {
-			en: "Our most successful social media collaboration, with a security and alarm company in Bordeaux.",
-			fr: "Notre collaboration réseaux sociaux la plus réussie, avec une entreprise de sécurité et d'alarme bordelaise.",
-			it: "La nostra collaborazione social più riuscita, con un'azienda di sicurezza e allarmi di Bordeaux.",
+			en: "Social media, new partners, a new apprentice on the team: what a journey for Safenet Systems.",
+			fr: "Réseaux sociaux, nouveaux partenaires, nouvel alternant : quel magnifique parcours pour Safenet Systems.",
+			it: "Social media, nuovi partner, un nuovo apprendista in squadra: che percorso splendido per Safenet Systems.",
 		},
 	},
 	{
 		stat: { en: "Record", fr: "Record", it: "Record" },
+		client: { name: "Veitura", logo: "/logos/clients/veitura.webp", width: 463 },
 		category: { en: "Web", fr: "Web", it: "Web" },
 		title: { en: "Listing Machine", fr: "Machine à annonces", it: "Macchina da annunci" },
 		text: {
@@ -219,16 +225,18 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "AI",
+		client: { name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414 },
 		category: { en: "AI", fr: "IA", it: "IA" },
 		title: { en: "AI Move of the Year", fr: "Virage IA de l'année", it: "Svolta IA dell'anno" },
 		text: {
-			en: "A photo agency that chose to modernise, putting AI to work for its photographers.",
-			fr: "Une agence photo qui a choisi de se moderniser, en mettant l'IA au service de ses photographes.",
-			it: "Un'agenzia fotografica che ha scelto di modernizzarsi, mettendo l'IA al servizio dei suoi fotografi.",
+			en: "Hans Lucas, a photo agency that chose to modernise, putting AI to work for its photographers.",
+			fr: "Hans Lucas, une agence photo qui a choisi de se moderniser, en mettant l'IA au service de ses photographes.",
+			it: "Hans Lucas, un'agenzia fotografica che ha scelto di modernizzarsi, mettendo l'IA al servizio dei suoi fotografi.",
 		},
 	},
 	{
 		stat: { en: "Rising", fr: "Envol", it: "Ascesa" },
+		client: { name: "A-Meego", logo: "/logos/clients/a-meego.webp", width: 300 },
 		category: { en: "Real estate", fr: "Immobilier", it: "Immobiliare" },
 		title: { en: "Most Promising Agency", fr: "Agence la plus prometteuse", it: "Agenzia più promettente" },
 		text: {
@@ -239,6 +247,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "RTR",
+		client: { name: "Emma Intuition", logo: "/logos/clients/emma-intuition.webp", width: 352 },
 		category: { en: "E-learning", fr: "Formation", it: "Formazione" },
 		title: { en: "First Online Course", fr: "Première formation en ligne", it: "Primo corso online" },
 		text: {
@@ -249,6 +258,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 	},
 	{
 		stat: "LIVE",
+		client: { name: "Ciel Learning" },
 		category: { en: "Stage", fr: "Scène", it: "Palco" },
 		title: { en: "On Air", fr: "À l'antenne", it: "In onda" },
 		text: {
@@ -263,6 +273,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 export const wrappedCheckoutUrl = "https://buy.stripe.com/eVqfZig0575lc2e2P22sM00";
 
 export interface Talk {
+	image?: { src: string; width: number; height: number; alt: L };
 	/** Shown only once Loïc has confirmed the details. */
 	confirmed: boolean;
 	title: L;
@@ -278,6 +289,16 @@ export interface Talk {
 /** Talks and webinars of 2026. */
 export const talks: Talk[] = [
 	{
+		image: {
+			src: "/images/a-ciel-ouvert-webinar.webp",
+			width: 1400,
+			height: 759,
+			alt: {
+				en: "Poster for the À Ciel Ouvert webinar \"Manager avec l'IA\", Tuesday December 8, 2026, with Antoine Pecheux, Arnaud Muller, Stefan Mühlemann and Loïc Moncany",
+				fr: "Affiche du webinaire À Ciel Ouvert « Manager avec l'IA », mardi 8 décembre 2026, avec Antoine Pecheux, Arnaud Muller, Stefan Mühlemann et Loïc Moncany",
+				it: "Locandina del webinar À Ciel Ouvert \"Manager avec l'IA\", martedì 8 dicembre 2026, con Antoine Pecheux, Arnaud Muller, Stefan Mühlemann e Loïc Moncany",
+			},
+		},
 		confirmed: true,
 		title: { en: "Manager avec l'IA : l'humain, les limites, les bons réflexes", fr: "Manager avec l'IA : l'humain, les limites, les bons réflexes", it: "Manager avec l'IA : l'humain, les limites, les bons réflexes" },
 		titleLang: "fr",
