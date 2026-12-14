@@ -3,6 +3,7 @@ import Homepage from "./components/Homepage";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import NotFound from "./components/NotFound";
 import { CaseStudyPage, WorkIndex } from "./components/WorkPages";
+import WrappedPage from "./components/WrappedPage";
 import { parsePath, type SiteRoute } from "./routes";
 
 export interface AppProps {
@@ -24,6 +25,8 @@ function App({ route: routeProp, notFound = false }: AppProps) {
       />
       {notFound ? (
         <NotFound locale={route.locale} />
+      ) : route.wrapped ? (
+        <WrappedPage locale={route.locale} />
       ) : route.work === "index" ? (
         <WorkIndex locale={route.locale} />
       ) : route.work ? (

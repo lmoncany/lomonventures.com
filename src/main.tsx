@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import './home.css'
+import './wrapped.css'
 import App from './App.tsx'
 import { parsePath } from './routes'
 

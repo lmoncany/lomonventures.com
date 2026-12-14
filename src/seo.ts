@@ -1,6 +1,7 @@
 import { marketingPages, siteLocales, type MarketingPageKey, type SiteLocale } from "./siteContent";
 import { marketingPageKeys, SITE_URL, translatePath, type SiteRoute } from "./routes";
 import { findCase, workCopy } from "./workContent";
+import { wrappedCopy } from "./wrappedContent";
 
 const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   en: {
@@ -67,6 +68,10 @@ function truncate(value: string, max = 158) {
 
 function titleAndDescription(route: SiteRoute) {
   const { locale, page, work } = route;
+  if (route.wrapped) {
+    const copy = wrappedCopy[locale];
+    return { title: `${copy.seoTitle} | Lomon Ventures`, description: copy.seoDescription };
+  }
   if (work) {
     const copy = workCopy[locale];
     const study = work === "index" ? undefined : findCase(work);
