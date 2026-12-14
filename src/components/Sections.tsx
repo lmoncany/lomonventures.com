@@ -3,7 +3,7 @@ import { useRef, type ReactNode } from "react";
 import Icon from "./Icon";
 import { homepageCopy, localizedPath, type SiteLocale } from "../siteContent";
 import { reveal, whatsappHref } from "./sectionUtils";
-import { clientNames, clientsLabel, est8Copy, founderCopy, linkedinUrl, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
+import { clients, clientsLabel, est8Copy, founderCopy, linkedinUrl, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
 
 
 
@@ -299,9 +299,13 @@ export function ClientStrip({ locale }: { locale: SiteLocale }) {
 	return (
 		<motion.p className="hp-clients" {...reveal(0.05)}>
 			<span>{clientsLabel[locale]}</span>
-			{clientNames.map((name) => (
-				<strong key={name}>{name}</strong>
-			))}
+			{clients.map((client) =>
+				client.logo ? (
+					<img key={client.name} src={client.logo} alt={client.name} width={client.width} height={120} loading="lazy" decoding="async" />
+				) : (
+					<strong key={client.name}>{client.name}</strong>
+				),
+			)}
 		</motion.p>
 	);
 }
