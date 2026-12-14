@@ -136,7 +136,10 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
  * Our own end-of-year awards, Wrapped style. Each one rests on a confirmed fact
  * and names no client. External prizes go here too once Loic confirms them.
  */
-export const awards: { stat: string | L; category: L; title: L; text: L; client?: { name: string; logo?: string; width?: number } }[] = [
+export const awards: { stat: string | L; category: L; title: L; text: L; client?: { name: string; logo?: string; width?: number };
+	/** Grand prize only: a logo blurred into the image file itself, so the source never reveals it. */
+	mystery?: { src: string; width: number; height: number };
+}[] = [
 	{
 		stat: "€100K",
 		category: { en: "Grand prize", fr: "Grand prix", it: "Gran premio" },
@@ -146,6 +149,7 @@ export const awards: { stat: string | L; category: L; title: L; text: L; client?
 			fr: "100 000 € générés dès le premier mois après la mise en ligne.",
 			it: "100.000 € generati già nel primo mese dopo la messa online.",
 		},
+		mystery: { src: "/images/wrapped/grand-prize-client.webp", width: 360, height: 120 },
 	},
 	{
 		stat: "112K",
@@ -332,6 +336,7 @@ export interface WrappedCopy {
 	awardsLead: string;
 	awardsTitle: string;
 	awardsWinner: string;
+	awardsMystery: string;
 	awardsHint: string;
 	thanksBody: string;
 	thanksWish: string;
@@ -383,6 +388,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "To every team we built with in 2026.",
 		awardsLead: "The 2026 awards",
 		awardsWinner: "Winner",
+		awardsMystery: "A client who prefers to stay anonymous",
 		awardsHint: "Keep scrolling: the trophies turn.",
 		awardsTitle: "And the trophy goes to…",
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
@@ -433,6 +439,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "À tous nos partenaires de 2026.",
 		awardsLead: "Les trophées 2026",
 		awardsWinner: "Lauréat",
+		awardsMystery: "Un client qui préfère rester anonyme",
 		awardsHint: "Continuez à défiler : les trophées défilent.",
 		awardsTitle: "Et le trophée revient à…",
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
@@ -483,6 +490,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksTitle: "A tutti i nostri team del 2026.",
 		awardsLead: "I premi 2026",
 		awardsWinner: "Vincitore",
+		awardsMystery: "Un cliente che preferisce restare anonimo",
 		awardsHint: "Continua a scorrere: i premi girano.",
 		awardsTitle: "E il premio va a…",
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
