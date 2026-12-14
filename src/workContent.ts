@@ -33,6 +33,8 @@ export interface CaseStudy {
 	slug: CaseSlug;
 	name: string;
 	url?: string;
+	/** Client logo from public/logos/clients (official file), 120px tall. */
+	logo?: { src: string; width: number };
 	period: string;
 	stack: string[];
 	cover: CaseImage;
@@ -45,6 +47,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
 	{
 		slug: "afocal",
+		logo: { src: "/logos/clients/afocal.webp", width: 269 },
 		name: "AFOCAL",
 		url: "https://www.afocal.fr",
 		period: "Mar – Oct 2026",
@@ -132,6 +135,7 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "mixologiq",
+		logo: { src: "/logos/clients/mixologiq.webp", width: 511 },
 		name: "Mixologiq",
 		url: "https://mixologiq.com",
 		period: "Since Sep 2024",
@@ -210,6 +214,7 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "a-meego",
+		logo: { src: "/logos/clients/a-meego.webp", width: 300 },
 		name: "A-Meego",
 		url: "https://a-meego.com",
 		period: "2026",
@@ -364,6 +369,7 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "dataflow",
+		logo: { src: "/logos/clients/dataflow.webp", width: 626 },
 		name: "Dataflow",
 		url: "https://dataflow.photo",
 		period: "Aug – Dec 2026",
@@ -519,6 +525,7 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "hans-lucas",
+		logo: { src: "/logos/clients/hans-lucas.webp", width: 414 },
 		name: "Hans Lucas / MDALL",
 		url: "https://www.hanslucas.com",
 		period: "Dec 2025 – 2026",
@@ -601,6 +608,7 @@ export const caseStudies: CaseStudy[] = [
 	},
 	{
 		slug: "odyssey",
+		logo: { src: "/logos/clients/odyssey.webp", width: 445 },
 		name: "Odyssey",
 		url: "https://odyssey.photo",
 		period: "Aug – Nov 2026",

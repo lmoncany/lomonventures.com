@@ -25,7 +25,7 @@ export const recommendations: Recommendation[] = [
 	{
 		name: "Thierry Martino",
 		highlight: { en: "CRM + website", fr: "CRM + site web", it: "CRM + sito web" },
-		role: "Designer / Owner at SoulFetish · A-Meego, Bangkok",
+		role: "A-Meego, Bangkok",
 		quote: "Excellente collaboration. Les produits que Loic a développé pour nous fonctionne parfaitement.",
 		lang: "fr",
 		photo: "/images/thierry-martino.webp",
@@ -81,7 +81,18 @@ export const recommendations: Recommendation[] = [
 ];
 
 /** Clients named in recommendations or case studies, shown as plain wordmarks. */
-export const clientNames = ["A-Meego", "Mixologiq", "Vibely", "Espace City'zen Paris", "ALL IN APPLI", "SoulFetish"];
+/** Logos come from each company's own site or from the code we wrote for them; no logo means we had no official file. */
+export const clients: { name: string; logo?: string; width?: number }[] = [
+	{ name: "AFOCAL", logo: "/logos/clients/afocal.webp", width: 269 },
+	{ name: "Mixologiq", logo: "/logos/clients/mixologiq.webp", width: 511 },
+	{ name: "A-Meego", logo: "/logos/clients/a-meego.webp", width: 300 },
+	{ name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414 },
+	{ name: "Odyssey", logo: "/logos/clients/odyssey.webp", width: 445 },
+	{ name: "Dataflow", logo: "/logos/clients/dataflow.webp", width: 626 },
+	{ name: "Vibely" },
+	{ name: "Espace City'zen Paris" },
+	{ name: "ALL IN APPLI" },
+];
 
 export const clientsLabel: Record<SiteLocale, string> = {
 	en: "Built for",

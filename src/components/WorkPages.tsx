@@ -26,6 +26,9 @@ export function CaseCard({ study, locale, index = 0 }: { study: CaseStudy; local
 					decoding="async"
 				/>
 			</figure>
+			{study.logo ? (
+				<img className="hp-case-card__logo" src={study.logo.src} alt={study.name} width={study.logo.width} height={120} loading="lazy" decoding="async" />
+			) : null}
 			<p className="hp-eyebrow">
 				{study.name} · {c.sector}
 			</p>
@@ -141,6 +144,9 @@ export function CaseStudyPage({ locale, slug }: { locale: SiteLocale; slug: Case
 						<a className="hp-back" href={workPath(locale)}>
 							<Icon name="arrowRight" className="h-3.5 w-3.5" /> {w.back}
 						</a>
+						{study.logo ? (
+							<img className="hp-case-logo" src={study.logo.src} alt={study.name} width={study.logo.width} height={120} decoding="async" />
+						) : null}
 						<Kicker>
 							{study.name} · {c.sector}
 						</Kicker>
