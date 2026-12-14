@@ -534,16 +534,21 @@ export default function PocHomepage({ locale }: Props) {
 					>
 						<div role="row">
 							{c.comparisonHeaders.map((h, i) => (
-								<strong key={i}>{h}</strong>
+								<strong key={i} role="columnheader">
+									{h}
+								</strong>
 							))}
 						</div>
 						{c.comparison.map((row) => (
 							<div role="row" key={row[0]}>
 								{row.map((cell, index) =>
 									index === 0 ? (
-										<strong key={`${row[0]}-${index}`}>{cell}</strong>
+										<strong key={`${row[0]}-${index}`} role="rowheader">
+											{cell}
+										</strong>
 									) : (
 										<span
+											role="cell"
 											data-label={c.comparisonHeaders[index]}
 											key={`${row[0]}-${index}`}
 										>

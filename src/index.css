@@ -44,6 +44,17 @@
     /* Brand orange — used sparingly */
     --orange: #f05a00;
     --orange-lo: rgba(240, 90, 0, 0.08);
+    /* Brand orange for small text: #f05a00 is only 3.4:1 on white, below WCAG AA. */
+    --orange-text: #b84400;
+}
+
+/* Sections with a dark background keep the brighter brand orange for text. */
+.poc-offers,
+.poc-final,
+.poc-footer,
+.poc-brief,
+.poc-case-study__artifact {
+    --orange-text: var(--orange);
 }
 
 [data-theme="dark"] {
@@ -72,9 +83,10 @@
     --border-med: rgba(255, 255, 255, 0.12);
     --ink: #ede8e1;
     --ink-2: #c8c3bb;
-    --muted: #6e6a64;
+    --muted: #8f8a83;
     --faint: #3a3733;
     --orange-lo: rgba(240, 90, 0, 0.12);
+    --orange-text: var(--orange);
 }
 
 /* ─────────────────────────────────────────────────────────────────
@@ -250,7 +262,7 @@ select {
     align-items: center;
     gap: 7px;
     margin: 0 0 20px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -332,7 +344,7 @@ select {
     border: 1px solid rgba(240, 90, 0, 0.25);
     border-radius: 999px;
     background: rgba(240, 90, 0, 0.06);
-    color: var(--orange) !important;
+    color: var(--orange-text) !important;
     font-weight: 600;
     white-space: nowrap;
     transition:
@@ -1108,7 +1120,7 @@ select {
 .poc-process__card > p:first-of-type {
     position: relative;
     margin: 0 0 8px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
@@ -1328,7 +1340,7 @@ select {
 }
 .poc-fit__card-title {
     margin: 0 0 18px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1539,7 +1551,7 @@ select {
     padding: 24px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     background: var(--ink);
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 11px;
 }
 .poc-footer__inner {
@@ -1613,7 +1625,7 @@ select {
     padding: 6px 10px;
     border-radius: 999px;
     background: rgba(240, 90, 0, 0.14);
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1701,6 +1713,10 @@ select {
     font-size: 11px;
     letter-spacing: 0.06em;
 }
+/* In dark mode --ink is light, so the header row needs dark text. */
+[data-theme="dark"] .poc-comparison-table > div:first-child strong {
+    color: var(--bg);
+}
 .poc-comparison-table strong {
     color: var(--ink);
     font-weight: 600;
@@ -1709,7 +1725,7 @@ select {
     color: var(--muted);
 }
 .poc-comparison-table > div:not(:first-child) strong {
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1771,7 +1787,7 @@ select {
 }
 .poc-case-study__eyebrow {
     margin: 0 0 20px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -1795,7 +1811,7 @@ select {
     align-items: center;
     gap: 7px;
     margin-top: 24px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 13px;
     font-weight: 600;
 }
@@ -2031,7 +2047,7 @@ select {
 .poc-brief__grid > div > p:not(.poc-kicker) {
     max-width: 440px;
     margin: 22px 0;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.6);
     line-height: 1.8;
     font-size: 15px;
 }
@@ -2095,7 +2111,7 @@ select {
 }
 .poc-whatsapp-panel > p {
     margin: 4px 0 0;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 12px;
     line-height: 1.7;
 }
@@ -2354,7 +2370,7 @@ select {
 }
 .poc-video-proof__featured article > p {
     margin: 18px 20px 7px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -2392,7 +2408,7 @@ select {
     background: var(--bg-subtle);
 }
 .poc-video-proof__more span {
-    color: var(--faint);
+    color: var(--muted);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -2422,7 +2438,7 @@ select {
 }
 .poc-social-strip p {
     margin: 0 6px 0 0;
-    color: var(--faint);
+    color: var(--muted);
     font-size: 11px;
 }
 .poc-social-strip a {
@@ -2443,7 +2459,7 @@ select {
     transform: translateY(-1px);
 }
 .poc-social-yt {
-    background: #ff0000;
+    background: #cc0000;
     color: #fff !important;
 }
 .poc-social-li {
@@ -2648,7 +2664,7 @@ select {
     background: var(--surface);
 }
 .marketing-sections article > span {
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 11px;
     letter-spacing: 0.12em;
     font-weight: 600;
@@ -2673,7 +2689,7 @@ select {
     align-items: center;
     gap: 7px;
     margin-top: 20px;
-    color: var(--orange);
+    color: var(--orange-text);
     font-size: 12px;
     font-weight: 600;
 }
