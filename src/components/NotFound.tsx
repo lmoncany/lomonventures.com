@@ -1,5 +1,6 @@
 import BrandMark from "./BrandMark";
 import Icon from "./Icon";
+import { HeroGlow, Kicker } from "./Sections";
 import { chromeCopy, localizedPath, type SiteLocale } from "../siteContent";
 
 const copy: Record<SiteLocale, { code: string; title: string; intro: string; cta: string }> = {
@@ -24,34 +25,31 @@ const copy: Record<SiteLocale, { code: string; title: string; intro: string; cta
 };
 
 export default function NotFound({ locale }: { locale: SiteLocale }) {
-  const page = copy[locale];
-  const chrome = chromeCopy[locale];
+	const page = copy[locale];
+	const chrome = chromeCopy[locale];
 
-  return (
-    <main className="marketing-page">
-      <section className="marketing-hero">
-        <div className="poc-hero__grid" />
-        <div className="poc-orb poc-orb--one" />
-        <div className="poc-shell marketing-hero__inner">
-          <p className="poc-kicker">Lomon Ventures</p>
-          <p className="marketing-hero__code" aria-hidden="true">{page.code}</p>
-          <h1>{page.title}</h1>
-          <p className="marketing-hero__intro">{page.intro}</p>
-          <a className="poc-cta" href={localizedPath(locale)}>
-            <span>{page.cta}</span>
-            <Icon name="arrowRight" className="h-5 w-5" />
-          </a>
-        </div>
-      </section>
-      <section className="marketing-close">
-        <div className="poc-shell">
-          <BrandMark className="h-12 w-12" />
-          <h2>{chrome.closing}</h2>
-          <a href={localizedPath(locale, "/offers")}>
-            {chrome.closingCta} <Icon name="arrowRight" className="h-4 w-4" />
-          </a>
-        </div>
-      </section>
-    </main>
-  );
+	return (
+		<main className="hp">
+			<section className="hp-hero hp-hero--page hp-hero--404">
+				<HeroGlow />
+				<div className="hp-shell">
+					<span className="hp-tile hp-tile--brand hp-404__mark" aria-hidden="true">
+						<BrandMark className="h-10 w-10" />
+					</span>
+					<Kicker>{page.code}</Kicker>
+					<h1 className="hp-hero__title hp-hero__title--page">{page.title}</h1>
+					<p className="hp-hero__sub">{page.intro}</p>
+					<div className="hp-hero__actions">
+						<a className="hp-btn hp-btn--primary" href={localizedPath(locale)}>
+							{page.cta}
+							<Icon name="arrowRight" className="h-4 w-4" />
+						</a>
+						<a className="hp-btn hp-btn--ghost" href={localizedPath(locale, "/offers")}>
+							{chrome.closingCta}
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+	);
 }
