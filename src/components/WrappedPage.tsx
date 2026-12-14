@@ -6,7 +6,11 @@ import { homepageCopy, type SiteLocale } from "../siteContent";
 import { workPath } from "../routes";
 import { talks, topProjects, wrappedCopy, wrappedFigures } from "../wrappedContent";
 
-const chapterIds = ["wr-intro", "wr-commits", "wr-top", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
+const allChapters = ["wr-intro", "wr-commits", "wr-top", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
+type ChapterId = (typeof allChapters)[number];
+/** Only confirmed talks are shown; the "On stage" chapter is hidden until there is one. */
+const shownTalks = talks.filter((talk) => talk.confirmed);
+const chapterIds: ChapterId[] = allChapters.filter((id) => id !== "wr-stage" || shownTalks.length > 0);
 const intlLocale: Record<SiteLocale, string> = { en: "en-US", fr: "fr-FR", it: "it-IT" };
 
 const rise = (delay = 0) =>
@@ -55,7 +59,7 @@ function ChapterRail({ labels }: { labels: string[] }) {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
-					if (entry.isIntersecting) setActive(chapterIds.indexOf(entry.target.id as (typeof chapterIds)[number]));
+					if (entry.isIntersecting) setActive(chapterIds.indexOf(entry.target.id as ChapterId));
 				}
 			},
 			{ rootMargin: "-45% 0px -45% 0px" },
@@ -73,7 +77,7 @@ function ChapterRail({ labels }: { labels: string[] }) {
 				{chapterIds.map((id, index) => (
 					<li key={id}>
 						<a href={`#${id}`} aria-current={active === index ? "step" : undefined}>
-							<span className="wr-rail__label">{labels[index]}</span>
+							<span className="wr-rail__label">{labels[allChapters.indexOf(id)]}</span>
 							<span className="wr-rail__dot" aria-hidden="true" />
 						</a>
 					</li>
@@ -93,7 +97,6 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
 	const max = topProjects[0].commits;
 	const fmt = (n: number) => new Intl.NumberFormat(intlLocale[locale]).format(n);
-	const shownTalks = talks;
 	const marquee = topProjects.map((p) => p.name);
 
 	return (
@@ -247,6 +250,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 				</section>
 
 				{/* 06 On stage */}
+				{shownTalks.length > 0 ? (
 				<section id="wr-stage" className="wr-chapter wr-stage">
 					<div className="wr-shell">
 						<motion.p className="wr-kicker" {...rise()}>
@@ -276,6 +280,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						</ul>
 					</div>
 				</section>
+				) : null}
 
 				{/* 07 Outro */}
 				<section id="wr-outro" className="wr-chapter wr-outro">
