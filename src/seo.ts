@@ -1,5 +1,6 @@
 import { marketingPages, siteLocales, type MarketingPageKey, type SiteLocale } from "./siteContent";
-import { marketingPageKeys, routePath, SITE_URL, type SiteRoute } from "./routes";
+import { marketingPageKeys, SITE_URL, translatePath, type SiteRoute } from "./routes";
+import { findCase, workCopy } from "./workContent";
 
 const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   en: {
@@ -32,7 +33,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Ways to work together",
     about: "About Loïc Moncany, founder-developer",
     vibedoctor: "Vibedoctor — fix your AI-built app",
-    roastmysaas: "RoastMySaas — blunt SaaS page audit",
   },
   fr: {
     newsletter: "AI Caramba — la newsletter IA utile",
@@ -40,7 +40,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Travailler ensemble",
     about: "À propos de Loïc Moncany, fondateur-développeur",
     vibedoctor: "Vibedoctor — réparer votre app construite avec l'IA",
-    roastmysaas: "RoastMySaas — audit SaaS sans détour",
   },
   it: {
     newsletter: "AI Caramba — la newsletter AI utile",
@@ -48,7 +47,6 @@ const pageTitles: Record<SiteLocale, Record<MarketingPageKey, string>> = {
     offers: "Lavorare insieme",
     about: "Chi è Loïc Moncany, founder-developer",
     vibedoctor: "Vibedoctor — sistemiamo la tua app AI",
-    roastmysaas: "RoastMySaas — audit SaaS diretto",
   },
 };
 
@@ -67,14 +65,30 @@ function truncate(value: string, max = 158) {
   return clean.length <= max ? clean : `${clean.slice(0, max - 1).trimEnd()}…`;
 }
 
+function titleAndDescription(route: SiteRoute) {
+  const { locale, page, work } = route;
+  if (work) {
+    const copy = workCopy[locale];
+    const study = work === "index" ? undefined : findCase(work);
+    if (!study) return { title: `${copy.seoTitle} | Lomon Ventures`, description: copy.seoDescription };
+    const label = { en: "case study", fr: "étude de cas", it: "caso studio" }[locale];
+    return {
+      title: `${study.name} ${label} | Lomon Ventures`,
+      description: truncate(`${study.copy[locale].title} ${study.copy[locale].summary}`),
+    };
+  }
+  if (page) {
+    return { title: `${pageTitles[locale][page]} | Lomon Ventures`, description: truncate(marketingPages[locale][page].intro) };
+  }
+  return homeMeta[locale];
+}
+
 export function routeMeta(route: SiteRoute): RouteMeta {
-  const { locale, page } = route;
-  const base = page ? marketingPages[locale][page] : undefined;
-  const title = page ? `${pageTitles[locale][page]} | Lomon Ventures` : homeMeta[locale].title;
-  const description = base ? truncate(base.intro) : homeMeta[locale].description;
+  const { locale } = route;
+  const { title, description } = titleAndDescription(route);
   const alternates = [
-    ...siteLocales.map((item) => ({ hreflang: item, href: `${SITE_URL}${routePath(item, page)}` })),
-    { hreflang: "x-default", href: `${SITE_URL}${routePath("en", page)}` },
+    ...siteLocales.map((item) => ({ hreflang: item, href: `${SITE_URL}${translatePath(route.path, item)}` })),
+    { hreflang: "x-default", href: `${SITE_URL}${translatePath(route.path, "en")}` },
   ];
 
   return {
@@ -95,7 +109,7 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
     "@id": `${SITE_URL}/#organization`,
     name: "Lomon Ventures",
     url: SITE_URL,
-    email: "lomonventures@gmail.com",
+    email: "hello@lomonventures.com",
     founder: { "@type": "Person", name: "Loïc Moncany" },
     address: { "@type": "PostalAddress", addressCountry: "IT" },
   };
@@ -111,6 +125,20 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
   };
 
   const graph: Record<string, unknown>[] = [organization, webpage];
+
+  const study = route.work && route.work !== "index" ? findCase(route.work) : undefined;
+  if (study) {
+    graph.push({
+      "@type": "CreativeWork",
+      "@id": `${meta.canonical}#case-study`,
+      name: study.copy[route.locale].title,
+      abstract: study.copy[route.locale].summary,
+      about: { "@type": "Thing", name: study.name, ...(study.url ? { url: study.url } : {}) },
+      creator: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: route.locale,
+      url: meta.canonical,
+    });
+  }
 
   if (route.page && route.page !== "about" && route.page !== "newsletter" && route.page !== "resources") {
     const page = marketingPages[route.locale][route.page];

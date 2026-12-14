@@ -8,6 +8,7 @@ import {
   siteLocales,
   type SiteLocale,
 } from "../siteContent";
+import { workCopy } from "../workContent";
 
 interface SiteChromeProps {
   locale: SiteLocale;
@@ -20,17 +21,14 @@ const offerNavItems: Record<SiteLocale, [string, string, string][]> = {
   en: [
     ["MVP in 30 days", "/offers#mvp-in-30-days", "Scope, build, handover"],
     ["Vibedoctor", "/vibedoctor", "We fix your AI website/app"],
-    ["RoastMySaas", "/roastmysaas", "Positioning and conversion audit"],
   ],
   fr: [
     ["MVP en 30 jours", "/fr/offers#mvp-en-30-jours", "Cadrage, build, transmission"],
     ["Vibedoctor", "/fr/vibedoctor", "Votre site/app IA corrigé"],
-    ["RoastMySaas", "/fr/roastmysaas", "Audit positionnement et conversion"],
   ],
   it: [
     ["MVP in 30 giorni", "/it/offers#mvp-in-30-giorni", "Scope, build, consegna"],
     ["Vibedoctor", "/it/vibedoctor", "Fix per siti/app AI"],
-    ["RoastMySaas", "/it/roastmysaas", "Audit posizionamento e conversione"],
   ],
 };
 const footerSocialLinks = [
@@ -57,6 +55,7 @@ export function SiteHeader({ locale, currentPath, onLocaleChange }: SiteChromePr
           <span>Lomon Ventures</span>
         </a>
         <nav className="poc-nav__links" aria-label="Main navigation">
+          <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
           <a href={withHash(homePath, "#how-it-works")}>{copy.how}</a>
           <div className="poc-nav-menu">
             <a href={offersPath} className="poc-nav-menu__trigger">
@@ -96,6 +95,7 @@ export function SiteFooter({ locale }: Pick<SiteChromeProps, "locale">) {
       <div className="poc-shell poc-footer__inner">
         <p><strong>Lomon Ventures</strong> · {copy.tagline}</p>
         <nav>
+          <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
           <a href={localizedPath(locale, "/resources")}>{copy.resources}</a>
           <a href={localizedPath(locale, "/offers")}>{copy.offers}</a>
           <a href={localizedPath(locale, "/newsletter")}>{copy.newsletter}</a>

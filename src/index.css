@@ -613,19 +613,6 @@ select {
 }
 
 /* Subtle grid */
-.poc-hero__grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--border-c) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border-c) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(
-        ellipse 80% 70% at 50% 0%,
-        black 40%,
-        transparent 100%
-    );
-}
 .poc-hero__mesh {
     position: absolute;
     inset: 0;
@@ -679,7 +666,6 @@ select {
 }
 
 /* Remove old orbs */
-.poc-orb,
 .poc-hero__bleed {
     display: none;
 }
@@ -2593,122 +2579,6 @@ select {
 /* ─────────────────────────────────────────────────────────────────
    MARKETING PAGES
 ───────────────────────────────────────────────────────────────── */
-.marketing-page {
-    min-height: 100vh;
-}
-.marketing-hero {
-    position: relative;
-    min-height: 680px;
-    overflow: hidden;
-    padding: 170px 0 96px;
-    border-bottom: 1px solid var(--border-c);
-}
-.marketing-hero__inner {
-    position: relative;
-}
-.marketing-hero__inner > div {
-    position: relative;
-    z-index: 2;
-    max-width: 880px;
-}
-.marketing-hero__code {
-    position: absolute;
-    z-index: -1;
-    top: -80px;
-    left: -8px;
-    margin: 0;
-    color: var(--border-c);
-    font-size: clamp(8rem, 22vw, 20rem);
-    font-weight: 800;
-    line-height: 0.8;
-    letter-spacing: -0.12em;
-    pointer-events: none;
-}
-.marketing-hero h1 {
-    max-width: 880px;
-    margin: 0;
-    font-size: clamp(3.5rem, 7vw, 7rem);
-    line-height: 0.96;
-    letter-spacing: -0.06em;
-    font-weight: 700;
-}
-.marketing-hero__intro {
-    max-width: 620px;
-    margin: 28px 0 28px;
-    color: var(--muted);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    line-height: 1.68;
-}
-.marketing-hero__note {
-    margin: 14px 0 0;
-    color: var(--faint);
-    font-size: 11px;
-}
-.marketing-sections {
-    padding: 88px 0 112px;
-    background: var(--bg-subtle);
-}
-.marketing-sections__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--border-c);
-    border-left: 1px solid var(--border-c);
-}
-.marketing-sections article {
-    position: relative;
-    min-height: 320px;
-    padding: 28px;
-    border-right: 1px solid var(--border-c);
-    border-bottom: 1px solid var(--border-c);
-    background: var(--surface);
-}
-.marketing-sections article > span {
-    color: var(--orange-text);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    font-weight: 600;
-}
-.marketing-sections h2 {
-    max-width: 280px;
-    margin: 80px 0 12px;
-    font-size: 28px;
-    line-height: 1.06;
-    letter-spacing: -0.05em;
-    font-weight: 700;
-}
-.marketing-sections p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.75;
-}
-.marketing-sections a,
-.marketing-close a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 20px;
-    color: var(--orange-text);
-    font-size: 12px;
-    font-weight: 600;
-}
-.marketing-close {
-    padding: 96px 0;
-    text-align: center;
-}
-.marketing-close .poc-shell {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
-.marketing-close h2 {
-    max-width: 720px;
-    margin: 22px auto 0;
-    font-size: clamp(2.5rem, 5.5vw, 5rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
-    font-weight: 700;
-}
 
 /* ─────────────────────────────────────────────────────────────────
    DARK THEME OVERRIDES
@@ -2718,9 +2588,6 @@ select {
 }
 [data-theme="dark"] .poc-scroll-progress {
     box-shadow: 0 0 18px rgba(240, 90, 0, 0.4);
-}
-[data-theme="dark"] .poc-hero__grid {
-    opacity: 0.5;
 }
 [data-theme="dark"] .poc-hero__mesh {
     background:
@@ -2836,9 +2703,6 @@ select {
 }
 [data-theme="dark"] .poc-press__metrics span {
     color: var(--ink-2);
-}
-[data-theme="dark"] .marketing-sections article {
-    background: var(--surface);
 }
 [data-theme="dark"] .poc-hero__brief {
     background: var(--surface);
@@ -3050,12 +2914,6 @@ select {
         top: auto;
     }
     .poc-press__grid {
-        grid-template-columns: 1fr;
-    }
-    .marketing-hero {
-        padding: 140px 0 80px;
-    }
-    .marketing-sections__grid {
         grid-template-columns: 1fr;
     }
 }

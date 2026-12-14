@@ -1,7 +1,7 @@
 {
   "generator": "scripts/prerender.mjs",
   "siteUrl": "https://lomonventures.com",
-  "routeCount": 21,
+  "routeCount": 42,
   "routes": [
     {
       "path": "/",
@@ -88,17 +88,115 @@
       }
     },
     {
-      "path": "/roastmysaas",
-      "url": "https://lomonventures.com/roastmysaas",
+      "path": "/work",
+      "url": "https://lomonventures.com/work",
       "locale": "en",
-      "page": "roastmysaas",
-      "file": "dist/roastmysaas/index.html",
-      "title": "RoastMySaas — blunt SaaS page audit | Lomon Ventures",
-      "description": "I review your positioning, landing page, offer, onboarding path, and trust signals so you know what is confusing buyers before spending more on traffic.",
+      "page": "work",
+      "file": "dist/work/index.html",
+      "title": "Work and case studies | Lomon Ventures",
+      "description": "Case studies from Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid and Hans Lucas. Real products, verified results.",
       "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
+        "en": "https://lomonventures.com/work",
+        "fr": "https://lomonventures.com/fr/work",
+        "it": "https://lomonventures.com/it/work"
+      }
+    },
+    {
+      "path": "/work/afocal",
+      "url": "https://lomonventures.com/work/afocal",
+      "locale": "en",
+      "page": "work/afocal",
+      "file": "dist/work/afocal/index.html",
+      "title": "AFOCAL case study | Lomon Ventures",
+      "description": "A national training network takes back control of its website, registrations and payments. A staff CRM, a registration API and a new WordPress catalog, built…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/afocal",
+        "fr": "https://lomonventures.com/fr/work/afocal",
+        "it": "https://lomonventures.com/it/work/afocal"
+      }
+    },
+    {
+      "path": "/work/mixologiq",
+      "url": "https://lomonventures.com/work/mixologiq",
+      "locale": "en",
+      "page": "work/mixologiq",
+      "file": "dist/work/mixologiq/index.html",
+      "title": "Mixologiq case study | Lomon Ventures",
+      "description": "Touchscreen controls and fleet reporting for connected cocktail machines. Two interfaces for one fleet: the screen on the machine, and the back office operat…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/mixologiq",
+        "fr": "https://lomonventures.com/fr/work/mixologiq",
+        "it": "https://lomonventures.com/it/work/mixologiq"
+      }
+    },
+    {
+      "path": "/work/a-meego",
+      "url": "https://lomonventures.com/work/a-meego",
+      "locale": "en",
+      "page": "work/a-meego",
+      "file": "dist/work/a-meego/index.html",
+      "title": "A-Meego case study | Lomon Ventures",
+      "description": "A CRM and website that follow a rental from first lead to lease expiry. Lead conversion, tenant records and signed leases connected, so a property's availabi…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/a-meego",
+        "fr": "https://lomonventures.com/fr/work/a-meego",
+        "it": "https://lomonventures.com/it/work/a-meego"
+      }
+    },
+    {
+      "path": "/work/est8",
+      "url": "https://lomonventures.com/work/est8",
+      "locale": "en",
+      "page": "work/est8",
+      "file": "dist/work/est8/index.html",
+      "title": "est8 case study | Lomon Ventures",
+      "description": "est8: the AI agent for real estate agents, designed, built and sold by us. Our own product. It answers leads, books viewings, updates the CRM and briefs ever…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/est8",
+        "fr": "https://lomonventures.com/fr/work/est8",
+        "it": "https://lomonventures.com/it/work/est8"
+      }
+    },
+    {
+      "path": "/work/dataflow",
+      "url": "https://lomonventures.com/work/dataflow",
+      "locale": "en",
+      "page": "work/dataflow",
+      "file": "dist/work/dataflow/index.html",
+      "title": "Dataflow case study | Lomon Ventures",
+      "description": "Editorial metadata and Content Credentials for photographers, from Lightroom to the agency. A metadata and provenance workflow that lets photographers delive…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/dataflow",
+        "fr": "https://lomonventures.com/fr/work/dataflow",
+        "it": "https://lomonventures.com/it/work/dataflow"
+      }
+    },
+    {
+      "path": "/work/listingvid",
+      "url": "https://lomonventures.com/work/listingvid",
+      "locale": "en",
+      "page": "work/listingvid",
+      "file": "dist/work/listingvid/index.html",
+      "title": "ListingVid case study | Lomon Ventures",
+      "description": "From property photos to listing videos, without a production step. A product that turns the photos agents already have into ready-to-post listing videos.",
+      "alternates": {
+        "en": "https://lomonventures.com/work/listingvid",
+        "fr": "https://lomonventures.com/fr/work/listingvid",
+        "it": "https://lomonventures.com/it/work/listingvid"
+      }
+    },
+    {
+      "path": "/work/hans-lucas",
+      "url": "https://lomonventures.com/work/hans-lucas",
+      "locale": "en",
+      "page": "work/hans-lucas",
+      "file": "dist/work/hans-lucas/index.html",
+      "title": "Hans Lucas &amp; Odyssey case study | Lomon Ventures",
+      "description": "Editorial tools, a mobile portfolio app and a new public site for a photography network. Work across a photo agency's editorial platform, its photographers'…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/hans-lucas",
+        "fr": "https://lomonventures.com/fr/work/hans-lucas",
+        "it": "https://lomonventures.com/it/work/hans-lucas"
       }
     },
     {
@@ -186,17 +284,115 @@
       }
     },
     {
-      "path": "/fr/roastmysaas",
-      "url": "https://lomonventures.com/fr/roastmysaas",
+      "path": "/fr/work",
+      "url": "https://lomonventures.com/fr/work",
       "locale": "fr",
-      "page": "roastmysaas",
-      "file": "dist/fr/roastmysaas/index.html",
-      "title": "RoastMySaas — audit SaaS sans détour | Lomon Ventures",
-      "description": "Je passe en revue votre positionnement, landing page, offre, onboarding et signaux de confiance pour comprendre ce qui bloque les acheteurs avant de dépenser…",
+      "page": "work",
+      "file": "dist/fr/work/index.html",
+      "title": "Réalisations et études de cas | Lomon Ventures",
+      "description": "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid et Hans Lucas. De vrais produits, des résultats vérifiés.",
       "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
+        "en": "https://lomonventures.com/work",
+        "fr": "https://lomonventures.com/fr/work",
+        "it": "https://lomonventures.com/it/work"
+      }
+    },
+    {
+      "path": "/fr/work/afocal",
+      "url": "https://lomonventures.com/fr/work/afocal",
+      "locale": "fr",
+      "page": "work/afocal",
+      "file": "dist/fr/work/afocal/index.html",
+      "title": "AFOCAL étude de cas | Lomon Ventures",
+      "description": "Un réseau national de formation reprend la main sur son site, ses inscriptions et ses paiements. Un CRM, une API d'inscription et un nouveau catalogue WordPr…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/afocal",
+        "fr": "https://lomonventures.com/fr/work/afocal",
+        "it": "https://lomonventures.com/it/work/afocal"
+      }
+    },
+    {
+      "path": "/fr/work/mixologiq",
+      "url": "https://lomonventures.com/fr/work/mixologiq",
+      "locale": "fr",
+      "page": "work/mixologiq",
+      "file": "dist/fr/work/mixologiq/index.html",
+      "title": "Mixologiq étude de cas | Lomon Ventures",
+      "description": "Interface tactile et reporting de flotte pour des machines à cocktails connectées. Deux interfaces pour une même flotte : l'écran de la machine, et le back-o…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/mixologiq",
+        "fr": "https://lomonventures.com/fr/work/mixologiq",
+        "it": "https://lomonventures.com/it/work/mixologiq"
+      }
+    },
+    {
+      "path": "/fr/work/a-meego",
+      "url": "https://lomonventures.com/fr/work/a-meego",
+      "locale": "fr",
+      "page": "work/a-meego",
+      "file": "dist/fr/work/a-meego/index.html",
+      "title": "A-Meego étude de cas | Lomon Ventures",
+      "description": "Un CRM et un site qui suivent une location du premier lead à la fin du bail. Conversion des leads, fiches locataires et baux signés reliés, pour que la dispo…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/a-meego",
+        "fr": "https://lomonventures.com/fr/work/a-meego",
+        "it": "https://lomonventures.com/it/work/a-meego"
+      }
+    },
+    {
+      "path": "/fr/work/est8",
+      "url": "https://lomonventures.com/fr/work/est8",
+      "locale": "fr",
+      "page": "work/est8",
+      "file": "dist/fr/work/est8/index.html",
+      "title": "est8 étude de cas | Lomon Ventures",
+      "description": "est8 : l'agent IA des agents immobiliers, conçu, construit et vendu par nous. Notre propre produit. Il répond aux leads, planifie les visites, met à jour le…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/est8",
+        "fr": "https://lomonventures.com/fr/work/est8",
+        "it": "https://lomonventures.com/it/work/est8"
+      }
+    },
+    {
+      "path": "/fr/work/dataflow",
+      "url": "https://lomonventures.com/fr/work/dataflow",
+      "locale": "fr",
+      "page": "work/dataflow",
+      "file": "dist/fr/work/dataflow/index.html",
+      "title": "Dataflow étude de cas | Lomon Ventures",
+      "description": "Métadonnées éditoriales et Content Credentials pour les photographes, de Lightroom à l'agence. Un workflow de métadonnées et de provenance pour livrer des im…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/dataflow",
+        "fr": "https://lomonventures.com/fr/work/dataflow",
+        "it": "https://lomonventures.com/it/work/dataflow"
+      }
+    },
+    {
+      "path": "/fr/work/listingvid",
+      "url": "https://lomonventures.com/fr/work/listingvid",
+      "locale": "fr",
+      "page": "work/listingvid",
+      "file": "dist/fr/work/listingvid/index.html",
+      "title": "ListingVid étude de cas | Lomon Ventures",
+      "description": "Des photos d'un bien à la vidéo d'annonce, sans étape de production. Un produit qui transforme les photos que les agents ont déjà en vidéos d'annonce prêtes…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/listingvid",
+        "fr": "https://lomonventures.com/fr/work/listingvid",
+        "it": "https://lomonventures.com/it/work/listingvid"
+      }
+    },
+    {
+      "path": "/fr/work/hans-lucas",
+      "url": "https://lomonventures.com/fr/work/hans-lucas",
+      "locale": "fr",
+      "page": "work/hans-lucas",
+      "file": "dist/fr/work/hans-lucas/index.html",
+      "title": "Hans Lucas &amp; Odyssey étude de cas | Lomon Ventures",
+      "description": "Outils éditoriaux, app mobile de portfolio et nouveau site public pour un réseau de photographes. Un travail sur la plateforme éditoriale d'une agence photo,…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/hans-lucas",
+        "fr": "https://lomonventures.com/fr/work/hans-lucas",
+        "it": "https://lomonventures.com/it/work/hans-lucas"
       }
     },
     {
@@ -284,17 +480,115 @@
       }
     },
     {
-      "path": "/it/roastmysaas",
-      "url": "https://lomonventures.com/it/roastmysaas",
+      "path": "/it/work",
+      "url": "https://lomonventures.com/it/work",
       "locale": "it",
-      "page": "roastmysaas",
-      "file": "dist/it/roastmysaas/index.html",
-      "title": "RoastMySaas — audit SaaS diretto | Lomon Ventures",
-      "description": "Rivedo posizionamento, landing page, offerta, onboarding e segnali di fiducia per capire cosa confonde i buyer prima di spendere ancora in traffico.",
+      "page": "work",
+      "file": "dist/it/work/index.html",
+      "title": "Progetti e casi studio | Lomon Ventures",
+      "description": "Casi studio di Lomon Ventures: AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid e Hans Lucas. Prodotti reali, risultati verificati.",
       "alternates": {
-        "en": "https://lomonventures.com/roastmysaas",
-        "fr": "https://lomonventures.com/fr/roastmysaas",
-        "it": "https://lomonventures.com/it/roastmysaas"
+        "en": "https://lomonventures.com/work",
+        "fr": "https://lomonventures.com/fr/work",
+        "it": "https://lomonventures.com/it/work"
+      }
+    },
+    {
+      "path": "/it/work/afocal",
+      "url": "https://lomonventures.com/it/work/afocal",
+      "locale": "it",
+      "page": "work/afocal",
+      "file": "dist/it/work/afocal/index.html",
+      "title": "AFOCAL caso studio | Lomon Ventures",
+      "description": "Una rete nazionale di formazione riprende il controllo del sito, delle iscrizioni e dei pagamenti. Un CRM, un'API di iscrizione e un nuovo catalogo WordPress…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/afocal",
+        "fr": "https://lomonventures.com/fr/work/afocal",
+        "it": "https://lomonventures.com/it/work/afocal"
+      }
+    },
+    {
+      "path": "/it/work/mixologiq",
+      "url": "https://lomonventures.com/it/work/mixologiq",
+      "locale": "it",
+      "page": "work/mixologiq",
+      "file": "dist/it/work/mixologiq/index.html",
+      "title": "Mixologiq caso studio | Lomon Ventures",
+      "description": "Controlli touch e report di flotta per macchine da cocktail connesse. Due interfacce per una flotta: lo schermo della macchina e il back office degli operato…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/mixologiq",
+        "fr": "https://lomonventures.com/fr/work/mixologiq",
+        "it": "https://lomonventures.com/it/work/mixologiq"
+      }
+    },
+    {
+      "path": "/it/work/a-meego",
+      "url": "https://lomonventures.com/it/work/a-meego",
+      "locale": "it",
+      "page": "work/a-meego",
+      "file": "dist/it/work/a-meego/index.html",
+      "title": "A-Meego caso studio | Lomon Ventures",
+      "description": "Un CRM e un sito che seguono un affitto dal primo lead alla scadenza del contratto. Conversione dei lead, schede inquilino e contratti firmati collegati, cos…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/a-meego",
+        "fr": "https://lomonventures.com/fr/work/a-meego",
+        "it": "https://lomonventures.com/it/work/a-meego"
+      }
+    },
+    {
+      "path": "/it/work/est8",
+      "url": "https://lomonventures.com/it/work/est8",
+      "locale": "it",
+      "page": "work/est8",
+      "file": "dist/it/work/est8/index.html",
+      "title": "est8 caso studio | Lomon Ventures",
+      "description": "est8: l'agente AI per gli agenti immobiliari, progettato, costruito e venduto da noi. Il nostro prodotto. Risponde ai lead, prenota le visite, aggiorna il CR…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/est8",
+        "fr": "https://lomonventures.com/fr/work/est8",
+        "it": "https://lomonventures.com/it/work/est8"
+      }
+    },
+    {
+      "path": "/it/work/dataflow",
+      "url": "https://lomonventures.com/it/work/dataflow",
+      "locale": "it",
+      "page": "work/dataflow",
+      "file": "dist/it/work/dataflow/index.html",
+      "title": "Dataflow caso studio | Lomon Ventures",
+      "description": "Metadati editoriali e Content Credentials per fotografi, da Lightroom all'agenzia. Un flusso di metadati e provenienza per consegnare immagini complete e fir…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/dataflow",
+        "fr": "https://lomonventures.com/fr/work/dataflow",
+        "it": "https://lomonventures.com/it/work/dataflow"
+      }
+    },
+    {
+      "path": "/it/work/listingvid",
+      "url": "https://lomonventures.com/it/work/listingvid",
+      "locale": "it",
+      "page": "work/listingvid",
+      "file": "dist/it/work/listingvid/index.html",
+      "title": "ListingVid caso studio | Lomon Ventures",
+      "description": "Dalle foto dell'immobile al video dell'annuncio, senza fase di produzione. Un prodotto che trasforma le foto che gli agenti hanno già in video pronti da pubb…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/listingvid",
+        "fr": "https://lomonventures.com/fr/work/listingvid",
+        "it": "https://lomonventures.com/it/work/listingvid"
+      }
+    },
+    {
+      "path": "/it/work/hans-lucas",
+      "url": "https://lomonventures.com/it/work/hans-lucas",
+      "locale": "it",
+      "page": "work/hans-lucas",
+      "file": "dist/it/work/hans-lucas/index.html",
+      "title": "Hans Lucas &amp; Odyssey caso studio | Lomon Ventures",
+      "description": "Strumenti editoriali, un'app mobile di portfolio e un nuovo sito pubblico per una rete di fotografi. Lavoro sulla piattaforma editoriale di un'agenzia fotogr…",
+      "alternates": {
+        "en": "https://lomonventures.com/work/hans-lucas",
+        "fr": "https://lomonventures.com/fr/work/hans-lucas",
+        "it": "https://lomonventures.com/it/work/hans-lucas"
       }
     }
   ]

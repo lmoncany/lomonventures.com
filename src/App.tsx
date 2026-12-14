@@ -2,6 +2,7 @@ import MarketingPage from "./components/MarketingPage";
 import Homepage from "./components/Homepage";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import NotFound from "./components/NotFound";
+import { CaseStudyPage, WorkIndex } from "./components/WorkPages";
 import { parsePath, type SiteRoute } from "./routes";
 
 export interface AppProps {
@@ -23,6 +24,10 @@ function App({ route: routeProp, notFound = false }: AppProps) {
       />
       {notFound ? (
         <NotFound locale={route.locale} />
+      ) : route.work === "index" ? (
+        <WorkIndex locale={route.locale} />
+      ) : route.work ? (
+        <CaseStudyPage locale={route.locale} slug={route.work} />
       ) : route.page ? (
         <MarketingPage locale={route.locale} pageKey={route.page} />
       ) : (

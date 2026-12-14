@@ -1,5 +1,6 @@
 import type { MarketingPageKey, SiteLocale } from "./siteContent";
 import { siteLocales } from "./siteContent";
+import { caseSlugs, type CaseSlug } from "./workContent";
 
 export const SITE_URL = "https://lomonventures.com";
 
@@ -9,7 +10,6 @@ export const marketingPageKeys: MarketingPageKey[] = [
   "offers",
   "about",
   "vibedoctor",
-  "roastmysaas",
 ];
 
 export interface SiteRoute {
@@ -17,6 +17,8 @@ export interface SiteRoute {
   path: string;
   locale: SiteLocale;
   page?: MarketingPageKey;
+  /** "index" for /work, or a case-study slug for /work/<slug>. */
+  work?: "index" | CaseSlug;
 }
 
 export function routePath(locale: SiteLocale, page?: MarketingPageKey) {
@@ -25,16 +27,35 @@ export function routePath(locale: SiteLocale, page?: MarketingPageKey) {
   return `${base}${leaf}` || "/";
 }
 
+export function workPath(locale: SiteLocale, slug?: CaseSlug) {
+  const base = locale === "en" ? "" : `/${locale}`;
+  return `${base}/work${slug ? `/${slug}` : ""}`;
+}
+
+/** The same route in another language. */
+export function translatePath(path: string, locale: SiteLocale) {
+  const bare = path.replace(/^\/(fr|it)(?=\/|$)/, "") || "/";
+  if (locale === "en") return bare;
+  return bare === "/" ? `/${locale}` : `/${locale}${bare}`;
+}
+
 /** Every URL the site exposes. Drives prerendering, the sitemap and hreflang. */
 export const siteRoutes: SiteRoute[] = siteLocales.flatMap((locale) => [
   { path: routePath(locale), locale },
   ...marketingPageKeys.map((page) => ({ path: routePath(locale, page), locale, page })),
+  { path: workPath(locale), locale, work: "index" as const },
+  ...caseSlugs.map((slug) => ({ path: workPath(locale, slug), locale, work: slug })),
 ]);
 
 /** Parse a pathname into a route. Unknown marketing pages fall back to the locale homepage. */
 export function parsePath(pathname: string): SiteRoute {
   const parts = pathname.split("/").filter(Boolean);
   const locale: SiteLocale = parts[0] === "fr" || parts[0] === "it" ? (parts.shift() as SiteLocale) : "en";
+  if (parts[0] === "work") {
+    const slug = caseSlugs.find((item) => item === parts[1]);
+    if (!parts[1]) return { path: workPath(locale), locale, work: "index" };
+    if (slug) return { path: workPath(locale, slug), locale, work: slug };
+  }
   const candidate = parts[0] as MarketingPageKey | undefined;
   const page = candidate && marketingPageKeys.includes(candidate) ? candidate : undefined;
   return { path: routePath(locale, page), locale, page };

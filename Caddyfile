@@ -32,6 +32,10 @@
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 
+	# RoastMySaas was retired in Dec 2026: send old links to the offers page.
+	@retiredOffer path_regexp retired ^/(fr/|it/)?roastmysaas/?$
+	redir @retiredOffer /{re.retired.1}offers 301
+
 	# Railpack fills in the absolute output directory (/app/dist).
 	root * {{.DIST_DIR}}
 
