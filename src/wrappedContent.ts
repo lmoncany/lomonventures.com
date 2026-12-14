@@ -17,6 +17,7 @@ export const thanked: { name: string; logo?: string; width?: number; slug?: Case
 	{ name: "AFOCAL", logo: "/logos/clients/afocal.webp", width: 269, slug: "afocal" },
 	{ name: "ALL IN APPLI" },
 	{ name: "Dataflow", logo: "/logos/clients/dataflow.webp", width: 626, slug: "dataflow" },
+	{ name: "Emma Intuition", url: "https://www.emma-intuition.com/" },
 	{ name: "Hans Lucas", logo: "/logos/clients/hans-lucas.webp", width: 414, slug: "hans-lucas" },
 	{ name: "Mixologiq", logo: "/logos/clients/mixologiq.webp", width: 511, slug: "mixologiq" },
 	{ name: "Odyssey", logo: "/logos/clients/odyssey.webp", width: 445, slug: "odyssey" },
@@ -38,7 +39,7 @@ export const figures: { value: number; display?: L; suffix?: string; prefix?: st
 	{ value: 1, label: { en: "new app on the App Store and Google Play", fr: "nouvelle application sur l'App Store et Google Play", it: "nuova app sull'App Store e su Google Play" }, confirmed: true },
 	{ value: 0, display: { en: "C2PA", fr: "C2PA", it: "C2PA" }, label: { en: "certification for a photo platform", fr: "certification obtenue pour une plateforme photo", it: "certificazione ottenuta per una piattaforma foto" }, confirmed: true },
 	{ value: 32, label: { en: "products and tools we worked on", fr: "produits et outils sur lesquels nous avons travaillé", it: "prodotti e strumenti su cui abbiamo lavorato" }, confirmed: true },
-	{ value: 9, label: { en: "client teams", fr: "équipes clientes", it: "team clienti" }, confirmed: true },
+	{ value: 10, label: { en: "client teams", fr: "équipes clientes", it: "team clienti" }, confirmed: true },
 ];
 
 /** One moment per team we worked with (est8 is our own). Background image from the case study. */
@@ -237,6 +238,16 @@ export const awards: { stat: string | L; category: L; title: L; text: L }[] = [
 		},
 	},
 	{
+		stat: "RTR",
+		category: { en: "E-learning", fr: "Formation", it: "Formazione" },
+		title: { en: "First Online Course", fr: "Première formation en ligne", it: "Primo corso online" },
+		text: {
+			en: "The first online course for the RTR method: 21 days and five modules, to follow from home at your own pace.",
+			fr: "La première formation en ligne de la méthode RTR : 21 jours, cinq modules, à suivre de chez soi et à son rythme.",
+			it: "Il primo corso online del metodo RTR: 21 giorni e cinque moduli, da seguire da casa al proprio ritmo.",
+		},
+	},
+	{
 		stat: "LIVE",
 		category: { en: "Stage", fr: "Scène", it: "Palco" },
 		title: { en: "On Air", fr: "À l'antenne", it: "In onda" },
@@ -337,7 +348,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: our year in review",
 		seoDescription:
-			"Lomon Ventures' 2026 in review: 9 clients to thank, 8 projects told as case studies, 112,136 records moved safely, a webinar on managing with AI, and a SaaS of our own.",
+			"Lomon Ventures' 2026 in review: 10 clients to thank, 8 projects told as case studies, 112,136 records moved safely, a webinar on managing with AI, and a SaaS of our own.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Our year,",
 		titleWords: ["played back.", "built together.", "shipped.", "shared."],
@@ -387,7 +398,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped : notre année en revue",
 		seoDescription:
-			"L'année 2026 de Lomon Ventures : 9 clients à remercier, 8 études de cas, 112 136 dossiers transférés en toute sécurité, un webinaire sur le management avec l'IA et notre propre SaaS.",
+			"L'année 2026 de Lomon Ventures : 10 clients à remercier, 8 études de cas, 112 136 dossiers transférés en toute sécurité, un webinaire sur le management avec l'IA et notre propre SaaS.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Notre année,",
 		titleWords: ["en replay.", "construite ensemble.", "livrée.", "partagée."],
@@ -398,7 +409,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		scroll: "Faites défiler",
 		chapters: ["Intro", "En chiffres", "Merci", "Moments", "Trophées", "Webinaire", "2027"],
 		thanksLead: "Merci",
-		thanksTitle: "À toutes nos équipes de 2026.",
+		thanksTitle: "À tous nos partenaires de 2026.",
 		awardsLead: "Les trophées 2026",
 		awardsWinner: "Lauréat",
 		awardsHint: "Continuez à défiler : les trophées défilent.",
@@ -437,7 +448,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		nav: "2026 Wrapped",
 		seoTitle: "2026 Wrapped: il nostro anno in rassegna",
 		seoDescription:
-			"Il 2026 di Lomon Ventures: 9 clienti da ringraziare, 8 casi studio, 112.136 pratiche trasferite in sicurezza, un webinar sul management con l'IA e un SaaS tutto nostro.",
+			"Il 2026 di Lomon Ventures: 10 clienti da ringraziare, 8 casi studio, 112.136 pratiche trasferite in sicurezza, un webinar sul management con l'IA e un SaaS tutto nostro.",
 		kicker: "Lomon Ventures · 2026 Wrapped",
 		title: "Il nostro anno,",
 		titleWords: ["in replay.", "costruito insieme.", "consegnato.", "condiviso."],
