@@ -1,13 +1,13 @@
-import { MotionConfig, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { MotionConfig, animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import BrandMark from "./BrandMark";
-import { BlurText, ClickSpark, DecryptedText, Particles, RotatingText, ScrollScene, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
+import { BlurText, ClickSpark, Particles, RotatingText, ScrollVelocity, ShinyText, SpotlightTiltCard } from "./wrapped/fx";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { siteLocales, type SiteLocale } from "../siteContent";
 import { SITE_URL, routePath, workPath, wrappedPath } from "../routes";
-import { talks, thanked, wrappedCopy, wrappedFigures } from "../wrappedContent";
+import { figures, moments, talks, thanked, wrappedCheckoutUrl, wrappedCopy } from "../wrappedContent";
 
-const allChapters = ["wr-intro", "wr-commits", "wr-thanks", "wr-records", "wr-milestones", "wr-stage", "wr-outro"] as const;
+const allChapters = ["wr-intro", "wr-numbers", "wr-thanks", "wr-moments", "wr-stage", "wr-outro"] as const;
 type ChapterId = (typeof allChapters)[number];
 /** Only confirmed talks are shown; the "On stage" chapter is hidden until there is one. */
 const shownTalks = talks.filter((talk) => talk.confirmed);
@@ -150,11 +150,110 @@ function EndCards({ locale }: { locale: SiteLocale }) {
 			<SpotlightTiltCard className="wr-end__card wr-end__card--hot">
 				<p className="wr-end__title">{w.ownTitle}</p>
 				<p className="wr-end__body">{w.ownBody}</p>
-				<a className="wr-btn wr-btn--ink" href={waLink(w.ownMessage)} target="_blank" rel="noreferrer">
+				<p className="wr-end__price">{w.ownPrice}</p>
+				<a className="wr-btn wr-btn--ink" href={wrappedCheckoutUrl || waLink(w.ownMessage)}>
 					{w.ownLabel} <Icon name="arrowRight" className="h-4 w-4" />
 				</a>
 			</SpotlightTiltCard>
 		</div>
+	);
+}
+
+/** Shown after a Stripe payment (Stripe redirects to /wrapped?paid=1). Read after mount so the prerendered markup is unchanged. */
+function PaidBanner({ locale }: { locale: SiteLocale }) {
+	const w = wrappedCopy[locale];
+	const [paid, setPaid] = useState(false);
+	useEffect(() => {
+		setPaid(new URLSearchParams(window.location.search).get("paid") === "1");
+	}, []);
+	if (!paid) return null;
+	return (
+		<motion.div className="wr-paid" role="status" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+			<strong>{w.paidTitle}</strong>
+			<span>{w.paidBody}</span>
+			<button type="button" aria-label={w.close} onClick={() => setPaid(false)}>
+				×
+			</button>
+		</motion.div>
+	);
+}
+
+/** Case-study screenshots drifting behind a chapter at low opacity, with a little parallax. */
+function BgShots({ images }: { images: string[] }) {
+	const ref = useRef<HTMLDivElement>(null);
+	const reduce = useReducedMotion();
+	const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+	const yA = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [80, -80]);
+	const yB = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-40, 120]);
+	return (
+		<div ref={ref} className="wr-bgshots" aria-hidden="true">
+			{images.map((src, index) => (
+				<motion.img key={src} src={src} alt="" loading="lazy" decoding="async" className={`wr-bgshots__img wr-bgshots__img--${index}`} style={{ y: index % 2 ? yB : yA }} />
+			))}
+		</div>
+	);
+}
+
+/** One moment per team: a horizontal reel driven by vertical scroll on wide screens. */
+function Moments({ locale }: { locale: SiteLocale }) {
+	const w = wrappedCopy[locale];
+	const outer = useRef<HTMLElement>(null);
+	const track = useRef<HTMLDivElement>(null);
+	const reduce = useReducedMotion();
+	const [distance, setDistance] = useState(0);
+	useEffect(() => {
+		const measure = () => {
+			const node = track.current;
+			if (!node) return;
+			const wide = window.matchMedia("(min-width: 900px)").matches;
+			setDistance(wide && !reduce ? Math.max(0, node.scrollWidth - window.innerWidth + 80) : 0);
+		};
+		measure();
+		window.addEventListener("resize", measure);
+		return () => window.removeEventListener("resize", measure);
+	}, [reduce]);
+	const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
+	const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+	return (
+		<section id="wr-moments" ref={outer} className="wr-moments" style={distance ? { height: `calc(100svh + ${distance}px)` } : undefined}>
+			<div className="wr-moments__sticky">
+				<div className="wr-shell">
+					<motion.p className="wr-kicker" {...rise()}>
+						{w.milestonesLead}
+					</motion.p>
+					<h2 className="wr-title">
+						<BlurText text={w.milestonesTitle} />
+					</h2>
+				</div>
+				<motion.div ref={track} className="wr-moments__track" style={{ x }}>
+					{moments.map((moment, index) => (
+						<motion.article
+							key={moment.slug}
+							className="wr-moment"
+							initial={{ opacity: 0, y: 50, rotate: index % 2 ? 2 : -2 }}
+							whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+							viewport={{ once: true, amount: 0.3 }}
+							transition={{ type: "spring", stiffness: 160, damping: 20, delay: Math.min(index, 3) * 0.08 }}
+						>
+							<SpotlightTiltCard className="wr-moment__inner">
+								<img className="wr-moment__bg" src={moment.image} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+								<span className="wr-moment__num" aria-hidden="true">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<span className="wr-moment__logo">
+									{moment.logo ? <img src={moment.logo} alt={moment.name} width={moment.width} height={120} loading="lazy" decoding="async" /> : <strong>{moment.name}</strong>}
+								</span>
+								<p className="wr-moment__text">{moment.text[locale]}</p>
+								<a className="wr-moment__link" href={workPath(locale, moment.slug)}>
+									<span className="sr-only">{moment.name}: </span>
+									{w.momentLink} <Icon name="arrowRight" className="h-4 w-4" />
+								</a>
+							</SpotlightTiltCard>
+						</motion.article>
+					))}
+				</motion.div>
+			</div>
+		</section>
 	);
 }
 
@@ -193,6 +292,8 @@ function ScrollProgress() {
 export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 	const w = wrappedCopy[locale];
 	const marquee = thanked.map((p) => p.name);
+	// Placeholder tiles render only in a preview build (VITE_WRAPPED_PREVIEW=1), never on the live site.
+	const shownFigures = figures.filter((figure) => figure.confirmed || import.meta.env.VITE_WRAPPED_PREVIEW === "1");
 
 	return (
 		<MotionConfig reducedMotion="user">
@@ -200,6 +301,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 			<main className="wr">
 				<ScrollProgress />
 				<TopBar locale={locale} close={w.close} />
+				<PaidBanner locale={locale} />
 				<ChapterRail labels={w.chapters} />
 
 				{/* 01 Intro */}
@@ -210,6 +312,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<span />
 					</div>
 					<Particles />
+					<BgShots images={["/images/afocal-home.webp", "/images/hans-lucas-app.webp", "/images/odyssey-home.webp", "/images/a-meego-screenshot.webp"]} />
 					<div className="wr-shell">
 						<motion.p className="wr-kicker" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
 							<ShinyText>{w.kicker}</ShinyText>
@@ -230,7 +333,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 							</motion.span>
 						</h1>
 						<BlurText as="p" className="wr-lede" text={w.intro} delay={0.5} stagger={0.03} />
-						<a className="wr-scroll" href="#wr-commits">
+						<a className="wr-scroll" href="#wr-numbers">
 							<span>{w.scroll}</span>
 							<Icon name="arrowRight" className="h-4 w-4 wr-scroll__icon" />
 						</a>
@@ -239,24 +342,42 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 
 				<ScrollVelocity rows={[w.tickerA, marquee.join(" ✦ ") + " ✦ "]} />
 
-				{/* 02 Commits */}
-				<section id="wr-commits" className="wr-chapter wr-commits">
-					<Particles count={60} />
-					<ScrollScene className="wr-shell wr-center">
+				{/* 02 Numbers: no client named */}
+				<section id="wr-numbers" className="wr-chapter wr-numbers">
+					<BgShots images={["/images/dataflow-home.webp", "/images/mixologiq-screenshot.webp", "/images/est8-app.webp"]} />
+					<div className="wr-shell">
 						<motion.p className="wr-kicker" {...rise()}>
-							{w.commitsLead}
+							{w.numbersLead}
 						</motion.p>
-						<motion.p className="wr-giant wr-giant--flow" {...rise(0.1)}>
-							<CountUp value={wrappedFigures.commits} locale={locale} />
-						</motion.p>
-						<h2 className="wr-giant__label">
-							<BlurText text={w.commitsLabel} delay={0.3} />
+						<h2 className="wr-title">
+							<BlurText text={w.numbersTitle} />
 						</h2>
-						<motion.p className="wr-note" {...rise(0.3)}>
-							{w.commitsNote}
-						</motion.p>
-					</ScrollScene>
-					<div className="wr-ring" aria-hidden="true" />
+						<div className="wr-figures">
+							{shownFigures.map((figure, index) => (
+								<motion.div
+									key={figure.label.en}
+									className={`wr-figure${index === 0 ? " wr-figure--hero" : ""}${figure.confirmed ? "" : " wr-figure--placeholder"}`}
+									initial={{ opacity: 0, y: 40, scale: 0.94 }}
+									whileInView={{ opacity: 1, y: 0, scale: 1 }}
+									viewport={{ once: true, amount: 0.35 }}
+									transition={{ type: "spring", stiffness: 180, damping: 20, delay: (index % 3) * 0.08 }}
+								>
+									<SpotlightTiltCard className="wr-figure__inner">
+										<p className={`wr-figure__value${index === 0 ? " wr-giant--flow" : ""}`}>
+											{figure.display ?? (
+												<>
+													{figure.prefix}
+													<CountUp value={figure.value} locale={locale} duration={index === 0 ? 2 : 1.4} />
+													{figure.suffix}
+												</>
+											)}
+										</p>
+										<p className="wr-figure__label">{figure.label[locale]}</p>
+									</SpotlightTiltCard>
+								</motion.div>
+							))}
+						</div>
+					</div>
 				</section>
 
 				{/* 03 Thank you */}
@@ -320,54 +441,8 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 					</div>
 				</section>
 
-				{/* 04 Biggest import */}
-				<section id="wr-records" className="wr-chapter wr-records">
-					<ScrollScene className="wr-shell wr-center">
-						<motion.p className="wr-kicker wr-kicker--ink" {...rise()}>
-							{w.recordsLead}
-						</motion.p>
-						<motion.p className="wr-giant wr-giant--ink" {...rise(0.1)}>
-							<CountUp value={wrappedFigures.afocalRecords} locale={locale} duration={2.2} />
-						</motion.p>
-						<h2 className="wr-giant__label wr-giant__label--ink">
-							<BlurText text={w.recordsLabel} delay={0.3} stagger={0.05} />
-						</h2>
-						<motion.p className="wr-note wr-note--ink" {...rise(0.3)}>
-							{w.recordsNote}
-						</motion.p>
-						<motion.a className="wr-pill wr-pill--ink" href={workPath(locale, "afocal")} {...rise(0.4)}>
-							AFOCAL <Icon name="arrowRight" className="h-4 w-4" />
-						</motion.a>
-					</ScrollScene>
-				</section>
-
-				{/* 05 Milestones */}
-				<section id="wr-milestones" className="wr-chapter wr-milestones">
-					<div className="wr-shell">
-						<motion.p className="wr-kicker" {...rise()}>
-							{w.milestonesLead}
-						</motion.p>
-						<h2 className="wr-title">
-							<BlurText text={w.milestonesTitle} />
-						</h2>
-						<ul className="wr-cards">
-							{w.milestones.map((item, index) => (
-								<motion.li key={item.value} className="wr-card" {...rise(0.08 * index)}>
-									<SpotlightTiltCard className="wr-card__inner">
-										<a href={workPath(locale, item.slug)}>
-											<span className="wr-card__project">{item.project}</span>
-											<strong>
-												<DecryptedText text={item.value} />
-											</strong>
-											<span className="wr-card__label">{item.label}</span>
-											<Icon name="arrowRight" className="h-5 w-5 wr-card__arrow" />
-										</a>
-									</SpotlightTiltCard>
-								</motion.li>
-							))}
-						</ul>
-					</div>
-				</section>
+				{/* 04 One moment per team */}
+				<Moments locale={locale} />
 
 				{/* 06 On stage */}
 				{shownTalks.length > 0 ? (
@@ -421,6 +496,7 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<span />
 					</div>
 					<Particles count={70} />
+					<BgShots images={["/images/listingvid-home.webp", "/images/afocal-catalog.webp"]} />
 					<div className="wr-shell wr-center">
 						<motion.p className="wr-kicker" {...rise()}>
 							{w.outroKicker}
@@ -439,20 +515,6 @@ export default function WrappedPage({ locale }: { locale: SiteLocale }) {
 						<motion.p className="wr-lede" {...rise(0.2)}>
 							{w.outroBody}
 						</motion.p>
-						<motion.dl className="wr-stats" {...rise(0.22)}>
-							{w.outroStats.map(([value, label], index) => (
-								<motion.div
-									key={label}
-									initial={{ opacity: 0, scale: 0.6 }}
-									whileInView={{ opacity: 1, scale: 1 }}
-									viewport={{ once: true, amount: 0.6 }}
-									transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.3 + index * 0.1 }}
-								>
-									<dt>{value}</dt>
-									<dd>{label}</dd>
-								</motion.div>
-							))}
-						</motion.dl>
 						<EndCards locale={locale} />
 						<a className="wr-pill wr-pill--quiet" href={workPath(locale)}>
 							{w.seeWork} <Icon name="arrowRight" className="h-4 w-4" />

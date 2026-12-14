@@ -10,6 +10,9 @@
   --wr-line: #2a2731;
   --wr-ink: #f6f3f8;
   --wr-mute: #b4afbd;
+  /* Brand orange for large numbers; the lighter tone for small text on dark (AA). */
+  --wr-hot: #ff6b1a;
+  --wr-chrome: linear-gradient(100deg, #8d8896 6%, #e4e1e8 28%, #ffffff 44%, #ffb27d 54%, #ff6b1a 68%, #d9d6df 86%, #8d8896 98%);
   --wr-accent: #ff6b1a;
   --wr-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -46,6 +49,24 @@
   justify-content: center;
   padding: clamp(72px, 11vw, 140px) 0;
   overflow: hidden;
+}
+
+/* Dark page, light cards: every card re-scopes the palette to the light set. */
+.wr-figure__inner,
+.wr-moment__inner,
+.wr-talk,
+.wr-end__card,
+.wr-topbar,
+.wr-paid,
+.wr-rail__label {
+  --wr-bg: #fbfafc;
+  --wr-bg-2: #f2f0f4;
+  --wr-line: #e2dee7;
+  --wr-ink: #16151a;
+  --wr-mute: #57535f;
+  --wr-hot: #f05a00;
+  --wr-accent: #b84400;
+  color: var(--wr-ink);
 }
 
 .wr-chapter + .wr-chapter {
@@ -101,7 +122,7 @@
   height: 8px;
   flex: none;
   border-radius: 999px;
-  background: #6f6a78;
+  background: #b9b4c0;
   transition: transform 0.3s var(--wr-ease), background 0.3s;
 }
 
@@ -225,7 +246,7 @@
   line-height: 0.82;
   font-weight: 800;
   letter-spacing: -0.07em;
-  background: linear-gradient(100deg, #fff 10%, #ffb27d 45%, var(--wr-accent) 70%, #ff3d6e 100%);
+  background: var(--wr-chrome);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -275,8 +296,8 @@
   position: absolute;
   inset: -10%;
   z-index: -1;
-  filter: blur(70px);
-  opacity: 0.55;
+  filter: blur(80px);
+  opacity: 0.28;
 }
 
 .wr-aurora span {
@@ -314,7 +335,7 @@
 }
 
 .wr-aurora--soft {
-  opacity: 0.32;
+  opacity: 0.18;
 }
 
 /* ── 02 Commits ──────────────────────────────────────────────────── */
@@ -396,7 +417,8 @@
   background: #fff;
   color: var(--hp-ink);
   text-decoration: none;
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--wr-line);
+  box-shadow: 0 14px 34px -18px rgba(22, 21, 26, 0.35);
   animation: wr-bob 4.2s ease-in-out infinite;
   transition: transform 0.35s var(--wr-ease), box-shadow 0.35s;
 }
@@ -431,7 +453,7 @@ a.wr-logos__tile:hover {
 
 .wr-thanks__wish .fx-blur__word {
   padding-bottom: 0.08em;
-  background: linear-gradient(90deg, #ffb27d, #ff6b1a 60%, #ff3d6e);
+  background: linear-gradient(90deg, #f05a00, #e0306a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -663,7 +685,8 @@ a.wr-logos__tile:hover {
   padding: clamp(24px, 3vw, 36px);
   border-radius: var(--hp-radius);
   border: 1px solid var(--wr-line);
-  background: linear-gradient(160deg, #1b1920, #131116);
+  background: linear-gradient(160deg, #ffffff, #f4f2f6);
+  box-shadow: 0 20px 50px -30px rgba(22, 21, 26, 0.35);
   color: var(--wr-ink);
   text-decoration: none;
   overflow: hidden;
@@ -683,7 +706,7 @@ a.wr-logos__tile:hover {
 
 .wr-card a:hover {
   transform: translateY(-4px);
-  border-color: #4a4552;
+  border-color: #c9c4cf;
 }
 
 .wr-card a:hover::after {
@@ -729,7 +752,7 @@ a.wr-logos__tile:hover {
 /* ── 06 On stage ─────────────────────────────────────────────────── */
 .wr-stage {
   background:
-    radial-gradient(70% 60% at 50% 120%, rgba(123, 92, 255, 0.22), transparent 70%),
+    radial-gradient(70% 60% at 50% 120%, rgba(123, 92, 255, 0.1), transparent 70%),
     var(--wr-bg);
 }
 
@@ -892,8 +915,9 @@ a.wr-logos__tile:hover {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(14, 13, 17, 0.6);
+  border: 1px solid rgba(22, 21, 26, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 24px -16px rgba(22, 21, 26, 0.4);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: var(--wr-ink);
@@ -938,7 +962,7 @@ a.wr-logos__tile:hover {
 
 .wr-topbar__close:hover,
 .wr-topbar__brand:hover {
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(22, 21, 26, 0.3);
 }
 
 @media (max-width: 520px) {
@@ -949,7 +973,7 @@ a.wr-logos__tile:hover {
 
 .wr-giant--flow {
   padding-inline: 0.08em;
-  background: linear-gradient(90deg, #ff6b1a, #ffb27d, #ff3d6e, #ff6b1a);
+  background: linear-gradient(90deg, #f05a00, #e0306a, #f05a00, #c2410c);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -964,7 +988,7 @@ a.wr-logos__tile:hover {
 
 .fx-shiny {
   padding-right: 0.06em;
-  background: linear-gradient(110deg, var(--wr-accent) 40%, #ffe2cf 50%, var(--wr-accent) 60%);
+  background: linear-gradient(110deg, var(--wr-accent) 40%, #ffb27d 50%, var(--wr-accent) 60%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -984,7 +1008,7 @@ a.wr-logos__tile:hover {
   padding-right: 0.08em;
   display: inline-block;
   white-space: nowrap;
-  background: linear-gradient(90deg, #ff8a3d, #ff3d6e);
+  background: linear-gradient(90deg, #f05a00, #e0306a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1025,7 +1049,7 @@ a.wr-logos__tile:hover {
 
 .fx-velocity__row:nth-child(2) .fx-velocity__track span {
   color: transparent;
-  -webkit-text-stroke: 1.2px #8b8594;
+  -webkit-text-stroke: 1.2px #9a96a3;
 }
 
 .fx-particles {
@@ -1060,13 +1084,324 @@ a.wr-logos__tile:hover {
   z-index: 2;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 138, 61, 0.18), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 90, 0, 0.12), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s;
 }
 
 .fx-spot:hover::before {
   opacity: 1;
+}
+
+/* ── Light theme additions (v5) ────────────────────────────────── */
+.wr-giant,
+.wr-card strong,
+.wr-stats dt,
+.wr-rail a[aria-current="step"] .wr-rail__dot {
+  color: var(--wr-hot);
+}
+
+.wr-rail a[aria-current="step"] .wr-rail__dot {
+  background: var(--wr-hot);
+}
+
+.wr-intro {
+  background:
+    radial-gradient(80% 60% at 50% 0%, #1f1c26, transparent 70%),
+    linear-gradient(180deg, #0e0d11, #131118);
+}
+
+/* Faint case-study screenshots behind a chapter */
+.wr-bgshots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wr-bgshots__img {
+  position: absolute;
+  width: min(520px, 46vw);
+  border-radius: 18px;
+  opacity: 0.1;
+  filter: grayscale(0.5) blur(1.5px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.wr-bgshots__img--0 { left: -4%; top: 8%; rotate: -6deg; }
+.wr-bgshots__img--1 { right: -6%; top: 18%; rotate: 5deg; }
+.wr-bgshots__img--2 { left: 14%; bottom: -6%; rotate: 3deg; }
+.wr-bgshots__img--3 { right: 10%; bottom: -10%; rotate: -4deg; }
+
+/* 2026 in numbers */
+.wr-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .wr-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .wr-figures {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wr-figure--hero {
+  grid-column: 1 / -1;
+}
+
+.wr-figure__inner {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  min-height: 190px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--wr-line);
+  background: linear-gradient(160deg, #ffffff, #f4f2f6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px -34px rgba(22, 21, 26, 0.45);
+}
+
+.wr-figure--hero .wr-figure__inner {
+  min-height: 260px;
+  background:
+    radial-gradient(60% 80% at 90% 10%, rgba(240, 90, 0, 0.14), transparent 70%),
+    linear-gradient(160deg, #ffffff, #f4f2f6);
+}
+
+.wr-figure__value {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--wr-ink);
+}
+
+.wr-figure--hero .wr-figure__value {
+  font-size: clamp(80px, 15vw, 200px);
+  letter-spacing: -0.065em;
+}
+
+.wr-figure__label {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--wr-mute);
+}
+
+.wr-figure--hero .wr-figure__label {
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--wr-ink);
+  font-weight: 600;
+}
+
+.wr-figure--placeholder .wr-figure__inner {
+  border-style: dashed;
+  border-color: var(--wr-hot);
+}
+
+/* One moment per team: horizontal reel */
+.wr-moments {
+  position: relative;
+  border-top: 1px solid var(--wr-line);
+  background: linear-gradient(180deg, var(--wr-bg-2), var(--wr-bg));
+}
+
+.wr-moments__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(72px, 9vw, 110px) 0;
+  overflow: hidden;
+}
+
+.wr-moments__track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  padding-left: max(20px, calc((100vw - 1120px) / 2));
+  padding-right: 40px;
+}
+
+.wr-moment {
+  width: min(420px, 82vw);
+  flex: none;
+}
+
+.wr-moment__inner {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 16px;
+  height: min(460px, 62svh);
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid var(--wr-line);
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(22, 21, 26, 0.5);
+}
+
+.wr-moment__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.14;
+  transition: opacity 0.5s, transform 0.8s var(--wr-ease);
+}
+
+.wr-moment__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 55%, #fff 100%);
+}
+
+.wr-moment__inner:hover .wr-moment__bg {
+  opacity: 0.26;
+  transform: scale(1.05);
+}
+
+.wr-moment__inner > :not(.wr-moment__bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.wr-moment__num {
+  position: absolute !important;
+  top: 22px;
+  right: 26px;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9c4cf;
+}
+
+.wr-moment__logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.wr-moment__logo img {
+  max-height: 56px;
+  max-width: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.wr-moment__logo strong {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+
+.wr-moment__text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--wr-ink);
+}
+
+.wr-moment__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--wr-accent);
+  text-decoration: none;
+}
+
+.wr-moment__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 899px) {
+  .wr-moments {
+    height: auto !important;
+  }
+
+  .wr-moments__sticky {
+    position: relative;
+    min-height: 0;
+  }
+
+  .wr-moments__track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    transform: none !important;
+  }
+
+  .wr-moment {
+    scroll-snap-align: start;
+  }
+}
+
+.wr-end__price {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.wr-paid {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  width: min(560px, calc(100% - 32px));
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--wr-ink);
+  color: #fff;
+  box-shadow: 0 24px 60px -24px rgba(22, 21, 26, 0.6);
+}
+
+.wr-paid span {
+  grid-column: 1;
+  font-size: 14.5px;
+  color: #d9d6df;
+}
+
+.wr-paid button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
 }
 
 /* ── Keyframes ───────────────────────────────────────────────────── */
@@ -1136,4 +1471,18 @@ a.wr-logos__tile:hover {
   .wr-card a:hover {
     transform: none;
   }
+}
+
+/* Light cards on the dark page (kept last so it wins over the base rules). */
+.wr-talk,
+.wr-end__card:not(.wr-end__card--hot) {
+  background: linear-gradient(160deg, #ffffff, #f2f0f4);
+  border-color: transparent;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+
+.wr-figure__inner,
+.wr-moment__inner {
+  border-color: transparent;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
 }
