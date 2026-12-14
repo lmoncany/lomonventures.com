@@ -1,0 +1,219 @@
+import type { SiteLocale } from "./siteContent";
+import type { CaseSlug } from "./workContent";
+
+/**
+ * "2026 Wrapped": the studio's year in review at /wrapped.
+ * Sources: the 2026 portfolio inventory (git histories, Jan 1 – Dec 14, 2026)
+ * and the verified figures already used on the case-study pages.
+ * No traffic, adoption, revenue or time-saved figures.
+ */
+
+type L = Record<SiteLocale, string>;
+
+export const wrappedFigures = {
+	commits: 2793,
+	repos: 32,
+	afocalRecords: 112136,
+	caseStudies: 7,
+};
+
+/** Loïc's own 2026 commits per case-study project (same numbers as the case pages). */
+export const topProjects: { name: string; slug: CaseSlug; commits: number }[] = [
+	{ name: "Mixologiq", slug: "mixologiq", commits: 913 },
+	{ name: "Dataflow", slug: "dataflow", commits: 560 },
+	{ name: "ListingVid", slug: "listingvid", commits: 484 },
+	{ name: "AFOCAL", slug: "afocal", commits: 277 },
+	{ name: "est8", slug: "est8", commits: 276 },
+	{ name: "Hans Lucas", slug: "hans-lucas", commits: 202 },
+	{ name: "A-Meego", slug: "a-meego", commits: 89 },
+];
+
+export interface Talk {
+	/** Shown only once Loïc has confirmed the details. */
+	confirmed: boolean;
+	title: L;
+	host: string;
+	date: L;
+	format: L;
+	url?: string;
+}
+
+/** Talks and webinars of 2026. Details pending from Loïc. */
+export const talks: Talk[] = [
+	{
+		confirmed: false,
+		title: { en: "Webinar title to confirm", fr: "Titre du webinaire à confirmer", it: "Titolo del webinar da confermare" },
+		host: "Host to confirm",
+		date: { en: "2026", fr: "2026", it: "2026" },
+		format: { en: "Webinar · Speaker", fr: "Webinaire · Intervenant", it: "Webinar · Relatore" },
+	},
+];
+
+export interface WrappedCopy {
+	nav: string;
+	seoTitle: string;
+	seoDescription: string;
+	kicker: string;
+	title: string;
+	titleAccent: string;
+	intro: string;
+	scroll: string;
+	chapters: string[];
+	commitsLead: string;
+	commitsLabel: string;
+	commitsNote: (repos: string) => string;
+	topLead: string;
+	topTitle: string;
+	topUnit: string;
+	topNote: string;
+	recordsLead: string;
+	recordsLabel: string;
+	recordsNote: string;
+	milestonesLead: string;
+	milestonesTitle: string;
+	milestones: { value: string; label: string; project: string; slug: CaseSlug }[];
+	stageLead: string;
+	stageTitle: string;
+	outroKicker: string;
+	outroTitle: string;
+	outroAccent: string;
+	outroBody: string;
+	outroStats: [string, string][];
+	seeWork: string;
+	talk: string;
+}
+
+export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
+	en: {
+		nav: "2026 Wrapped",
+		seoTitle: "2026 Wrapped: our year in review",
+		seoDescription:
+			"Lomon Ventures' 2026, played back: 2,793 commits across 32 repositories, 7 case studies, 112,136 records migrated, a C2PA conformance approval and a SaaS of our own.",
+		kicker: "Lomon Ventures · 2026 Wrapped",
+		title: "Our year,",
+		titleAccent: "played back.",
+		intro: "Twelve months of building, counted from the git history and the projects themselves. Every number on this page is verified.",
+		scroll: "Scroll to play",
+		chapters: ["Intro", "Commits", "Top projects", "Biggest import", "Milestones", "On stage", "2027"],
+		commitsLead: "First, the volume.",
+		commitsLabel: "commits pushed in 2026",
+		commitsNote: (repos) => `Across ${repos} repositories, from January 1 to December 14.`,
+		topLead: "Your top projects",
+		topTitle: "Where the hours went.",
+		topUnit: "commits",
+		topNote: "Loïc's own commits per project in 2026.",
+		recordsLead: "The biggest single move",
+		recordsLabel: "historical AFOCAL transactions imported and verified",
+		recordsNote: "Years of registrations and payments moved into the new registration API, then checked one by one against the legacy system.",
+		milestonesLead: "Moments of the year",
+		milestonesTitle: "Firsts, launches and approvals.",
+		milestones: [
+			{ value: "C2PA 2.4", label: "Conformance approval, Assurance Level 1, for JPEG claims", project: "Dataflow", slug: "dataflow" },
+			{ value: "v0.8.15", label: "iOS release of the photographers' portfolio app", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "€49", label: "per agent per month: est8, our own SaaS, is live with a 7-day trial", project: "est8", slug: "est8" },
+			{ value: "Dec 15", label: "Dataflow's public opening", project: "Dataflow", slug: "dataflow" },
+		],
+		stageLead: "Off the keyboard",
+		stageTitle: "On stage this year.",
+		outroKicker: "That's a wrap",
+		outroTitle: "See you in 2027.",
+		outroAccent: "Bring the next project.",
+		outroBody: "Have a workflow, an idea or a half-built product? You talk to the person who will build it.",
+		outroStats: [
+			["7", "case studies"],
+			["32", "repositories"],
+			["1", "SaaS of our own"],
+			["3", "languages on this site"],
+		],
+		seeWork: "See the case studies",
+		talk: "Start a project",
+	},
+	fr: {
+		nav: "2026 Wrapped",
+		seoTitle: "2026 Wrapped : notre année en revue",
+		seoDescription:
+			"L'année 2026 de Lomon Ventures, rejouée : 2 793 commits sur 32 dépôts, 7 études de cas, 112 136 enregistrements migrés, une approbation C2PA et notre propre SaaS.",
+		kicker: "Lomon Ventures · 2026 Wrapped",
+		title: "Notre année,",
+		titleAccent: "rejouée.",
+		intro: "Douze mois de construction, comptés à partir de l'historique git et des projets eux-mêmes. Chaque chiffre de cette page est vérifié.",
+		scroll: "Faites défiler",
+		chapters: ["Intro", "Commits", "Top projets", "Plus gros import", "Temps forts", "Sur scène", "2027"],
+		commitsLead: "D'abord, le volume.",
+		commitsLabel: "commits poussés en 2026",
+		commitsNote: (repos) => `Sur ${repos} dépôts, du 1er janvier au 14 décembre.`,
+		topLead: "Vos projets phares",
+		topTitle: "Là où sont passées les heures.",
+		topUnit: "commits",
+		topNote: "Commits de Loïc par projet en 2026.",
+		recordsLead: "Le plus gros déplacement",
+		recordsLabel: "transactions historiques de l'AFOCAL importées et vérifiées",
+		recordsNote: "Des années d'inscriptions et de paiements déplacées dans la nouvelle API d'inscription, puis vérifiées une à une avec le système existant.",
+		milestonesLead: "Les moments de l'année",
+		milestonesTitle: "Premières, lancements et approbations.",
+		milestones: [
+			{ value: "C2PA 2.4", label: "Approbation de conformité, niveau d'assurance 1, pour les claims JPEG", project: "Dataflow", slug: "dataflow" },
+			{ value: "v0.8.15", label: "Version iOS de l'app de portfolio des photographes", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "49 €", label: "par agent et par mois : est8, notre propre SaaS, est en ligne avec 7 jours d'essai", project: "est8", slug: "est8" },
+			{ value: "15 déc.", label: "Ouverture publique de Dataflow", project: "Dataflow", slug: "dataflow" },
+		],
+		stageLead: "Loin du clavier",
+		stageTitle: "Sur scène cette année.",
+		outroKicker: "C'est dans la boîte",
+		outroTitle: "Rendez-vous en 2027.",
+		outroAccent: "Apportez le prochain projet.",
+		outroBody: "Un workflow, une idée ou un produit à moitié construit ? Vous parlez à la personne qui va le construire.",
+		outroStats: [
+			["7", "études de cas"],
+			["32", "dépôts"],
+			["1", "SaaS maison"],
+			["3", "langues sur ce site"],
+		],
+		seeWork: "Voir les études de cas",
+		talk: "Lancer un projet",
+	},
+	it: {
+		nav: "2026 Wrapped",
+		seoTitle: "2026 Wrapped: il nostro anno in rassegna",
+		seoDescription:
+			"Il 2026 di Lomon Ventures, riavvolto: 2.793 commit su 32 repository, 7 casi studio, 112.136 record migrati, un'approvazione C2PA e un SaaS nostro.",
+		kicker: "Lomon Ventures · 2026 Wrapped",
+		title: "Il nostro anno,",
+		titleAccent: "riavvolto.",
+		intro: "Dodici mesi di sviluppo, contati dalla cronologia git e dai progetti stessi. Ogni numero in questa pagina è verificato.",
+		scroll: "Scorri per iniziare",
+		chapters: ["Intro", "Commit", "Top progetti", "Import più grande", "Momenti", "Sul palco", "2027"],
+		commitsLead: "Prima di tutto, il volume.",
+		commitsLabel: "commit pubblicati nel 2026",
+		commitsNote: (repos) => `Su ${repos} repository, dal 1° gennaio al 14 dicembre.`,
+		topLead: "I progetti top",
+		topTitle: "Dove sono andate le ore.",
+		topUnit: "commit",
+		topNote: "Commit di Loïc per progetto nel 2026.",
+		recordsLead: "Lo spostamento più grande",
+		recordsLabel: "transazioni storiche AFOCAL importate e verificate",
+		recordsNote: "Anni di iscrizioni e pagamenti spostati nella nuova API di iscrizione, poi verificati uno per uno con il sistema esistente.",
+		milestonesLead: "I momenti dell'anno",
+		milestonesTitle: "Prime volte, lanci e approvazioni.",
+		milestones: [
+			{ value: "C2PA 2.4", label: "Approvazione di conformità, livello di garanzia 1, per i claim JPEG", project: "Dataflow", slug: "dataflow" },
+			{ value: "v0.8.15", label: "Release iOS dell'app portfolio dei fotografi", project: "Hans Lucas", slug: "hans-lucas" },
+			{ value: "49 €", label: "per agente al mese: est8, il nostro SaaS, è online con 7 giorni di prova", project: "est8", slug: "est8" },
+			{ value: "15 dic", label: "Apertura pubblica di Dataflow", project: "Dataflow", slug: "dataflow" },
+		],
+		stageLead: "Lontano dalla tastiera",
+		stageTitle: "Sul palco quest'anno.",
+		outroKicker: "È tutto",
+		outroTitle: "Ci vediamo nel 2027.",
+		outroAccent: "Porta il prossimo progetto.",
+		outroBody: "Un workflow, un'idea o un prodotto a metà? Parli con la persona che lo costruirà.",
+		outroStats: [
+			["7", "casi studio"],
+			["32", "repository"],
+			["1", "SaaS nostro"],
+			["3", "lingue su questo sito"],
+		],
+		seeWork: "Vedi i casi studio",
+		talk: "Inizia un progetto",
+	},
+};

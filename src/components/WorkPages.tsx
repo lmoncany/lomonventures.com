@@ -5,7 +5,8 @@ import { reveal } from "./sectionUtils";
 import { homepageCopy, type SiteLocale } from "../siteContent";
 import { recommendations } from "../proofContent";
 import { caseStudies, findCase, moreWork, workCopy, type CaseSlug, type CaseStudy } from "../workContent";
-import { workPath } from "../routes";
+import { workPath, wrappedPath } from "../routes";
+import { wrappedCopy } from "../wrappedContent";
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -77,6 +78,11 @@ export function WorkIndex({ locale }: { locale: SiteLocale }) {
 							{w.title} <span className="hp-hero__accent">{w.titleAccent}</span>
 						</h1>
 						<p className="hp-hero__sub">{w.intro}</p>
+						<div className="hp-hero__actions">
+							<a className="hp-btn hp-btn--ghost" href={wrappedPath(locale)}>
+								{wrappedCopy[locale].nav} <Icon name="arrowRight" className="h-4 w-4" />
+							</a>
+						</div>
 					</motion.div>
 					<dl className="hp-stats">
 						{w.stats.map(([value, label], index) => (
