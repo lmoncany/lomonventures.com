@@ -51,7 +51,7 @@ export const caseStudies: CaseStudy[] = [
 		name: "AFOCAL",
 		url: "https://www.afocal.fr",
 		period: "Mar – Oct 2026",
-		stack: ["Next.js", "PostgreSQL", "WordPress plugin", "Lyra payments", "GMS integration"],
+		stack: ["Next.js", "PostgreSQL", "WordPress plugin", "Lyra payments", "G&M integration"],
 		cover: {
 			src: "/images/afocal-catalog.webp",
 			width: 1374,
@@ -76,15 +76,15 @@ export const caseStudies: CaseStudy[] = [
 				title: "A national training network takes back control of its website, registrations and payments.",
 				summary: "A staff CRM, a registration API and a new WordPress catalog, built around the training software AFOCAL already runs on.",
 				challenge:
-					"AFOCAL trains youth leaders and directors (BAFA, BAFD) across France. Its old website ran on an outdated PHP stack: hard to update, and publishing courses, taking registrations and collecting payments all depended on it. The brief was to give the team back control, without replacing GMS, the training software that holds every session and booking.",
+					"AFOCAL trains youth leaders and directors (BAFA, BAFD) across France. Its old website ran on an outdated PHP stack: hard to update, and publishing courses, taking registrations and collecting payments all depended on it. The brief was to give the team back control, without replacing G&M, the training software that holds every session and booking.",
 				built: [
-					["Registration API around GMS", "A PostgreSQL-backed API imports sessions and availability from GMS, re-checks seats before registration and payment, and writes registrations and balance payments back to the legacy system."],
+					["Registration API around G&M", "A PostgreSQL-backed API imports sessions and availability from G&M, re-checks seats before registration and payment, and writes registrations and balance payments back to the legacy system."],
 					["Public catalog and sign-up", "A WordPress plugin powers the BAFA and BAFD catalog and registration flow. Staff choose which sessions are listed; partner sessions can stay unlisted and still take registrations by direct link."],
 					["Staff CRM", "Next.js dashboards by delegation, a session calendar, participant lists and registration records, with roles and exports."],
 					["Payments and follow-up", "Lyra checkout with deposits and balances, booking references, status tracking and payment links staff can send when a registration needs a nudge. Editable emails, sync logs and retry buttons."],
 				],
 				outcome:
-					"AFOCAL edits its own website and catalog again. Staff handle online registrations, payment follow-up and exceptions from one CRM, while GMS stays the system of record. 112,136 historical transactions were imported and verified so staff can look up any past booking.",
+					"AFOCAL edits its own website and catalog again. Staff handle online registrations, payment follow-up and exceptions from one CRM, while G&M stays the system of record. 112,136 historical transactions were imported and verified so staff can look up any past booking.",
 				metrics: [
 					["112,136", "historical transactions imported and verified"],
 					["519", "open sessions in the live catalog when we checked (Dec 2026)"],
@@ -96,15 +96,15 @@ export const caseStudies: CaseStudy[] = [
 				title: "Un réseau national de formation reprend la main sur son site, ses inscriptions et ses paiements.",
 				summary: "Un CRM, une API d'inscription et un nouveau catalogue WordPress, construits autour du logiciel de formation que l'AFOCAL utilise déjà.",
 				challenge:
-					"L'AFOCAL forme des animateurs et des directeurs (BAFA, BAFD) partout en France. L'ancien site tournait sur une pile PHP vieillissante : difficile à mettre à jour, alors que la publication des formations, les inscriptions et les paiements en dépendaient. L'objectif : rendre la main à l'équipe, sans remplacer GMS, le logiciel qui contient chaque session et chaque réservation.",
+					"L'AFOCAL forme des animateurs et des directeurs (BAFA, BAFD) partout en France. L'ancien site tournait sur une pile PHP vieillissante : difficile à mettre à jour, alors que la publication des formations, les inscriptions et les paiements en dépendaient. L'objectif : rendre la main à l'équipe, sans remplacer G&M, le logiciel qui contient chaque session et chaque réservation.",
 				built: [
-					["API d'inscription autour de GMS", "Une API adossée à PostgreSQL importe sessions et disponibilités depuis GMS, revérifie les places avant l'inscription et le paiement, puis renvoie inscriptions et soldes vers le système existant."],
+					["API d'inscription autour de G&M", "Une API adossée à PostgreSQL importe sessions et disponibilités depuis G&M, revérifie les places avant l'inscription et le paiement, puis renvoie inscriptions et soldes vers le système existant."],
 					["Catalogue public et inscription", "Un plugin WordPress alimente le catalogue BAFA et BAFD et le parcours d'inscription. L'équipe choisit les sessions publiées ; une session partenaire peut rester masquée tout en acceptant des inscriptions par lien direct."],
 					["CRM pour l'équipe", "Tableaux de bord Next.js par délégation, calendrier des sessions, listes de participants et fiches d'inscription, avec rôles et exports."],
 					["Paiements et relances", "Paiement Lyra avec acompte et solde, références de réservation, suivi des statuts et liens de paiement à envoyer quand une inscription bloque. E-mails modifiables, journaux de synchronisation et relance en un clic."],
 				],
 				outcome:
-					"L'AFOCAL modifie de nouveau elle-même son site et son catalogue. L'équipe gère inscriptions en ligne, relances de paiement et cas particuliers depuis un seul CRM, et GMS reste la référence. 112 136 transactions historiques ont été importées et vérifiées pour retrouver n'importe quelle réservation passée.",
+					"L'AFOCAL modifie de nouveau elle-même son site et son catalogue. L'équipe gère inscriptions en ligne, relances de paiement et cas particuliers depuis un seul CRM, et G&M reste la référence. 112 136 transactions historiques ont été importées et vérifiées pour retrouver n'importe quelle réservation passée.",
 				metrics: [
 					["112 136", "transactions historiques importées et vérifiées"],
 					["519", "sessions ouvertes dans le catalogue en ligne (déc. 2026)"],
@@ -116,15 +116,15 @@ export const caseStudies: CaseStudy[] = [
 				title: "Una rete nazionale di formazione riprende il controllo del sito, delle iscrizioni e dei pagamenti.",
 				summary: "Un CRM, un'API di iscrizione e un nuovo catalogo WordPress, costruiti attorno al software di formazione che AFOCAL usa già.",
 				challenge:
-					"AFOCAL forma animatori e direttori (BAFA, BAFD) in tutta la Francia. Il vecchio sito girava su uno stack PHP datato: difficile da aggiornare, mentre pubblicazione dei corsi, iscrizioni e pagamenti dipendevano da lui. L'obiettivo: restituire il controllo al team senza sostituire GMS, il software che contiene ogni sessione e prenotazione.",
+					"AFOCAL forma animatori e direttori (BAFA, BAFD) in tutta la Francia. Il vecchio sito girava su uno stack PHP datato: difficile da aggiornare, mentre pubblicazione dei corsi, iscrizioni e pagamenti dipendevano da lui. L'obiettivo: restituire il controllo al team senza sostituire G&M, il software che contiene ogni sessione e prenotazione.",
 				built: [
-					["API di iscrizione attorno a GMS", "Un'API su PostgreSQL importa sessioni e disponibilità da GMS, ricontrolla i posti prima di iscrizione e pagamento e rimanda iscrizioni e saldi al sistema esistente."],
+					["API di iscrizione attorno a G&M", "Un'API su PostgreSQL importa sessioni e disponibilità da G&M, ricontrolla i posti prima di iscrizione e pagamento e rimanda iscrizioni e saldi al sistema esistente."],
 					["Catalogo pubblico e iscrizione", "Un plugin WordPress gestisce il catalogo BAFA e BAFD e il flusso di iscrizione. Il team sceglie quali sessioni pubblicare; una sessione partner può restare nascosta e ricevere iscrizioni tramite link diretto."],
 					["CRM per il team", "Dashboard Next.js per delegazione, calendario delle sessioni, elenchi partecipanti e schede di iscrizione, con ruoli ed export."],
 					["Pagamenti e solleciti", "Checkout Lyra con acconto e saldo, riferimenti di prenotazione, stato dei pagamenti e link da inviare quando un'iscrizione si blocca. Email modificabili, log di sincronizzazione e retry."],
 				],
 				outcome:
-					"AFOCAL modifica di nuovo da sola il sito e il catalogo. Il team gestisce iscrizioni online, solleciti di pagamento ed eccezioni da un solo CRM, mentre GMS resta il sistema di riferimento. 112.136 transazioni storiche sono state importate e verificate per ritrovare qualsiasi prenotazione passata.",
+					"AFOCAL modifica di nuovo da sola il sito e il catalogo. Il team gestisce iscrizioni online, solleciti di pagamento ed eccezioni da un solo CRM, mentre G&M resta il sistema di riferimento. 112.136 transazioni storiche sono state importate e verificate per ritrovare qualsiasi prenotazione passata.",
 				metrics: [
 					["112.136", "transazioni storiche importate e verificate"],
 					["519", "sessioni aperte nel catalogo online (dic. 2026)"],
