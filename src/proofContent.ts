@@ -103,21 +103,21 @@ export const clientsLabel: Record<SiteLocale, string> = {
 export const testimonialsCopy: Record<SiteLocale, { kicker: string; titleLead: string; titleAccent: string; note: string; cta: string }> = {
 	en: {
 		kicker: "LinkedIn recommendations",
-		titleLead: "Nine people put their name on it.",
+		titleLead: "Many people put their name on it.",
 		titleAccent: "Here are a few.",
 		note: "Quoted word for word from LinkedIn, in the language they were written.",
 		cta: "Read them all on LinkedIn",
 	},
 	fr: {
 		kicker: "Recommandations LinkedIn",
-		titleLead: "Neuf personnes l'ont signé de leur nom.",
+		titleLead: "Beaucoup l'ont signé de leur nom.",
 		titleAccent: "En voici quelques-unes.",
 		note: "Citées mot pour mot depuis LinkedIn, dans leur langue d'origine.",
 		cta: "Toutes les lire sur LinkedIn",
 	},
 	it: {
 		kicker: "Raccomandazioni LinkedIn",
-		titleLead: "Nove persone ci hanno messo la firma.",
+		titleLead: "In tanti ci hanno messo la firma.",
 		titleAccent: "Eccone alcune.",
 		note: "Citate parola per parola da LinkedIn, nella lingua originale.",
 		cta: "Leggile tutte su LinkedIn",
