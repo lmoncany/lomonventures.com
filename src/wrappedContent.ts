@@ -35,11 +35,11 @@ export const figures: { value: number; display?: L; suffix?: string; prefix?: st
 	{ value: 112136, label: { en: "records moved to a new system for a national network, checked one by one", fr: "dossiers transférés vers un nouveau système pour un réseau national, vérifiés un par un", it: "pratiche trasferite in un nuovo sistema per una rete nazionale, controllate una per una" }, confirmed: true },
 	{ value: 519, label: { en: "real estate leads managed", fr: "contacts immobiliers suivis", it: "contatti immobiliari gestiti" }, confirmed: true },
 	{ value: 414, label: { en: "properties added to a portfolio", fr: "biens ajoutés au portefeuille", it: "immobili aggiunti al portafoglio" }, confirmed: true },
-	{ value: 130, label: { en: "updates delivered", fr: "mises à jour livrées", it: "aggiornamenti consegnati" }, confirmed: true },
+	{ value: 1259, label: { en: "updates delivered", fr: "mises à jour livrées", it: "aggiornamenti consegnati" }, confirmed: true },
 	{ value: 1, label: { en: "new app on the App Store and Google Play", fr: "nouvelle application sur l'App Store et Google Play", it: "nuova app sull'App Store e su Google Play" }, confirmed: true },
 	{ value: 0, display: { en: "C2PA", fr: "C2PA", it: "C2PA" }, label: { en: "certification for a photo platform", fr: "certification obtenue pour une plateforme photo", it: "certificazione ottenuta per una piattaforma foto" }, confirmed: true },
 	{ value: 32, label: { en: "products and tools we worked on", fr: "produits et outils sur lesquels nous avons travaillé", it: "prodotti e strumenti su cui abbiamo lavorato" }, confirmed: true },
-	{ value: 10, label: { en: "client teams", fr: "équipes clientes", it: "team clienti" }, confirmed: true },
+	{ value: 10, label: { en: "clients in our very first year", fr: "collaborateurs dès la première année", it: "clienti già dal primo anno" }, confirmed: true },
 ];
 
 /** One moment per team we worked with (est8 is our own). Background image from the case study. */
@@ -51,9 +51,9 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
 		image: "/images/afocal-home.webp",
 		slug: "afocal",
 		text: {
-			en: "A new website where trainees find a course, sign up and pay online.",
-			fr: "Un nouveau site où les stagiaires trouvent leur formation, s'inscrivent et paient en ligne.",
-			it: "Un nuovo sito dove i corsisti trovano il corso, si iscrivono e pagano online.",
+			en: "A new website where trainees find a course, sign up and pay online, and a new CRM.",
+			fr: "Un nouveau site où les stagiaires trouvent leur formation, s'inscrivent et paient en ligne, et un nouveau CRM.",
+			it: "Un nuovo sito dove i corsisti trovano il corso, si iscrivono e pagano online, e un nuovo CRM.",
 		},
 	},
 	{
@@ -75,9 +75,9 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
 		image: "/images/a-meego-screenshot.webp",
 		slug: "a-meego",
 		text: {
-			en: "From the first enquiry to the signed lease, in one connected flow in Bangkok.",
-			fr: "Du premier contact au bail signé, un seul parcours relié, à Bangkok.",
-			it: "Dal primo contatto al contratto firmato, un solo percorso collegato, a Bangkok.",
+			en: "A real estate CRM.",
+			fr: "Un CRM immobilier.",
+			it: "Un CRM immobiliare.",
 		},
 	},
 	{
@@ -111,9 +111,9 @@ export const moments: { name: string; logo?: string; width?: number; image: stri
 		image: "/images/dataflow-home.webp",
 		slug: "dataflow",
 		text: {
-			en: "Approved to add verified origin information to photos (C2PA), and opening to the public on December 15.",
-			fr: "Homologué pour ajouter aux photos une origine vérifiable (C2PA), et ouvert au public le 15 décembre.",
-			it: "Approvato per aggiungere alle foto un'origine verificabile (C2PA), e aperto al pubblico il 15 dicembre.",
+			en: "A SaaS that writes IPTC metadata for photojournalists.",
+			fr: "Création d'un SaaS de génération d'IPTC pour les photojournalistes.",
+			it: "Un SaaS che genera i metadati IPTC per i fotogiornalisti.",
 		},
 	},
 	{
@@ -394,7 +394,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksBody: "You trusted us with your ideas, your data and your deadlines. Thank you for a wonderful year of working together.",
 		thanksWish: "Wishing you a wonderful 2027.",
 		numbersLead: "2026 in numbers",
-		numbersTitle: "What the year added up to.",
+		numbersTitle: "What we grew together.",
 		milestonesLead: "One moment per team",
 		milestonesTitle: "The moments we're proud of.",
 		stageLead: "Webinar",
@@ -445,7 +445,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksBody: "Vous nous avez confié vos idées, vos données et vos délais. Merci pour cette belle année de travail ensemble.",
 		thanksWish: "Nous vous souhaitons une très belle année 2027.",
 		numbersLead: "2026 en chiffres",
-		numbersTitle: "Ce que l'année a donné.",
+		numbersTitle: "Les fruits de notre collaboration.",
 		milestonesLead: "Un moment par équipe",
 		milestonesTitle: "Les moments dont nous sommes fiers.",
 		stageLead: "Webinaire",
@@ -496,7 +496,7 @@ export const wrappedCopy: Record<SiteLocale, WrappedCopy> = {
 		thanksBody: "Ci avete affidato le vostre idee, i vostri dati e le vostre scadenze. Grazie per un anno bellissimo passato a lavorare insieme.",
 		thanksWish: "Vi auguriamo uno splendido 2027.",
 		numbersLead: "Il 2026 in numeri",
-		numbersTitle: "Il bilancio dell'anno.",
+		numbersTitle: "I frutti della nostra collaborazione.",
 		milestonesLead: "Un momento per ogni team",
 		milestonesTitle: "I momenti di cui siamo orgogliosi.",
 		stageLead: "Webinar",
