@@ -7,7 +7,7 @@ export interface Recommendation {
 	name: string;
 	role: string;
 	/**
-	 * Verbatim from the LinkedIn recommendation (Dec 2026 export). Excerpts start
+	 * Verbatim from the recommendation (Dec 2026). Excerpts start
 	 * or end with "…"; never edit the words, fix typos or translate.
 	 */
 	quote: string;
@@ -20,8 +20,21 @@ export interface Recommendation {
 	highlight: Record<SiteLocale, string>;
 }
 
-/** First entry is the featured quote. Source: linkedin.com/in/lmoncany, received recommendations. */
+/** Wraps a quote in the quotation marks of its own language (« » in French). */
+export function quoted(rec: Pick<Recommendation, "quote" | "lang">) {
+	return rec.lang === "fr" ? `«\u00a0${rec.quote}\u00a0»` : `“${rec.quote}”`;
+}
+
+/** First entry is the featured quote. Sources: linkedin.com/in/lmoncany (received recommendations) and Loic's client reviews (Lisa Destrel, Emmanuelle Cornou). */
 export const recommendations: Recommendation[] = [
+	{
+		name: "Lisa Destrel",
+		highlight: { en: "Website redesign", fr: "Refonte du site", it: "Redesign del sito" },
+		role: "Secrétariat Général, AFOCAL",
+		quote: "Dès les premiers échanges, il a su comprendre rapidement les enjeux et les besoins spécifiques de notre structure. … Une collaboration sérieuse et agréable, que nous recommandons sans hésiter.",
+		lang: "fr",
+		hue: 200,
+	},
 	{
 		name: "Thierry Martino",
 		highlight: { en: "CRM + website", fr: "CRM + site web", it: "CRM + sito web" },
@@ -37,6 +50,14 @@ export const recommendations: Recommendation[] = [
 		quote: "Loic is a secret weapon in web dev. … It was complete in 2 days, polished with animations, and built with clean code. Couldn't be more pleased!",
 		lang: "en",
 		hue: 24,
+	},
+	{
+		name: "Emmanuelle Cornou",
+		highlight: { en: "AI quiz + automation", fr: "Quiz IA + automatisation", it: "Quiz AI + automazione" },
+		role: "Dirigeante",
+		quote: "Loïc a été top sur toute la mission ! … Il a pris le temps de m’expliquer les choses simplement, a été réactif à chaque fois que j’avais un souci ou une question, et a corrigé les petits bugs rencontrés sans problème.",
+		lang: "fr",
+		hue: 300,
 	},
 	{
 		name: "Natacha PARISE",
@@ -96,30 +117,30 @@ export const clients: { name: string; logo?: string; width?: number }[] = [
 
 export const clientsLabel: Record<SiteLocale, string> = {
 	en: "Built for",
-	fr: "Construit pour",
-	it: "Costruito per",
+	fr: "En collaboration avec",
+	it: "In collaborazione con",
 };
 
 export const testimonialsCopy: Record<SiteLocale, { kicker: string; titleLead: string; titleAccent: string; note: string; cta: string }> = {
 	en: {
-		kicker: "LinkedIn recommendations",
+		kicker: "Recommendations",
 		titleLead: "Many people put their name on it.",
 		titleAccent: "Here are a few.",
-		note: "Quoted word for word from LinkedIn, in the language they were written.",
+		note: "Quoted word for word, in the language they were written.",
 		cta: "Read them all on LinkedIn",
 	},
 	fr: {
-		kicker: "Recommandations LinkedIn",
-		titleLead: "Beaucoup l'ont signé de leur nom.",
-		titleAccent: "En voici quelques-unes.",
-		note: "Citées mot pour mot depuis LinkedIn, dans leur langue d'origine.",
-		cta: "Toutes les lire sur LinkedIn",
+		kicker: "Recommandations",
+		titleLead: "Ils le disent mieux que nous,",
+		titleAccent: "et le signent de leur nom.",
+		note: "Citées mot pour mot, dans leur langue d'origine.",
+		cta: "Toutes les recommandations sur LinkedIn",
 	},
 	it: {
-		kicker: "Raccomandazioni LinkedIn",
+		kicker: "Raccomandazioni",
 		titleLead: "In tanti ci hanno messo la firma.",
 		titleAccent: "Eccone alcune.",
-		note: "Citate parola per parola da LinkedIn, nella lingua originale.",
+		note: "Citate parola per parola, nella lingua originale.",
 		cta: "Leggile tutte su LinkedIn",
 	},
 };
@@ -161,19 +182,19 @@ export const founderCopy: Record<SiteLocale, FounderCopy> = {
 		photoAlt: "Loïc Moncany, founder of Lomon Ventures",
 	},
 	fr: {
-		kicker: "Avec qui vous travaillez",
-		titleLead: "Un studio mené par son fondateur.",
-		titleAccent: "Aucun intermédiaire.",
+		kicker: "Qui est derrière",
+		titleLead: "Un seul interlocuteur :",
+		titleAccent: "le fondateur.",
 		paragraphs: [
-			"Je suis Loïc. Depuis 15 ans, je construis des sites, des produits, des entreprises et des communautés, dont six ans à codiriger une agence digitale à Malte.",
-			"Aujourd'hui, je construis les outils que j'aurais aimé avoir : logiciels sur mesure, IA et automatisations adaptés à la façon dont votre entreprise fonctionne déjà, d'un CRM immobilier à Bangkok à des machines à cocktails distribuées dans le monde entier.",
+			"Je suis Loïc. Depuis 15 ans, je crée des sites, des produits, des entreprises et des communautés, dont six ans comme associé d'une agence digitale à Malte.",
+			"Aujourd'hui, je développe les outils que j'aurais aimé avoir : logiciels sur mesure, IA et automatisations, taillés pour la façon dont votre entreprise fonctionne déjà. D'un CRM immobilier à Bangkok à des machines à cocktails installées aux quatre coins du monde.",
 		],
-		belief: "« La technologie doit amplifier les humains, pas les remplacer. »",
+		belief: "« La technologie doit amplifier le travail des humains, pas les remplacer. »",
 		timeline: [
 			["2026", "Fondateur", "Lomon Ventures"],
 			["2023 →", "Fondateur", "French Touch Malta"],
 			["2020–25", "Cofondateur", "Flowr Agency"],
-			["2018–22", "Coliving manager", "CoCoHub Malta"],
+			["2018–22", "Responsable de coliving", "CoCoHub Malta"],
 			["2010–20", "Développeur indépendant", "Iclick"],
 		],
 		badge: "Basé à Malte · FR, EN, IT",
@@ -183,8 +204,8 @@ export const founderCopy: Record<SiteLocale, FounderCopy> = {
 	},
 	it: {
 		kicker: "Con chi lavori",
-		titleLead: "Uno studio guidato dal fondatore.",
-		titleAccent: "Nessun passaggio di mano.",
+		titleLead: "Il fondatore in prima linea.",
+		titleAccent: "Nessun intermediario.",
 		paragraphs: [
 			"Sono Loïc. Da 15 anni costruisco siti, prodotti, aziende e community, di cui sei anni alla guida di un'agenzia digitale a Malta.",
 			"Oggi costruisco gli strumenti che avrei voluto avere: software su misura, AI e automazioni che si adattano a come la tua azienda lavora già, da un CRM immobiliare a Bangkok a macchine per cocktail distribuite in tutto il mondo.",
@@ -237,14 +258,14 @@ export const est8Copy: Record<SiteLocale, ProductCopy> = {
 	},
 	fr: {
 		kicker: "Notre propre produit",
-		titleLead: "Nous ne construisons pas que pour les clients.",
-		titleAccent: "Nous éditons notre propre SaaS.",
-		sub: "Construire et vendre notre propre produit nous garde lucides sur le périmètre, les coûts et ce que font vraiment les utilisateurs.",
-		eyebrow: "est8.app · IA pour agents immobiliers",
+		titleLead: "Nous n'avons pas que des clients.",
+		titleAccent: "Nous éditons aussi notre SaaS.",
+		sub: "Concevoir et vendre notre propre produit nous oblige à rester réalistes sur le périmètre, les coûts et les vrais usages.",
+		eyebrow: "est8.app · l'IA des agents immobiliers",
 		name: "est8",
 		tagline: "Chaque agent mérite un agent.",
-		body: "Un agent IA qui répond à chaque lead sur WhatsApp, e-mail et portails, planifie les visites, met à jour le CRM de l'agence et envoie un brief chaque matin. Il est né des CRM que nous avons construits pour des agences comme A-Meego.",
-		points: ["Fonctionne dans ChatGPT et Claude", "Se branche sur HubSpot, Follow Up Boss, GoHighLevel et plus", "App mobile, notes vocales, pipeline d'équipe", "Français et anglais"],
+		body: "Un agent IA qui répond à chaque prospect sur WhatsApp, par e-mail et via les portails, organise les visites, tient le CRM de l'agence à jour et vous envoie un point chaque matin. Il est né des CRM que nous avons développés pour des agences comme A-Meego.",
+		points: ["Fonctionne dans ChatGPT et Claude", "Se connecte à HubSpot, Follow Up Boss, GoHighLevel, etc.", "Application mobile, notes vocales, suivi d'équipe", "En français et en anglais"],
 		price: "49 € par agent et par mois",
 		cta: "Découvrir est8.app",
 		imageAlt: "est8 sur mobile : brief du matin, réponse WhatsApp, agent, pipeline et note vocale",

@@ -3,7 +3,7 @@ import Icon from "./Icon";
 import { Avatar, FinalCta, HeroGlow, Kicker, PrimaryCta } from "./Sections";
 import { reveal } from "./sectionUtils";
 import { homepageCopy, type SiteLocale } from "../siteContent";
-import { recommendations } from "../proofContent";
+import { quoted, recommendations } from "../proofContent";
 import { caseStudies, findCase, moreWork, workCopy, type CaseSlug, type CaseStudy } from "../workContent";
 import { workPath, wrappedPath } from "../routes";
 import { wrappedCopy } from "../wrappedContent";
@@ -223,7 +223,7 @@ export function CaseStudyPage({ locale, slug }: { locale: SiteLocale; slug: Case
 						</motion.section>
 						{quote ? (
 							<motion.figure className="hp-quote hp-quote--case" {...reveal()}>
-								<blockquote lang={quote.lang}>“{quote.quote}”</blockquote>
+								<blockquote lang={quote.lang}>{quoted(quote)}</blockquote>
 								<figcaption>
 									<Avatar rec={quote} />
 									<span>
