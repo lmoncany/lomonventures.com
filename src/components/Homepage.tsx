@@ -39,7 +39,7 @@ const local: Record<
 			["15+ yrs", "building for the web"],
 		],
 		workTitle: "Real products. Real operations.",
-		byline: "A founder-led product studio · 9 LinkedIn recommendations",
+		byline: "15+ years · 20+ products built in 2026 · 2,700+ commits shipped",
 		tribe: "Join the AI Tribe",
 		tribeNote: "No form, no funnel. A human answers.",
 	},
@@ -52,7 +52,7 @@ const local: Record<
 			["15+ ans", "à construire pour le web"],
 		],
 		workTitle: "De vrais produits. De vraies opérations.",
-		byline: "Un studio produit mené par son fondateur · 9 recommandations LinkedIn",
+		byline: "15+ ans · 20+ produits construits en 2026 · 2 700+ commits livrés",
 		tribe: "Rejoindre l'AI Tribe",
 		tribeNote: "Pas de formulaire, pas de tunnel. Un humain vous répond.",
 	},
@@ -65,7 +65,7 @@ const local: Record<
 			["15+ anni", "di sviluppo web"],
 		],
 		workTitle: "Prodotti reali. Operazioni reali.",
-		byline: "Uno studio di prodotto guidato dal fondatore · 9 raccomandazioni LinkedIn",
+		byline: "15+ anni · 20+ prodotti costruiti nel 2026 · 2.700+ commit consegnati",
 		tribe: "Entra nella AI Tribe",
 		tribeNote: "Nessun form, nessun funnel. Risponde una persona.",
 	},
@@ -86,7 +86,7 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 							{c.chip}
 							<Icon name="arrowRight" className="h-3.5 w-3.5" />
 						</a>
-						<h1 className="hp-hero__title">
+						<h1 className={`hp-hero__title${c.h1Accent.length > 34 ? " hp-hero__title--long" : ""}`}>
 							<span>
 								{c.h1Lead.replace(/\n/g, " ")}{" "}
 								<span className="hp-tile hp-tile--brand" aria-hidden="true">
@@ -102,11 +102,10 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 								{l.seeWork}
 							</a>
 						</div>
-						<a className="hp-byline" href="#founder">
+						<a className="hp-byline" href={localizedPath(locale, "/work")}>
 							<span className="hp-byline__faces" aria-hidden="true">
 								<img src="/images/loic-moncany.webp" alt="" width={36} height={36} />
 								<img src="/images/thierry-martino.webp" alt="" width={36} height={36} />
-								<span>+7</span>
 							</span>
 							{l.byline}
 						</a>

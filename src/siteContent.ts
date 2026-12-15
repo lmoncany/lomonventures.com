@@ -234,8 +234,8 @@ export interface HomepageContent {
 export const homepageCopy: Record<SiteLocale, HomepageContent> = {
   en: {
     chip: "Software that catches up with your business",
-    h1Lead: "Your business evolved.",
-    h1Accent: "Your software didn't. We fix that.",
+    h1Lead: "Your people,",
+    h1Accent: "amplified by custom software.",
     sub: "Lomon Ventures re-builds the tools your team has been working around for years — built around how you actually operate today, not how someone assumed you would in 2010. ",
     subHighlight: "",
     proof: ["6 products in production", "15+ years building for the web", "Senior hands from day one"],
@@ -368,8 +368,8 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
 
   fr: {
     chip: "Des logiciels qui suivent votre entreprise",
-    h1Lead: "Votre entreprise a évolué.",
-    h1Accent: "Vos logiciels n'ont pas suivi. On s'en occupe.",
+    h1Lead: "Vos équipes,",
+    h1Accent: "amplifiées par des applications sur mesure.",
     sub: "Lomon Ventures reconstruit les outils que vos équipes contournent depuis des années, autour de la façon dont vous travaillez aujourd'hui. Ce qui devrait prendre 2 minutes n'en prendra plus 30.",
     subHighlight: "",
     proof: ["6 produits en production", "15+ ans de développement web", "Expertise senior dès le premier jour"],
@@ -502,8 +502,8 @@ export const homepageCopy: Record<SiteLocale, HomepageContent> = {
 
   it: {
     chip: "Software su misura per workflow business reali",
-    h1Lead: "Il tuo business è cambiato.",
-    h1Accent: "Il tuo software no. Lo sistemiamo noi.",
+    h1Lead: "Il tuo team,",
+    h1Accent: "potenziato da software su misura.",
     sub: "La maggior parte dei software obbliga il team a cambiare modo di lavorare. Lomon Ventures parte da come operate già — e costruisce esattamente quello. ",
     subHighlight: "Niente di più. In 30 giorni",
     proof: ["Costruito attorno al tuo workflow", "15+ anni a costruire per il web", "Lavoro diretto, senza intermediari"],
