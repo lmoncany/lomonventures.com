@@ -47,6 +47,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
 	{
 		slug: "afocal",
+		quoteFrom: "Lisa Destrel",
 		logo: { src: "/logos/clients/afocal.webp", width: 269 },
 		name: "AFOCAL",
 		url: "https://www.afocal.fr",
@@ -108,7 +109,7 @@ export const caseStudies: CaseStudy[] = [
 				metrics: [
 					["112 136", "transactions historiques importées et vérifiées"],
 					["519", "sessions ouvertes dans le catalogue en ligne (déc. 2026)"],
-					["8 mois", "de livraison, 277 commits"],
+					["8 mois", "de travail, 277 commits"],
 				],
 			},
 			it: {
@@ -170,12 +171,12 @@ export const caseStudies: CaseStudy[] = [
 			},
 			fr: {
 				sector: "Objets connectés · Hôtellerie",
-				title: "Lead front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office.",
+				title: "Nous pilotons le front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office.",
 				summary: "Depuis 2024, nous dirigeons le développement front-end de Mixologiq : l'app tactile qui tourne sur le Raspberry Pi des machines, et le back-office des opérateurs.",
 				challenge:
 					"Mixologiq conçoit des machines à cocktails de précision, la Mixo8 et la Mixo20. Chaque machine a un écran tactile piloté par un Raspberry Pi, et le même logiciel doit faire tourner chaque modèle et chaque révision matérielle. Au bar, il faut des commandes rapides au doigt ; pour une flotte, il faut comparer les machines et comprendre pourquoi l'une d'elles s'est comportée différemment un jour donné. Nous portons les deux front-ends, aux côtés de l'équipe back-end et hardware.",
 				built: [
-					["Lead front-end", "Nous définissons l'architecture et livrons l'essentiel du front-end des deux apps, avec des versions publiées en développement et en production."],
+					["Direction du front-end", "Nous définissons l'architecture et livrons l'essentiel du front-end des deux apps, avec des versions publiées en développement et en production."],
 					["App tactile sur Raspberry Pi", "Astro et React, typés de bout en bout, avec l'état de la machine en temps réel via WebSockets. Une seule base de code pour la Mixo8 et les deux versions de Mixo20, y compris l'orientation d'écran et le démarrage du Pi."],
 					["Parcours sur la machine", "Wi-Fi trié par signal, réseaux masqués, claviers à l'écran, accès équipe, installation et nettoyage, en plusieurs langues."],
 					["Back-office de flotte", "Un espace Next.js avec historique des cocktails, cycles de nettoyage, usage des pompes et KPI, tous filtrés par les mêmes dates et heures, avec exports PDF et CSV."],
@@ -255,19 +256,19 @@ export const caseStudies: CaseStudy[] = [
 			},
 			fr: {
 				sector: "Agence immobilière · Bangkok",
-				title: "Un CRM et un site qui suivent une location du premier lead à la fin du bail.",
-				summary: "Conversion des leads, fiches locataires et baux signés reliés, pour que la disponibilité d'un bien suive le vrai contrat.",
+				title: "Un CRM et un site qui suivent une location du premier contact à la fin du bail.",
+				summary: "Prospects, fiches locataires et baux signés sont reliés, pour que la disponibilité d'un bien suive le vrai contrat.",
 				challenge:
-					"A-Meego loue et vend des biens à Bangkok. Si le CRM confond un lead, un locataire et un contrat en cours, un bien apparaît occupé ou libre au mauvais moment. L'équipe devait aussi voir les fins de bail à venir dans l'outil qu'elle utilise déjà.",
+					"A-Meego loue et vend des biens à Bangkok. Si le CRM confond un prospect, un locataire et un contrat en cours, un bien apparaît occupé ou libre au mauvais moment. L'équipe devait aussi voir les fins de bail à venir dans l'outil qu'elle utilise déjà.",
 				built: [
-					["Du lead au bail", "Convertir un lead crée le bail, et les contrats de location vivent sur la fiche du locataire."],
+					["Du prospect au bail", "Convertir un prospect crée le bail, et les contrats de location vivent sur la fiche du locataire."],
 					["Occupation alignée sur les contrats", "Le statut d'un bien suit les contrats actifs. L'expiration attend la date de fin, vérifie les chevauchements et préserve les statuts comme vendu ou sous offre."],
 					["Rappels de fin de bail", "Une tâche par bail, planifiée sur les jours ouvrés thaïlandais, visible dans le Kanban de l'agence."],
 				],
 				outcome:
 					"Les règles de chevauchement, d'expiration et de rappel ont été testées sur PostgreSQL, et le Kanban vérifié dans le navigateur. Ce travail est ensuite devenu le point de départ d'est8, notre propre agent CRM pour agences.",
 				metrics: [
-					["Lead → bail", "un seul parcours relié"],
+					["Prospect → bail", "un seul parcours relié"],
 					["Thaï", "calendrier des jours ouvrés pour les rappels"],
 				],
 			},
@@ -330,9 +331,9 @@ export const caseStudies: CaseStudy[] = [
 			fr: {
 				sector: "Notre SaaS · Immobilier",
 				title: "est8 : l'agent IA des agents immobiliers, conçu, construit et vendu par nous.",
-				summary: "Notre propre produit. Il répond aux leads, planifie les visites, met à jour le CRM et briefe chaque agent le matin.",
+				summary: "Notre propre produit. Il répond aux prospects, organise les visites, tient le CRM à jour et fait le point avec chaque agent le matin.",
 				challenge:
-					"Après avoir construit des CRM pour des agences, nous voyions toujours le même manque : les leads arrivent sur WhatsApp, par e-mail et via les portails à toute heure, et le CRM ne vaut que ce que les agents ont le temps d'y saisir. est8 est notre réponse, et l'exploiter nous-mêmes nous garde lucides sur le périmètre, les coûts et les usages réels.",
+					"Après avoir construit des CRM pour des agences, nous voyions toujours le même manque : les demandes arrivent sur WhatsApp, par e-mail et via les portails à toute heure, et le CRM ne vaut que ce que les agents ont le temps d'y saisir. est8 est notre réponse, et l'exploiter nous-mêmes nous garde lucides sur le périmètre, les coûts et les usages réels.",
 				built: [
 					["Espace agence", "Création d'organisation, pipelines de contacts, réglages et intégrations dans une app Next.js."],
 					["Un copilote qui connaît l'agence", "Un chat agent qui travaille avec les contacts et le pipeline de l'organisation en cours, avec démarrage rapide et réponses en streaming."],
@@ -408,7 +409,7 @@ export const caseStudies: CaseStudy[] = [
 			fr: {
 				sector: "Photojournalisme · Provenance des contenus",
 				title: "Métadonnées éditoriales et Content Credentials pour les photographes, de Lightroom à l'agence.",
-				summary: "Un workflow de métadonnées et de provenance pour livrer des images complètes et signées, sans y passer la soirée.",
+				summary: "Une chaîne de métadonnées et de provenance pour livrer des images complètes et signées, sans y passer la soirée.",
 				challenge:
 					"Les photographes répètent les mêmes étapes éditoriales dans leur logiciel photo, un outil de relecture et l'agence qui reçoit les images. Recopier à la main entre ces outils crée des légendes, lieux, noms de fichiers et droits incohérents.",
 				built: [
@@ -576,7 +577,7 @@ export const caseStudies: CaseStudy[] = [
 					["Plateforme MDALL", "Contributions à la plateforme Laravel : saisie des mots-clés, recherche d'entreprises et déploiement."],
 				],
 				outcome:
-					"L'app est livrée via un workflow de versions (v0.8.15 publiée sur iOS après la correction du versionnage) et tourne sur iOS et Android à partir d'une seule base Laravel.",
+					"L'app est livrée par un processus de publication versionné (v0.8.15 publiée sur iOS après la correction du versionnage) et tourne sur iOS et Android à partir d'une seule base Laravel.",
 				metrics: [
 					["iOS + Android", "une seule base Laravel"],
 					["Hors ligne", "les portfolios marchent sans réseau"],
@@ -650,11 +651,11 @@ export const caseStudies: CaseStudy[] = [
 					"La refonte devait garder les photos et la marque que le public connaissait, tout en donnant aux contributeurs un site facile à maintenir. Les collections vivent dans une app de découverte séparée, que les moteurs de recherche exploraient mal.",
 				built: [
 					["Refonte en Astro", "Le site vitrine reconstruit en Astro avec les images, logos et couleurs d'origine."],
-					["Design system", "Décisions de design documentées et tokens partagés, plus un workflow de contribution sur une branche de développement."],
+					["Design system", "Décisions de design documentées et tokens partagés, plus un processus de contribution sur une branche de développement."],
 					["Référencement", "Sitemaps, métadonnées canoniques, pagination statique, fils d'Ariane et séries liées sur l'app de découverte."],
 				],
 				outcome:
-					"Le nouveau site est en ligne sur odyssey.photo ; la refonte a passé les contrôles de build et de validation du dépôt à la livraison, avec une méthode documentée pour que l'équipe le fasse vivre.",
+					"Le nouveau site est en ligne sur odyssey.photo ; la refonte a passé les contrôles de compilation et de validation du dépôt à la livraison, avec une méthode documentée pour que l'équipe le fasse vivre.",
 				metrics: [
 					["Astro", "refonte du site public"],
 					["38", "commits, d'août à novembre"],
@@ -809,12 +810,12 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		nav: "Réalisations",
 		kicker: "Réalisations · 2026",
 		title: "Ce que nous avons livré cette année.",
-		titleAccent: "De vrais clients, de vraies opérations.",
+		titleAccent: "Pour de vrais clients.",
 		intro: "Réseaux de formation, machines connectées, agences immobilières, agences photo et notre propre SaaS. Chaque chiffre de ces pages vient du projet lui-même.",
 		stats: [
-			["2 700+", "commits livrés en 2026"],
+			["2 700+", "mises à jour livrées en 2026"],
 			["8", "études de cas"],
-			["4", "pays clients"],
+			["4", "pays où nous avons des clients"],
 			["1", "SaaS maison"],
 		],
 		read: "Lire l'étude de cas",
@@ -827,9 +828,9 @@ export const workCopy: Record<SiteLocale, WorkCopy> = {
 		stack: "Technologies",
 		back: "Toutes les réalisations",
 		next: "Étude de cas suivante",
-		ctaLead: "Votre projet pourrait être le prochain ici.",
+		ctaLead: "Votre projet pourrait être le prochain.",
 		ctaAccent: "Parlons-en.",
-		ctaBody: "Parlez-nous du workflow, de l'idée ou du produit à moitié construit. Vous parlez à la personne qui va le construire.",
+		ctaBody: "Parlez-nous du processus, de l'idée ou du produit à moitié construit. Vous échangez directement avec celui qui va le développer.",
 		seoTitle: "Réalisations et études de cas",
 		seoDescription: "Études de cas Lomon Ventures : AFOCAL, Mixologiq, A-Meego, est8, Dataflow, ListingVid, Hans Lucas et Odyssey. De vrais produits, des résultats vérifiés.",
 		allWork: "Voir toutes les études de cas",

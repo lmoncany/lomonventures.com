@@ -162,6 +162,11 @@ body,
   color: #a7a3ae;
 }
 
+/* Section titles: lead in ink on the first line, accent in grey on the second. */
+.hp h2 > span:not([class]) {
+  display: block;
+}
+
 .hp h3 {
   font-size: 22px;
   line-height: 1.2;
@@ -190,12 +195,15 @@ body,
 }
 
 .hp-head {
-  max-width: 760px;
+  max-width: 1040px;
   margin: 0 auto 56px;
   text-align: center;
 }
 
 .hp-head > p:not(.hp-kicker) {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
   color: var(--hp-ink-2);
   font-size: 18px;
   line-height: 1.55;
@@ -205,6 +213,10 @@ body,
 .hp-head--left {
   text-align: left;
   margin: 0;
+}
+
+.hp-head--left > p:not(.hp-kicker) {
+  margin-left: 0;
 }
 
 /* Buttons */
@@ -351,8 +363,7 @@ body,
 
 /* Longer translations (FR) keep the headline on two lines on desktop. */
 .hp-hero__title--long {
-  max-width: 1320px;
-  font-size: clamp(38px, 4.1vw, 58px);
+  font-size: clamp(38px, 5.4vw, 76px);
 }
 
 .hp-tile {
@@ -786,7 +797,7 @@ body,
 }
 
 .hp-final h2 {
-  max-width: 820px;
+  max-width: 1000px;
   margin-inline: auto;
 }
 

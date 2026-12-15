@@ -23,8 +23,8 @@ const offerNavItems: Record<SiteLocale, [string, string, string][]> = {
     ["Vibedoctor", "/vibedoctor", "We fix your AI website/app"],
   ],
   fr: [
-    ["MVP en 30 jours", "/fr/offers#mvp-en-30-jours", "Cadrage, build, transmission"],
-    ["Vibedoctor", "/fr/vibedoctor", "Votre site/app IA corrigé"],
+    ["MVP en 30 jours", "/fr/offers#mvp-en-30-jours", "Cadrage, développement, passation"],
+    ["Vibedoctor", "/fr/vibedoctor", "Votre site ou app IA remis d'aplomb"],
   ],
   it: [
     ["MVP in 30 giorni", "/it/offers#mvp-in-30-giorni", "Scope, build, consegna"],

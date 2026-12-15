@@ -12,7 +12,7 @@ const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   fr: {
     title: "Lancez votre produit logiciel en 30 jours | Lomon Ventures",
     description:
-      "Studio logiciel dirigé par son fondateur, pour les dirigeants qui ont un workflow, une idée, un tableur ou un prototype à moitié construit à transformer en produit qui fonctionne.",
+      "Studio logiciel porté par son fondateur. Nous transformons le processus, l'idée, le tableur ou le prototype inachevé des dirigeants en produit qui fonctionne.",
   },
   it: {
     title: "Lancia il tuo prodotto software in 30 giorni | Lomon Ventures",

@@ -234,7 +234,7 @@
       "page": null,
       "file": "dist/fr/index.html",
       "title": "Lancez votre produit logiciel en 30 jours | Lomon Ventures",
-      "description": "Studio logiciel dirigé par son fondateur, pour les dirigeants qui ont un workflow, une idée, un tableur ou un prototype à moitié construit à transformer en produit qui fonctionne.",
+      "description": "Studio logiciel porté par son fondateur. Nous transformons le processus, l'idée, le tableur ou le prototype inachevé des dirigeants en produit qui fonctionne.",
       "alternates": {
         "en": "https://lomonventures.com/",
         "fr": "https://lomonventures.com/fr",
@@ -248,7 +248,7 @@
       "page": "newsletter",
       "file": "dist/fr/newsletter/index.html",
       "title": "AI Caramba — la newsletter IA utile | Lomon Ventures",
-      "description": "AI Caramba est ma newsletter LinkedIn pratique sur les outils, évolutions et décisions produit qui méritent réellement votre attention.",
+      "description": "AI Caramba, c'est ma newsletter LinkedIn : les outils, les évolutions et les choix produit qui méritent vraiment votre attention.",
       "alternates": {
         "en": "https://lomonventures.com/newsletter",
         "fr": "https://lomonventures.com/fr/newsletter",
@@ -262,7 +262,7 @@
       "page": "resources",
       "file": "dist/fr/resources/index.html",
       "title": "Ressources produit pour dirigeants | Lomon Ventures",
-      "description": "Des méthodes, exemples et conseils directs pour transformer un processus métier, un tableur ou un prototype IA en logiciel utile.",
+      "description": "Méthodes, exemples et conseils francs pour transformer un processus métier, un tableur ou un prototype IA en logiciel utile.",
       "alternates": {
         "en": "https://lomonventures.com/resources",
         "fr": "https://lomonventures.com/fr/resources",
@@ -276,7 +276,7 @@
       "page": "offers",
       "file": "dist/fr/offers/index.html",
       "title": "Travailler ensemble | Lomon Ventures",
-      "description": "Lomon Ventures aide les dirigeants à transformer workflows, idées et prototypes IA incomplets en logiciels utiles, sans agence lourde ni freelance à gérer.",
+      "description": "Lomon Ventures aide les dirigeants à transformer leurs processus, leurs idées et leurs prototypes IA inachevés en logiciels utiles, sans agence lourde ni fre…",
       "alternates": {
         "en": "https://lomonventures.com/offers",
         "fr": "https://lomonventures.com/fr/offers",
@@ -290,7 +290,7 @@
       "page": "about",
       "file": "dist/fr/about/index.html",
       "title": "À propos de Loïc Moncany, fondateur-développeur | Lomon Ventures",
-      "description": "Après 15+ ans dans le web et six ans à diriger une agence digitale à Malte, je construis mes produits et aide certains dirigeants à transformer leur expertis…",
+      "description": "Après plus de 15 ans dans le web, dont six à la tête d'une agence digitale à Malte, je développe mes propres produits et j'aide quelques dirigeants à transfo…",
       "alternates": {
         "en": "https://lomonventures.com/about",
         "fr": "https://lomonventures.com/fr/about",
@@ -304,7 +304,7 @@
       "page": "vibedoctor",
       "file": "dist/fr/vibedoctor/index.html",
       "title": "Vibedoctor — réparer votre app construite avec l'IA | Lomon Ventures",
-      "description": "Une intervention ciblée pour les fondateurs qui ont construit avec des outils IA et se retrouvent avec quelque chose d'impressionnant, fragile, et pas encore…",
+      "description": "Une intervention ciblée pour les fondateurs qui ont construit avec des outils IA et se retrouvent avec un résultat impressionnant, mais fragile et pas encore…",
       "alternates": {
         "en": "https://lomonventures.com/vibedoctor",
         "fr": "https://lomonventures.com/fr/vibedoctor",
@@ -346,7 +346,7 @@
       "page": "work/mixologiq",
       "file": "dist/fr/work/mixologiq/index.html",
       "title": "Mixologiq étude de cas | Lomon Ventures",
-      "description": "Lead front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office. Depuis 2024, nous dirigeons le développem…",
+      "description": "Nous pilotons le front-end d'une flotte de machines à cocktails connectées, de l'écran tactile sur Raspberry Pi au back-office. Depuis 2024, nous dirigeons l…",
       "alternates": {
         "en": "https://lomonventures.com/work/mixologiq",
         "fr": "https://lomonventures.com/fr/work/mixologiq",
@@ -360,7 +360,7 @@
       "page": "work/a-meego",
       "file": "dist/fr/work/a-meego/index.html",
       "title": "A-Meego étude de cas | Lomon Ventures",
-      "description": "Un CRM et un site qui suivent une location du premier lead à la fin du bail. Conversion des leads, fiches locataires et baux signés reliés, pour que la dispo…",
+      "description": "Un CRM et un site qui suivent une location du premier contact à la fin du bail. Prospects, fiches locataires et baux signés sont reliés, pour que la disponib…",
       "alternates": {
         "en": "https://lomonventures.com/work/a-meego",
         "fr": "https://lomonventures.com/fr/work/a-meego",
@@ -374,7 +374,7 @@
       "page": "work/est8",
       "file": "dist/fr/work/est8/index.html",
       "title": "est8 étude de cas | Lomon Ventures",
-      "description": "est8 : l'agent IA des agents immobiliers, conçu, construit et vendu par nous. Notre propre produit. Il répond aux leads, planifie les visites, met à jour le…",
+      "description": "est8 : l'agent IA des agents immobiliers, conçu, construit et vendu par nous. Notre propre produit. Il répond aux prospects, organise les visites, tient le C…",
       "alternates": {
         "en": "https://lomonventures.com/work/est8",
         "fr": "https://lomonventures.com/fr/work/est8",
@@ -388,7 +388,7 @@
       "page": "work/dataflow",
       "file": "dist/fr/work/dataflow/index.html",
       "title": "Dataflow étude de cas | Lomon Ventures",
-      "description": "Métadonnées éditoriales et Content Credentials pour les photographes, de Lightroom à l'agence. Un workflow de métadonnées et de provenance pour livrer des im…",
+      "description": "Métadonnées éditoriales et Content Credentials pour les photographes, de Lightroom à l'agence. Une chaîne de métadonnées et de provenance pour livrer des ima…",
       "alternates": {
         "en": "https://lomonventures.com/work/dataflow",
         "fr": "https://lomonventures.com/fr/work/dataflow",

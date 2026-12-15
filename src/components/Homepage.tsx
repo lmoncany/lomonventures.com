@@ -24,7 +24,7 @@ const local: Record<
 	{
 		seeWork: string;
 		stats: [string, string][];
-		workTitle: string;
+		workTitle: [string, string];
 		byline: string;
 		tribe: string;
 		tribeNote: string;
@@ -38,23 +38,23 @@ const local: Record<
 			["4", "countries with clients"],
 			["15+ yrs", "building for the web"],
 		],
-		workTitle: "Real products. Real operations.",
+		workTitle: ["Real products", "for real businesses."],
 		byline: "15+ years · 20+ products built in 2026 · 2,700+ commits shipped",
 		tribe: "Join the AI Tribe",
 		tribeNote: "No form, no funnel. A human answers.",
 	},
 	fr: {
-		seeWork: "Voir les projets",
+		seeWork: "Voir nos réalisations",
 		stats: [
 			["6", "produits en production"],
 			["1", "SaaS maison : est8"],
-			["4", "pays clients"],
-			["15+ ans", "à construire pour le web"],
+			["4", "pays où nous avons des clients"],
+			["15+ ans", "d'expérience dans le web"],
 		],
-		workTitle: "De vrais produits. De vraies opérations.",
-		byline: "15+ ans · 20+ produits construits en 2026 · 2 700+ commits livrés",
+		workTitle: ["De vrais produits", "au service de vraies entreprises."],
+		byline: "15+ ans d'expérience · 20+ produits créés en 2026 · 2 700+ mises à jour livrées",
 		tribe: "Rejoindre l'AI Tribe",
-		tribeNote: "Pas de formulaire, pas de tunnel. Un humain vous répond.",
+		tribeNote: "Ni formulaire, ni tunnel de vente. Un humain vous répond.",
 	},
 	it: {
 		seeWork: "Guarda i progetti",
@@ -64,7 +64,7 @@ const local: Record<
 			["4", "paesi con clienti"],
 			["15+ anni", "di sviluppo web"],
 		],
-		workTitle: "Prodotti reali. Operazioni reali.",
+		workTitle: ["Prodotti veri", "per aziende vere."],
 		byline: "15+ anni · 20+ prodotti costruiti nel 2026 · 2.700+ commit consegnati",
 		tribe: "Entra nella AI Tribe",
 		tribeNote: "Nessun form, nessun funnel. Risponde una persona.",
@@ -86,7 +86,7 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 							{c.chip}
 							<Icon name="arrowRight" className="h-3.5 w-3.5" />
 						</a>
-						<h1 className={`hp-hero__title${c.h1Accent.length > 34 ? " hp-hero__title--long" : ""}`}>
+						<h1 className={`hp-hero__title${c.h1Accent.length > 28 ? " hp-hero__title--long" : ""}`}>
 							<span>
 								{c.h1Lead.replace(/\n/g, " ")}{" "}
 								<span className="hp-tile hp-tile--brand" aria-hidden="true">
@@ -145,7 +145,9 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 				<div className="hp-shell">
 					<motion.header className="hp-head" {...reveal()}>
 						<Kicker>{bare(c.s06kicker)}</Kicker>
-						<h2>{l.workTitle}</h2>
+						<h2>
+							{l.workTitle[0]} <span>{l.workTitle[1]}</span>
+						</h2>
 					</motion.header>
 					<ClientStrip locale={locale} />
 					<CaseGrid locale={locale} only={["afocal", "mixologiq", "a-meego", "dataflow"]} />

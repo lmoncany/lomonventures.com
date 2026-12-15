@@ -3,7 +3,7 @@ import Icon from "./Icon";
 import { FinalCta, Founder, HeroGlow, Kicker, OfferCards, PrimaryCta, Testimonials } from "./Sections";
 import { bare, reveal, whatsappHref } from "./sectionUtils";
 import { chromeCopy, homepageCopy, localizedPath, marketingPages, type MarketingPageKey, type SiteLocale } from "../siteContent";
-import { recommendations } from "../proofContent";
+import { quoted, recommendations } from "../proofContent";
 
 interface MarketingPageProps {
 	locale: SiteLocale;
@@ -12,7 +12,7 @@ interface MarketingPageProps {
 
 const local: Record<SiteLocale, { explore: string; seeWork: string; rescueKicker: string }> = {
 	en: { explore: "Explore", seeWork: "See the work", rescueKicker: "A rescue that shipped" },
-	fr: { explore: "Découvrir", seeWork: "Voir les projets", rescueKicker: "Un sauvetage réussi" },
+	fr: { explore: "Découvrir", seeWork: "Voir nos réalisations", rescueKicker: "Un sauvetage réussi" },
 	it: { explore: "Scopri", seeWork: "Guarda i progetti", rescueKicker: "Un salvataggio riuscito" },
 };
 
@@ -135,7 +135,7 @@ export default function MarketingPage({ locale, pageKey }: MarketingPageProps) {
 					<div className="hp-shell">
 						<motion.figure className="hp-quote" {...reveal()}>
 							<Kicker>{l.rescueKicker}</Kicker>
-							<blockquote lang={rescue.lang}>“{rescue.quote}”</blockquote>
+							<blockquote lang={rescue.lang}>{quoted(rescue)}</blockquote>
 							<figcaption>
 								<span>
 									<strong>{rescue.name}</strong>

@@ -3,7 +3,7 @@ import { useRef, type ReactNode } from "react";
 import Icon from "./Icon";
 import { homepageCopy, localizedPath, type SiteLocale } from "../siteContent";
 import { reveal, whatsappHref } from "./sectionUtils";
-import { clients, clientsLabel, est8Copy, founderCopy, linkedinUrl, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
+import { clients, clientsLabel, est8Copy, founderCopy, linkedinUrl, quoted, recommendations, testimonialsCopy, type Recommendation } from "../proofContent";
 
 
 
@@ -110,7 +110,7 @@ export function Testimonials({ locale, limit, featured = true }: { locale: SiteL
 			</motion.header>
 			{featured ? (
 				<motion.figure className="hp-quote" {...reveal()}>
-					<blockquote lang={lead.lang}>“{lead.quote}”</blockquote>
+					<blockquote lang={lead.lang}>{quoted(lead)}</blockquote>
 					<figcaption>
 						<Avatar rec={lead} />
 						<span>
@@ -124,7 +124,7 @@ export function Testimonials({ locale, limit, featured = true }: { locale: SiteL
 				{grid.map((rec, index) => (
 					<motion.figure className="hp-card" key={rec.name} {...reveal((index % 3) * 0.07)}>
 						<span className="hp-chip hp-chip--accent">{rec.highlight[locale]}</span>
-						<blockquote lang={rec.lang}>“{rec.quote}”</blockquote>
+						<blockquote lang={rec.lang}>{quoted(rec)}</blockquote>
 						<figcaption>
 							<Avatar rec={rec} />
 							<span>
