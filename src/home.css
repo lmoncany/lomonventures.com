@@ -349,6 +349,12 @@ body,
   color: #a7a3ae;
 }
 
+/* Longer translations (FR) keep the headline on two lines on desktop. */
+.hp-hero__title--long {
+  max-width: 1320px;
+  font-size: clamp(38px, 4.1vw, 58px);
+}
+
 .hp-tile {
   display: inline-grid;
   place-items: center;

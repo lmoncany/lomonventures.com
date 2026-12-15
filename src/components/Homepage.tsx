@@ -86,7 +86,7 @@ export default function Homepage({ locale }: { locale: SiteLocale }) {
 							{c.chip}
 							<Icon name="arrowRight" className="h-3.5 w-3.5" />
 						</a>
-						<h1 className="hp-hero__title">
+						<h1 className={`hp-hero__title${c.h1Accent.length > 34 ? " hp-hero__title--long" : ""}`}>
 							<span>
 								{c.h1Lead.replace(/\n/g, " ")}{" "}
 								<span className="hp-tile hp-tile--brand" aria-hidden="true">
