@@ -259,7 +259,7 @@ export const est8Copy: Record<SiteLocale, ProductCopy> = {
 	fr: {
 		kicker: "Notre propre produit",
 		titleLead: "Nous n'avons pas que des clients.",
-		titleAccent: "Nous éditons aussi notre SaaS.",
+		titleAccent: "Nous éditons aussi nos SaaS.",
 		sub: "Concevoir et vendre notre propre produit nous oblige à rester réalistes sur le périmètre, les coûts et les vrais usages.",
 		eyebrow: "est8.app · l'IA des agents immobiliers",
 		name: "est8",
