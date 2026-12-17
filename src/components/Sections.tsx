@@ -47,6 +47,8 @@ export function HeroGlow() {
 	);
 }
 
+const offerPageLabel: Record<SiteLocale, string> = { en: "See the full offer", fr: "Voir l'offre complète", it: "Scopri l'offerta completa" };
+
 export function OfferCards({ locale }: { locale: SiteLocale }) {
 	const c = homepageCopy[locale];
 	const reduce = useReducedMotion();
@@ -73,6 +75,12 @@ export function OfferCards({ locale }: { locale: SiteLocale }) {
 						))}
 					</ul>
 					<small>{note}</small>
+					{index === 0 ? (
+						<a className="hp-btn hp-btn--ghost-dark" href={localizedPath(locale, "/mvp")}>
+							{offerPageLabel[locale]}
+							<Icon name="arrowRight" className="h-4 w-4" />
+						</a>
+					) : null}
 					<PrimaryCta label={c.formSubmit} dark={index === 0} />
 				</motion.article>
 			))}

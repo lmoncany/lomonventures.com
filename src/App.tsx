@@ -1,4 +1,5 @@
 import MarketingPage from "./components/MarketingPage";
+import MvpPage from "./components/MvpPage";
 import Homepage from "./components/Homepage";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import NotFound from "./components/NotFound";
@@ -37,6 +38,8 @@ function App({ route: routeProp, notFound = false }: AppProps) {
         <WorkIndex locale={route.locale} />
       ) : route.work ? (
         <CaseStudyPage locale={route.locale} slug={route.work} />
+      ) : route.mvp ? (
+        <MvpPage locale={route.locale} />
       ) : route.page ? (
         <MarketingPage locale={route.locale} pageKey={route.page} />
       ) : (

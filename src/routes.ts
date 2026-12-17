@@ -21,6 +21,8 @@ export interface SiteRoute {
   work?: "index" | CaseSlug;
   /** The 2026 year-in-review page. */
   wrapped?: boolean;
+  /** The dedicated "MVP in 30 days" offer page. */
+  mvp?: boolean;
 }
 
 export function routePath(locale: SiteLocale, page?: MarketingPageKey) {
@@ -38,6 +40,10 @@ export function wrappedPath(locale: SiteLocale) {
   return `${locale === "en" ? "" : `/${locale}`}/wrapped`;
 }
 
+export function mvpPath(locale: SiteLocale) {
+  return `${locale === "en" ? "" : `/${locale}`}/mvp`;
+}
+
 /** The same route in another language. */
 export function translatePath(path: string, locale: SiteLocale) {
   const bare = path.replace(/^\/(fr|it)(?=\/|$)/, "") || "/";
@@ -52,6 +58,7 @@ export const siteRoutes: SiteRoute[] = siteLocales.flatMap((locale) => [
   { path: workPath(locale), locale, work: "index" as const },
   ...caseSlugs.map((slug) => ({ path: workPath(locale, slug), locale, work: slug })),
   { path: wrappedPath(locale), locale, wrapped: true },
+  { path: mvpPath(locale), locale, mvp: true },
 ]);
 
 /** Parse a pathname into a route. Unknown marketing pages fall back to the locale homepage. */
@@ -64,6 +71,7 @@ export function parsePath(pathname: string): SiteRoute {
     if (slug) return { path: workPath(locale, slug), locale, work: slug };
   }
   if (parts[0] === "wrapped" && !parts[1]) return { path: wrappedPath(locale), locale, wrapped: true };
+  if (parts[0] === "mvp" && !parts[1]) return { path: mvpPath(locale), locale, mvp: true };
   const candidate = parts[0] as MarketingPageKey | undefined;
   const page = candidate && marketingPageKeys.includes(candidate) ? candidate : undefined;
   return { path: routePath(locale, page), locale, page };

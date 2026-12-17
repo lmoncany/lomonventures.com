@@ -1,7 +1,7 @@
 {
   "generator": "scripts/prerender.mjs",
   "siteUrl": "https://lomonventures.com",
-  "routeCount": 48,
+  "routeCount": 51,
   "routes": [
     {
       "path": "/",
@@ -225,6 +225,20 @@
         "en": "https://lomonventures.com/wrapped",
         "fr": "https://lomonventures.com/fr/wrapped",
         "it": "https://lomonventures.com/it/wrapped"
+      }
+    },
+    {
+      "path": "/mvp",
+      "url": "https://lomonventures.com/mvp",
+      "locale": "en",
+      "page": "mvp",
+      "file": "dist/mvp/index.html",
+      "title": "MVP in 30 days: your process, as software | Lomon Ventures",
+      "description": "Your business runs on spreadsheets, WhatsApp and copy-paste. You design the tool with me, I build it, and on day 30 it is live on your domain. Fixed price, 1…",
+      "alternates": {
+        "en": "https://lomonventures.com/mvp",
+        "fr": "https://lomonventures.com/fr/mvp",
+        "it": "https://lomonventures.com/it/mvp"
       }
     },
     {
@@ -452,6 +466,20 @@
       }
     },
     {
+      "path": "/fr/mvp",
+      "url": "https://lomonventures.com/fr/mvp",
+      "locale": "fr",
+      "page": "mvp",
+      "file": "dist/fr/mvp/index.html",
+      "title": "MVP en 30 jours : votre méthode devient un logiciel | Lomon Ventures",
+      "description": "Votre entreprise tourne sur des tableurs, WhatsApp et du copier-coller. Vous concevez l'outil avec moi, je le développe, et au 30ᵉ jour il est en ligne. Prix…",
+      "alternates": {
+        "en": "https://lomonventures.com/mvp",
+        "fr": "https://lomonventures.com/fr/mvp",
+        "it": "https://lomonventures.com/it/mvp"
+      }
+    },
+    {
       "path": "/it",
       "url": "https://lomonventures.com/it",
       "locale": "it",
@@ -673,6 +701,20 @@
         "en": "https://lomonventures.com/wrapped",
         "fr": "https://lomonventures.com/fr/wrapped",
         "it": "https://lomonventures.com/it/wrapped"
+      }
+    },
+    {
+      "path": "/it/mvp",
+      "url": "https://lomonventures.com/it/mvp",
+      "locale": "it",
+      "page": "mvp",
+      "file": "dist/it/mvp/index.html",
+      "title": "MVP in 30 giorni: il tuo metodo diventa software | Lomon Ventures",
+      "description": "La tua azienda vive di fogli Excel, WhatsApp e copia-incolla. Progetti lo strumento con me, io lo costruisco, e al 30° giorno è online. Prezzo fisso, 100% tu…",
+      "alternates": {
+        "en": "https://lomonventures.com/mvp",
+        "fr": "https://lomonventures.com/fr/mvp",
+        "it": "https://lomonventures.com/it/mvp"
       }
     }
   ]
