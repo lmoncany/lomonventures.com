@@ -19,15 +19,15 @@ interface SiteChromeProps {
 const whatsappHref = `https://wa.me/33658928752?text=${encodeURIComponent("Hi, I have a product idea or business workflow I want to build.")}`;
 const offerNavItems: Record<SiteLocale, [string, string, string][]> = {
   en: [
-    ["MVP in 30 days", "/offers#mvp-in-30-days", "Scope, build, handover"],
+    ["MVP in 30 days", "/mvp", "Your process as software, live in 30 days"],
     ["Vibedoctor", "/vibedoctor", "We fix your AI website/app"],
   ],
   fr: [
-    ["MVP en 30 jours", "/fr/offers#mvp-en-30-jours", "Cadrage, développement, passation"],
+    ["MVP en 30 jours", "/fr/mvp", "Votre méthode en logiciel, en ligne en 30 jours"],
     ["Vibedoctor", "/fr/vibedoctor", "Votre site ou app IA remis d'aplomb"],
   ],
   it: [
-    ["MVP in 30 giorni", "/it/offers#mvp-in-30-giorni", "Scope, build, consegna"],
+    ["MVP in 30 giorni", "/it/mvp", "Il tuo metodo in software, online in 30 giorni"],
     ["Vibedoctor", "/it/vibedoctor", "Fix per siti/app AI"],
   ],
 };

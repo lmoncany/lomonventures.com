@@ -2,6 +2,7 @@ import { marketingPages, siteLocales, type MarketingPageKey, type SiteLocale } f
 import { marketingPageKeys, SITE_URL, translatePath, type SiteRoute } from "./routes";
 import { findCase, workCopy } from "./workContent";
 import { wrappedCopy } from "./wrappedContent";
+import { mvpCopy } from "./mvpContent";
 
 const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   en: {
@@ -71,6 +72,10 @@ function titleAndDescription(route: SiteRoute) {
   if (route.wrapped) {
     const copy = wrappedCopy[locale];
     return { title: `${copy.seoTitle} | Lomon Ventures`, description: copy.seoDescription };
+  }
+  if (route.mvp) {
+    const copy = mvpCopy[locale];
+    return { title: `${copy.seoTitle} | Lomon Ventures`, description: truncate(copy.seoDescription) };
   }
   if (work) {
     const copy = workCopy[locale];
@@ -156,6 +161,29 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
       provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: "Worldwide",
       url: meta.canonical,
+    });
+  }
+
+  if (route.mvp) {
+    const copy = mvpCopy[route.locale];
+    graph.push({
+      "@type": "Service",
+      "@id": `${meta.canonical}#service`,
+      name: copy.hero.kicker,
+      description: truncate(copy.seoDescription, 300),
+      serviceType: "Custom software development",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Worldwide",
+      url: meta.canonical,
+    });
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${meta.canonical}#faq`,
+      mainEntity: copy.faq.items.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
     });
   }
 
