@@ -25,6 +25,8 @@ export interface SiteRoute {
   mvp?: boolean;
   /** The "Grandir avec l'IA" online conference. */
   event?: boolean;
+  /** Prerendered and reachable by link, but noindex and kept out of the sitemap. */
+  noindex?: boolean;
 }
 
 export function routePath(locale: SiteLocale, page?: MarketingPageKey) {
@@ -67,7 +69,7 @@ export const siteRoutes: SiteRoute[] = siteLocales.flatMap((locale) => [
   ...caseSlugs.map((slug) => ({ path: workPath(locale, slug), locale, work: slug })),
   { path: wrappedPath(locale), locale, wrapped: true },
   { path: mvpPath(locale), locale, mvp: true },
-  { path: eventPath(locale), locale, event: true },
+  { path: eventPath(locale), locale, event: true, noindex: true },
 ]);
 
 /** Parse a pathname into a route. Unknown marketing pages fall back to the locale homepage. */
@@ -81,7 +83,7 @@ export function parsePath(pathname: string): SiteRoute {
   }
   if (parts[0] === "wrapped" && !parts[1]) return { path: wrappedPath(locale), locale, wrapped: true };
   if (parts[0] === "mvp" && !parts[1]) return { path: mvpPath(locale), locale, mvp: true };
-  if (parts[0] === EVENT_SLUG && !parts[1]) return { path: eventPath(locale), locale, event: true };
+  if (parts[0] === EVENT_SLUG && !parts[1]) return { path: eventPath(locale), locale, event: true, noindex: true };
   const candidate = parts[0] as MarketingPageKey | undefined;
   const page = candidate && marketingPageKeys.includes(candidate) ? candidate : undefined;
   return { path: routePath(locale, page), locale, page };

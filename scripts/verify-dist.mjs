@@ -91,6 +91,14 @@ for (const loc of locs) {
   else titles.set(title, file);
 }
 
+// Unlisted pages: prerendered, noindex, and not in the sitemap (see `noindex` in src/routes.ts).
+for (const rel of ["/grandir-avec-l-ia", "/fr/grandir-avec-l-ia", "/it/grandir-avec-l-ia"]) {
+  const html = await readFile(path.join(distDir, rel.slice(1), "index.html"), "utf8").catch(() => null);
+  if (!html) problems.push(`unlisted page ${rel} was not prerendered`);
+  else if (!/name="robots"[^>]+content="noindex/i.test(html)) problems.push(`unlisted page ${rel} is not noindex`);
+  if (locs.includes(`${SITE_URL}${rel}`)) problems.push(`unlisted page ${rel} is in the sitemap`);
+}
+
 // The 404 must be noindex and MUST NOT carry a canonical, or Google folds it
 // into the homepage and reports a soft 404.
 const notFound = await readFile(path.join(distDir, "404.html"), "utf8");

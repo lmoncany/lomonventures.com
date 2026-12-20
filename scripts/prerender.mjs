@@ -71,6 +71,8 @@ for (const route of siteRoutes) {
   const outPath = route.path === "/" ? "index.html" : `${route.path.replace(/^\//, "")}/index.html`;
   const page = compose(result);
   written.push(await emit(outPath, page));
+  // Unlisted pages (noindex) are prerendered but stay out of the sitemap and manifest.
+  if (route.noindex) continue;
   manifestEntries.push({
     path: route.path,
     url: `${SITE_URL}${route.path}`,
@@ -89,7 +91,7 @@ for (const route of siteRoutes) {
 written.push(await emit("404.html", compose(render("/", { notFound: true }))));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = siteRoutes.map((route) => {
+const urls = siteRoutes.filter((route) => !route.noindex).map((route) => {
   const alternates = ["en", "fr", "it"]
     .map(
       (locale) =>
