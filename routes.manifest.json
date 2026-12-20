@@ -1,7 +1,7 @@
 {
   "generator": "scripts/prerender.mjs",
   "siteUrl": "https://lomonventures.com",
-  "routeCount": 51,
+  "routeCount": 54,
   "routes": [
     {
       "path": "/",
@@ -239,6 +239,20 @@
         "en": "https://lomonventures.com/mvp",
         "fr": "https://lomonventures.com/fr/mvp",
         "it": "https://lomonventures.com/it/mvp"
+      }
+    },
+    {
+      "path": "/grandir-avec-l-ia",
+      "url": "https://lomonventures.com/grandir-avec-l-ia",
+      "locale": "en",
+      "page": "event",
+      "file": "dist/grandir-avec-l-ia/index.html",
+      "title": "Grandir avec l'IA (Growing up with AI), an online conference for parents and educators | Lomon Ventures",
+      "description": "Three hours online to understand where AI, children and education stand today. First-hand experience and practical habits for parents, teachers and every adu…",
+      "alternates": {
+        "en": "https://lomonventures.com/grandir-avec-l-ia",
+        "fr": "https://lomonventures.com/fr/grandir-avec-l-ia",
+        "it": "https://lomonventures.com/it/grandir-avec-l-ia"
       }
     },
     {
@@ -480,6 +494,20 @@
       }
     },
     {
+      "path": "/fr/grandir-avec-l-ia",
+      "url": "https://lomonventures.com/fr/grandir-avec-l-ia",
+      "locale": "fr",
+      "page": "event",
+      "file": "dist/fr/grandir-avec-l-ia/index.html",
+      "title": "Grandir avec l'IA, la conférence en ligne pour les parents et les éducateurs | Lomon Ventures",
+      "description": "Trois heures en ligne pour comprendre où en sont l'IA, les enfants et l'éducation. Témoignages, retours de terrain et bons réflexes, pour les parents, les en…",
+      "alternates": {
+        "en": "https://lomonventures.com/grandir-avec-l-ia",
+        "fr": "https://lomonventures.com/fr/grandir-avec-l-ia",
+        "it": "https://lomonventures.com/it/grandir-avec-l-ia"
+      }
+    },
+    {
       "path": "/it",
       "url": "https://lomonventures.com/it",
       "locale": "it",
@@ -715,6 +743,20 @@
         "en": "https://lomonventures.com/mvp",
         "fr": "https://lomonventures.com/fr/mvp",
         "it": "https://lomonventures.com/it/mvp"
+      }
+    },
+    {
+      "path": "/it/grandir-avec-l-ia",
+      "url": "https://lomonventures.com/it/grandir-avec-l-ia",
+      "locale": "it",
+      "page": "event",
+      "file": "dist/it/grandir-avec-l-ia/index.html",
+      "title": "Grandir avec l'IA (Crescere con l'IA), la conferenza online per genitori ed educatori | Lomon Ventures",
+      "description": "Tre ore online per capire a che punto sono l'IA, i ragazzi e l'educazione. Esperienze sul campo e buone abitudini per genitori, insegnanti e ogni adulto che…",
+      "alternates": {
+        "en": "https://lomonventures.com/grandir-avec-l-ia",
+        "fr": "https://lomonventures.com/fr/grandir-avec-l-ia",
+        "it": "https://lomonventures.com/it/grandir-avec-l-ia"
       }
     }
   ]
