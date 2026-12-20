@@ -3,7 +3,7 @@ import { marketingPageKeys, SITE_URL, translatePath, type SiteRoute } from "./ro
 import { findCase, workCopy } from "./workContent";
 import { wrappedCopy } from "./wrappedContent";
 import { mvpCopy } from "./mvpContent";
-import { eventCopy } from "./eventContent";
+import { copy as eventCopy } from "./eventContent";
 
 const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   en: {
@@ -75,8 +75,7 @@ function titleAndDescription(route: SiteRoute) {
     return { title: `${copy.seoTitle} | Lomon Ventures`, description: copy.seoDescription };
   }
   if (route.event) {
-    const copy = eventCopy[locale];
-    return { title: `${copy.seoTitle} | Lomon Ventures`, description: truncate(copy.seoDescription) };
+    return { title: `${eventCopy.seoTitle} | Lomon Ventures`, description: truncate(eventCopy.seoDescription) };
   }
   if (route.mvp) {
     const copy = mvpCopy[locale];
@@ -101,7 +100,8 @@ function titleAndDescription(route: SiteRoute) {
 export function routeMeta(route: SiteRoute): RouteMeta {
   const { locale } = route;
   const { title, description } = titleAndDescription(route);
-  const alternates = [
+  // The event page exists in French only: no hreflang cluster.
+  const alternates = route.event ? [] : [
     ...siteLocales.map((item) => ({ hreflang: item, href: `${SITE_URL}${translatePath(route.path, item)}` })),
     { hreflang: "x-default", href: `${SITE_URL}${translatePath(route.path, "en")}` },
   ];
@@ -197,7 +197,7 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
     graph.push({
       "@type": "FAQPage",
       "@id": `${meta.canonical}#faq`,
-      mainEntity: eventCopy[route.locale].faq.map(([question, answer]) => ({
+      mainEntity: eventCopy.faq.map(([question, answer]) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },

@@ -36,6 +36,10 @@
 	@retiredOffer path_regexp retired ^/(fr/|it/)?roastmysaas/?$
 	redir @retiredOffer /{re.retired.1}offers 301
 
+	# "Grandir avec l'IA" is French only: send the EN and IT paths to it.
+	@eventOtherLocale path_regexp ^/(it/)?grandir-avec-l-ia/?$
+	redir @eventOtherLocale /fr/grandir-avec-l-ia 302
+
 	# Railpack fills in the absolute output directory (/app/dist).
 	root * {{.DIST_DIR}}
 
