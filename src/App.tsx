@@ -28,7 +28,7 @@ function App({ route: routeProp, notFound = false }: AppProps) {
     // Full-screen event landing page, in the Wrapped style: no site header or footer.
     return (
       <div className="poc-site">
-        <EventPage locale={route.locale} />
+        <EventPage />
       </div>
     );
   }
