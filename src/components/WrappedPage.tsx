@@ -285,7 +285,7 @@ function Globe() {
 }
 
 /** A curved, glowing line that sweeps in between two chapters. */
-function WaveDivider({ flip = false }: { flip?: boolean }) {
+export function WaveDivider({ flip = false }: { flip?: boolean }) {
 	const d = "M0 60 C 240 10, 420 10, 720 52 S 1200 100, 1440 40";
 	const ref = useRef<HTMLDivElement>(null);
 	// observed on an unclipped wrapper: a fully clipped element never reports as in view

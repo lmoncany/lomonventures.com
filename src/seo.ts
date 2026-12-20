@@ -3,6 +3,7 @@ import { marketingPageKeys, SITE_URL, translatePath, type SiteRoute } from "./ro
 import { findCase, workCopy } from "./workContent";
 import { wrappedCopy } from "./wrappedContent";
 import { mvpCopy } from "./mvpContent";
+import { eventCopy } from "./eventContent";
 
 const homeMeta: Record<SiteLocale, { title: string; description: string }> = {
   en: {
@@ -72,6 +73,10 @@ function titleAndDescription(route: SiteRoute) {
   if (route.wrapped) {
     const copy = wrappedCopy[locale];
     return { title: `${copy.seoTitle} | Lomon Ventures`, description: copy.seoDescription };
+  }
+  if (route.event) {
+    const copy = eventCopy[locale];
+    return { title: `${copy.seoTitle} | Lomon Ventures`, description: truncate(copy.seoDescription) };
   }
   if (route.mvp) {
     const copy = mvpCopy[locale];
@@ -180,6 +185,19 @@ export function routeJsonLd(route: SiteRoute, meta: RouteMeta) {
       "@type": "FAQPage",
       "@id": `${meta.canonical}#faq`,
       mainEntity: copy.faq.items.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    });
+  }
+
+  if (route.event) {
+    // No Event node until the date is fixed: schema.org Event requires a startDate.
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${meta.canonical}#faq`,
+      mainEntity: eventCopy[route.locale].faq.map(([question, answer]) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },

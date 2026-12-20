@@ -34,7 +34,7 @@ function buildHead(route: SiteRoute, notFound: boolean) {
     `<meta name="title" content="${escapeAttr(title)}" />`,
     `<meta name="description" content="${escapeAttr(description)}" />`,
     `<meta name="author" content="Lomon Ventures" />`,
-    `<meta name="robots" content="${notFound ? "noindex, follow" : "index, follow"}" />`,
+    `<meta name="robots" content="${notFound || route.noindex ? "noindex, follow" : "index, follow"}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Lomon Ventures" />`,
     `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />`,

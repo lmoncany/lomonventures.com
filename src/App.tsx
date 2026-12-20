@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import NotFound from "./components/NotFound";
 import { CaseStudyPage, WorkIndex } from "./components/WorkPages";
 import WrappedPage from "./components/WrappedPage";
+import EventPage from "./components/EventPage";
 import { parsePath, type SiteRoute } from "./routes";
 
 export interface AppProps {
@@ -20,6 +21,14 @@ function App({ route: routeProp, notFound = false }: AppProps) {
     return (
       <div className="poc-site">
         <WrappedPage locale={route.locale} />
+      </div>
+    );
+  }
+  if (route.event && !notFound) {
+    // Full-screen event landing page, in the Wrapped style: no site header or footer.
+    return (
+      <div className="poc-site">
+        <EventPage locale={route.locale} />
       </div>
     );
   }

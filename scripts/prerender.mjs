@@ -71,11 +71,13 @@ for (const route of siteRoutes) {
   const outPath = route.path === "/" ? "index.html" : `${route.path.replace(/^\//, "")}/index.html`;
   const page = compose(result);
   written.push(await emit(outPath, page));
+  // Unlisted pages (noindex) are prerendered but stay out of the sitemap and manifest.
+  if (route.noindex) continue;
   manifestEntries.push({
     path: route.path,
     url: `${SITE_URL}${route.path}`,
     locale: route.locale,
-    page: route.page ?? (route.wrapped ? "wrapped" : null) ?? (route.mvp ? "mvp" : null) ?? (route.work ? `work${route.work === "index" ? "" : `/${route.work}`}` : null),
+    page: route.page ?? (route.wrapped ? "wrapped" : null) ?? (route.mvp ? "mvp" : null) ?? (route.event ? "event" : null) ?? (route.work ? `work${route.work === "index" ? "" : `/${route.work}`}` : null),
     file: `dist/${outPath}`,
     title: pick(page, /<title[^>]*>([\s\S]*?)<\/title>/i),
     description: pick(page, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i),
@@ -89,7 +91,7 @@ for (const route of siteRoutes) {
 written.push(await emit("404.html", compose(render("/", { notFound: true }))));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = siteRoutes.map((route) => {
+const urls = siteRoutes.filter((route) => !route.noindex).map((route) => {
   const alternates = ["en", "fr", "it"]
     .map(
       (locale) =>
@@ -100,8 +102,8 @@ const urls = siteRoutes.map((route) => {
     "  <url>",
     `    <loc>${SITE_URL}${route.path}</loc>`,
     `    <lastmod>${today}</lastmod>`,
-    `    <changefreq>${route.page || route.work || route.wrapped || route.mvp ? "monthly" : "weekly"}</changefreq>`,
-    `    <priority>${route.mvp ? "0.9" : route.page || route.work || route.wrapped ? "0.7" : "1.0"}</priority>`,
+    `    <changefreq>${route.page || route.work || route.wrapped || route.mvp || route.event ? "monthly" : "weekly"}</changefreq>`,
+    `    <priority>${route.mvp || route.event ? "0.9" : route.page || route.work || route.wrapped ? "0.7" : "1.0"}</priority>`,
     alternates,
     "  </url>",
   ].join("\n");
