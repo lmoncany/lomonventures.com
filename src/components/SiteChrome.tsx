@@ -31,6 +31,7 @@ const offerNavItems: Record<SiteLocale, [string, string, string][]> = {
     ["Vibedoctor", "/it/vibedoctor", "Fix per siti/app AI"],
   ],
 };
+const mvpShort: Record<SiteLocale, string> = { en: "MVP 30 days", fr: "MVP 30 jours", it: "MVP 30 giorni" };
 const footerSocialLinks = [
   ["YouTube", "https://www.youtube.com/@lmoncany"],
   ["LinkedIn", "https://www.linkedin.com/in/lmoncany/"],
@@ -46,6 +47,8 @@ export function SiteHeader({ locale, currentPath, onLocaleChange }: SiteChromePr
   const copy = chromeCopy[locale];
   const homePath = localizedPath(locale);
   const offersPath = localizedPath(locale, "/offers");
+  const mvpHref = localizedPath(locale, "/mvp");
+  const onMvp = currentPath === mvpHref;
 
   return (
     <header className="poc-nav">
@@ -56,6 +59,7 @@ export function SiteHeader({ locale, currentPath, onLocaleChange }: SiteChromePr
         </a>
         <nav className="poc-nav__links" aria-label="Main navigation">
           <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
+          <a href={mvpHref} className="poc-nav__mvp" aria-current={onMvp ? "page" : undefined}>{offerNavItems[locale][0][0]}</a>
           <a href={withHash(homePath, "#how-it-works")}>{copy.how}</a>
           <div className="poc-nav-menu">
             <a href={offersPath} className="poc-nav-menu__trigger">
@@ -72,6 +76,7 @@ export function SiteHeader({ locale, currentPath, onLocaleChange }: SiteChromePr
           <a href={localizedPath(locale, "/newsletter")}>{copy.newsletter}</a>
         </nav>
         <div className="poc-nav__actions">
+          <a href={mvpHref} className="poc-nav__mvp poc-nav__mvp--mobile" aria-current={onMvp ? "page" : undefined}>{mvpShort[locale]}</a>
           <label className="poc-language" aria-label="Language">
             <span>{localeFlags[locale]}</span>
             <select value={locale} onChange={(event) => onLocaleChange(event.target.value as SiteLocale)}>
@@ -96,6 +101,7 @@ export function SiteFooter({ locale }: Pick<SiteChromeProps, "locale">) {
         <p><strong>Lomon Ventures</strong> · {copy.tagline}</p>
         <nav>
           <a href={localizedPath(locale, "/work")}>{workCopy[locale].nav}</a>
+          <a href={localizedPath(locale, "/mvp")}>{offerNavItems[locale][0][0]}</a>
           <a href={localizedPath(locale, "/resources")}>{copy.resources}</a>
           <a href={localizedPath(locale, "/offers")}>{copy.offers}</a>
           <a href={localizedPath(locale, "/newsletter")}>{copy.newsletter}</a>
